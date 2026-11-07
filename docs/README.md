@@ -12,6 +12,7 @@ The principles, voice, tokens, naming and how to use Signal in an app are in
 | `css/signal.css` | Generated custom properties (`--sg-*`), with Signal (dark) as the default and Fog under `[data-theme="fog"]`. Also hand-written base styles: selection, scrollbars, focus ring, keycap, tabular numerals, type-role classes and reduced motion. |
 | `css/components.css` | The shared components. |
 | `css/extensions/overview.css` | Generated `--sg-overview-*` properties. |
+| `tokens/extensions/terminal.tokens.json`, `css/extensions/terminal.css` | The 16 ANSI colours (`--sg-terminal-*`) in Signal and Fog, for terminal views such as xterm.js. Status colours are Signal's own; in Fog, white and bright white are dark so emphasis stays readable. |
 | `scripts/build.mjs` | Regenerates the files above from the JSON. |
 | `index.html` | Local reference page. |
 
