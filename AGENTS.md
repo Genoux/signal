@@ -83,5 +83,9 @@ Read `PRODUCT.md` first.
   its own shadow and keycap). It is CSS only, like the listbox; `index.html` wires it (Ctrl+K
   or `/`) the way an app would, and `tests/palette.spec.mjs` pins that contract. Overview can
   move `finder.js` onto it.
+- 2026-11-29: terminal extension (`--sg-terminal-*`, the 16 ANSI colours), so terminal views
+  such as Overview's xterm.js take every colour from Signal. Its Fog white and bright white
+  were light and measured 1.16:1 on Fog's surface; they are now the secondary text grey and ink,
+  as light terminal themes do, and every sample colour clears 4.5:1 in both themes.
 
 Every agent follows the shared rules in `.toolkit/RULES.md` (managed by jb-toolkit); deliberate exceptions are in `.jb-exceptions`.

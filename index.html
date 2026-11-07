@@ -10,6 +10,7 @@
 <link rel="stylesheet" href="css/signal.css">
 <link rel="stylesheet" href="css/components.css">
 <link rel="stylesheet" href="css/extensions/overview.css">
+<link rel="stylesheet" href="css/extensions/terminal.css">
 <style>
 /* Page layout only. Every colour, font, radius and space below is a Signal token. */
 .ref-bar {
@@ -114,6 +115,9 @@ h2 + p { margin: var(--sg-space-6) var(--sg-space-4) 0; max-width: 60ch; font: v
 /* A transform makes the stage the containing block of fixed overlays, so a backdrop and a centred dialog render inside it. */
 .stage.frame { position: relative; display: block; height: calc(4 * var(--sg-space-48)); transform: translateZ(0); overflow: hidden; }
 .fill-box { height: calc(2 * var(--sg-space-48)); }
+.term { margin: 0; padding: var(--sg-space-12); font: var(--sg-type-terminal); color: var(--sg-text-primary); background: var(--sg-surface-sunken); border-radius: var(--sg-radius-md); white-space: pre-wrap; }
+.ansi-grid { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: var(--sg-space-4); }
+.ansi-grid > i { height: var(--sg-space-24); border-radius: var(--sg-radius-sm); box-shadow: inset 0 0 0 var(--sg-border-width-hairline) var(--sg-border-subtle); }
 .stage.frame.frame--tall { height: calc(9 * var(--sg-space-48)); }
 /* Positioning a listbox is the app's job; this page puts it under its trigger. */
 .listbox-anchor { position: relative; display: grid; }
@@ -184,7 +188,7 @@ h2 + p { margin: var(--sg-space-6) var(--sg-space-4) 0; max-width: 60ch; font: v
   </section>
 
   <nav class="jump" aria-label="Sections">
-    <a href="#principles">principles</a><a href="#actions">actions</a><a href="#inputs">inputs</a><a href="#lists">lists</a><a href="#status">status</a><a href="#overlays">overlays</a><a href="#map">map</a><a href="#tokens">tokens</a>
+    <a href="#principles">principles</a><a href="#actions">actions</a><a href="#inputs">inputs</a><a href="#lists">lists</a><a href="#status">status</a><a href="#overlays">overlays</a><a href="#terminal">terminal</a><a href="#map">map</a><a href="#tokens">tokens</a>
   </nav>
 
   <section class="group" id="principles" aria-labelledby="principles-title">
@@ -738,6 +742,24 @@ h2 + p { margin: var(--sg-space-6) var(--sg-space-4) 0; max-width: 60ch; font: v
         </div>
       </div>
     </section>
+    </div>
+  </section>
+
+  <section class="group" id="terminal" aria-labelledby="terminal-title">
+    <h2 id="terminal-title">Terminal</h2>
+    <p class="group-lead">The 16 ANSI colours, from <code>css/extensions/terminal.css</code>. Where a colour means a status, it is Signal's own.</p>
+    <div class="specimens">
+      <section class="specimen wide">
+        <header><b>terminal palette</b><span>--sg-terminal-* · 8 colours and 8 bright · signal and fog</span></header>
+        <div class="stage col">
+          <div class="ansi-grid" aria-hidden="true"><i style="background: var(--sg-terminal-black)" title="black"></i><i style="background: var(--sg-terminal-red)" title="red"></i><i style="background: var(--sg-terminal-green)" title="green"></i><i style="background: var(--sg-terminal-yellow)" title="yellow"></i><i style="background: var(--sg-terminal-blue)" title="blue"></i><i style="background: var(--sg-terminal-magenta)" title="magenta"></i><i style="background: var(--sg-terminal-cyan)" title="cyan"></i><i style="background: var(--sg-terminal-white)" title="white"></i><i style="background: var(--sg-terminal-bright-black)" title="bright-black"></i><i style="background: var(--sg-terminal-bright-red)" title="bright-red"></i><i style="background: var(--sg-terminal-bright-green)" title="bright-green"></i><i style="background: var(--sg-terminal-bright-yellow)" title="bright-yellow"></i><i style="background: var(--sg-terminal-bright-blue)" title="bright-blue"></i><i style="background: var(--sg-terminal-bright-magenta)" title="bright-magenta"></i><i style="background: var(--sg-terminal-bright-cyan)" title="bright-cyan"></i><i style="background: var(--sg-terminal-bright-white)" title="bright-white"></i></div>
+          <pre class="term"><span style="color: var(--sg-terminal-bright-black)">$</span> pnpm test
+<span style="color: var(--sg-terminal-green)">✓</span> 41 passed <span style="color: var(--sg-terminal-bright-black)">· 2.3s</span>
+<span style="color: var(--sg-terminal-red)">✗</span> 1 failed <span style="color: var(--sg-terminal-bright-black)">in</span> <span style="color: var(--sg-terminal-cyan)">src/timeline.spec.ts</span>
+<span style="color: var(--sg-terminal-yellow)">warn</span> <span style="color: var(--sg-terminal-bright-black)">deprecated option</span> <span style="color: var(--sg-terminal-magenta)">--legacy</span>
+<span style="color: var(--sg-terminal-blue)">info</span> watching <span style="color: var(--sg-terminal-bright-white)">47 files</span></pre>
+        </div>
+      </section>
     </div>
   </section>
 

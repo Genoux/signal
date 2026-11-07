@@ -17,6 +17,8 @@
     "./tokens.json": "./tokens/signal.tokens.json",
     "./extensions/overview.css": "./css/extensions/overview.css",
     "./extensions/overview.tokens.json": "./tokens/extensions/overview.tokens.json",
+    "./extensions/terminal.css": "./css/extensions/terminal.css",
+    "./extensions/terminal.tokens.json": "./tokens/extensions/terminal.tokens.json",
     "./package.json": "./package.json"
   },
   "scripts": {

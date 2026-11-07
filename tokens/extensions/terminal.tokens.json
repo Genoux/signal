@@ -1,0 +1,292 @@
+{
+  "$description": "Terminal extension for Signal: the 16 ANSI colours, in Signal and Fog. Colours the core palette already holds are aliases; the rest are literals. Requires signal.tokens.json for {color.*} references.",
+  "terminal": {
+    "color": {
+      "$type": "color",
+      "black": {
+        "$value": "{color.base.line}",
+        "$description": "ANSI 0.",
+        "$extensions": {
+          "dev.signal.modes": {
+            "fog": {
+              "colorSpace": "srgb",
+              "components": [
+                0.231,
+                0.239,
+                0.251
+              ],
+              "hex": "#3b3d40"
+            }
+          }
+        }
+      },
+      "red": {
+        "$value": "{color.base.red}",
+        "$description": "ANSI 1."
+      },
+      "green": {
+        "$value": "{color.base.green}",
+        "$description": "ANSI 2."
+      },
+      "yellow": {
+        "$value": "{color.base.yellow}",
+        "$description": "ANSI 3."
+      },
+      "blue": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.498,
+            0.714,
+            0.933
+          ],
+          "hex": "#7fb6ee"
+        },
+        "$description": "ANSI 4.",
+        "$extensions": {
+          "dev.signal.modes": {
+            "fog": {
+              "colorSpace": "srgb",
+              "components": [
+                0.196,
+                0.4,
+                0.604
+              ],
+              "hex": "#32669a"
+            }
+          }
+        }
+      },
+      "magenta": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.835,
+            0.604,
+            0.812
+          ],
+          "hex": "#d59acf"
+        },
+        "$description": "ANSI 5.",
+        "$extensions": {
+          "dev.signal.modes": {
+            "fog": {
+              "colorSpace": "srgb",
+              "components": [
+                0.514,
+                0.302,
+                0.494
+              ],
+              "hex": "#834d7e"
+            }
+          }
+        }
+      },
+      "cyan": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.443,
+            0.788,
+            0.784
+          ],
+          "hex": "#71c9c8"
+        },
+        "$description": "ANSI 6.",
+        "$extensions": {
+          "dev.signal.modes": {
+            "fog": {
+              "colorSpace": "srgb",
+              "components": [
+                0.004,
+                0.447,
+                0.447
+              ],
+              "hex": "#017272"
+            }
+          }
+        }
+      },
+      "white": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.792,
+            0.796,
+            0.8
+          ],
+          "hex": "#cacbcc"
+        },
+        "$description": "ANSI 7. In Fog, a dark grey: programs print white for normal emphasis, assuming a dark background.",
+        "$extensions": {
+          "dev.signal.modes": {
+            "fog": "{color.text.secondary}"
+          }
+        }
+      },
+      "brightBlack": {
+        "$value": "{color.text.subtle}",
+        "$description": "ANSI 8."
+      },
+      "brightRed": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            1,
+            0.545,
+            0.478
+          ],
+          "hex": "#ff8b7a"
+        },
+        "$description": "ANSI 9.",
+        "$extensions": {
+          "dev.signal.modes": {
+            "fog": {
+              "colorSpace": "srgb",
+              "components": [
+                0.471,
+                0.059,
+                0.09
+              ],
+              "hex": "#780f17"
+            }
+          }
+        }
+      },
+      "brightGreen": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.639,
+            0.839,
+            0.729
+          ],
+          "hex": "#a3d6ba"
+        },
+        "$description": "ANSI 10.",
+        "$extensions": {
+          "dev.signal.modes": {
+            "fog": {
+              "colorSpace": "srgb",
+              "components": [
+                0.004,
+                0.341,
+                0.255
+              ],
+              "hex": "#015741"
+            }
+          }
+        }
+      },
+      "brightYellow": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            1,
+            0.871,
+            0.651
+          ],
+          "hex": "#ffdea6"
+        },
+        "$description": "ANSI 11.",
+        "$extensions": {
+          "dev.signal.modes": {
+            "fog": {
+              "colorSpace": "srgb",
+              "components": [
+                0.471,
+                0.243,
+                0.012
+              ],
+              "hex": "#783e03"
+            }
+          }
+        }
+      },
+      "brightBlue": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.616,
+            0.8,
+            0.992
+          ],
+          "hex": "#9dccfd"
+        },
+        "$description": "ANSI 12.",
+        "$extensions": {
+          "dev.signal.modes": {
+            "fog": {
+              "colorSpace": "srgb",
+              "components": [
+                0.157,
+                0.322,
+                0.49
+              ],
+              "hex": "#28527d"
+            }
+          }
+        }
+      },
+      "brightMagenta": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.906,
+            0.706,
+            0.882
+          ],
+          "hex": "#e7b4e1"
+        },
+        "$description": "ANSI 13.",
+        "$extensions": {
+          "dev.signal.modes": {
+            "fog": {
+              "colorSpace": "srgb",
+              "components": [
+                0.416,
+                0.243,
+                0.4
+              ],
+              "hex": "#6a3e66"
+            }
+          }
+        }
+      },
+      "brightCyan": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.584,
+            0.867,
+            0.863
+          ],
+          "hex": "#95dddc"
+        },
+        "$description": "ANSI 14.",
+        "$extensions": {
+          "dev.signal.modes": {
+            "fog": {
+              "colorSpace": "srgb",
+              "components": [
+                0.012,
+                0.361,
+                0.361
+              ],
+              "hex": "#035c5c"
+            }
+          }
+        }
+      },
+      "brightWhite": {
+        "$value": "{color.base.fg}",
+        "$description": "ANSI 15. In Fog, ink: bright white is the strongest emphasis a program asks for.",
+        "$extensions": {
+          "dev.signal.modes": {
+            "fog": "{color.base.fg}"
+          }
+        }
+      }
+    }
+  }
+}

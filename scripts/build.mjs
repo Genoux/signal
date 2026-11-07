@@ -6,7 +6,7 @@
 //
 // Reads  tokens/signal.tokens.json and tokens/extensions/*.tokens.json
 // Writes css/signal.css         the block between the @sg-tokens markers (base styles are hand-written)
-//        css/extensions/<name>.css   one file per extension, fully generated
+//        css/extensions/<name>.css   one file per extension, fully generated (a Fog block when it sets Fog values)
 //        index.html             the token manifest between the @sg-manifest markers
 //        docs/reference/components/bundle.css          the cards' stylesheet: signal.css, extensions, components.css
 //        docs/reference/components/<Name>/preview.html  one card per data-doc example in index.html
@@ -154,6 +154,10 @@ for (const file of existsSync(join(ROOT, extDir)) ? readdirSync(join(ROOT, extDi
   const all = new Map([...coreTokens, ...own]); // extensions may alias core tokens
   const lines = [...own.values()].flatMap((e) => emit(all, e, 'signal'));
   checkNames([...lines, ...themeLines.signal, ...plainLines], file);
+  // An extension opts into Fog by giving any token a Fog value; otherwise it is dark only.
+  const fogLines = [...own.values()].some((e) => e.token.$extensions?.[MODES])
+    ? [...own.values()].filter((e) => THEMED_TYPES.has(e.type)).flatMap((e) => emit(all, e, 'fog'))
+    : [];
   extOutputs.push({
     path: `css/extensions/${name}.css`,
     css: [
@@ -162,6 +166,7 @@ for (const file of existsSync(join(ROOT, extDir)) ? readdirSync(join(ROOT, extDi
       '',
       block(':root', lines),
       '',
+      ...(fogLines.length ? [block('[data-theme="fog"]', fogLines), ''] : []),
     ].join('\n'),
     count: own.size,
   });
