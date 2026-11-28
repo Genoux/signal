@@ -1,6 +1,6 @@
 Signal is the design system shared by the owner's apps, Overview first. It is a calm instrument panel. The chrome is grey, one loud colour means "needs you", and every fact is visible before you act. It ships as one npm package, `@barrymind/signal`. The package holds DTCG tokens, generated CSS custom properties (`--sg-*`) and plain-CSS components, with no framework and no dependencies.
 
-Every token here keeps its CSS name without the leading `--`: `sg-status-wait-fg` is `var(--sg-status-wait-fg)`. There are two themes. **Signal** (dark) is the default and **Fog** (light) is the second. Fog is not approved yet (see *Gaps and open decisions*).
+Every token here keeps its CSS name without the leading `--`: `sg-status-wait-fg` is `var(--sg-status-wait-fg)`. There are two themes. **Signal** (dark) is the default and **Fog** (light) is the second: approved, though no app uses it yet (see *Gaps and open decisions*).
 
 ## Principles
 

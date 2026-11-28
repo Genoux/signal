@@ -4,8 +4,8 @@ Read this before relying on Fog or on anything marked pending.
 
 ## Gaps
 
-- **Fog is not approved yet.** Its values come from an earlier design and include two proposed fixes still pending the owner: green **#016D52** (`sg-base-green`, so `sg-status-done-fg` and `sg-diff-add-fg`) and yellow **#944D01** (`sg-base-yellow`, so `sg-status-wait-fg` and the count badge). In Fog, `sg-text-subtle` equals `sg-text-secondary` (#5B5E62).
-- **Fog alphas were derived, not reviewed.** Overview's alphas (accent hover 20%, accent border 60%, status tint 6%, label scrim 86%) were applied to Fog's colours. No one has checked their contrast in Fog.
+- **Fog is approved but unused.** The owner approved it on 2026-11-28, with green **#016D52** (`sg-base-green`, so `sg-status-done-fg` and `sg-diff-add-fg`) and yellow **#944D01** (`sg-base-yellow`, so `sg-status-wait-fg` and the count badge). No app uses it yet; it stays because the tests keep it working (screenshots and axe in both themes). In Fog, `sg-text-subtle` equals `sg-text-secondary` (#5B5E62).
+- **Fog alphas were derived from Overview's** (accent hover 20%, accent border 60%, status tint 6%, label scrim 86%). axe checks their text contrast in Fog on every run.
 - **Fog has no tooltip or toast shadow.** Both use Fog's popover shadow.
 - **The Overview extension is dark only.** Overview has no Fog map, so every `sg-overview-*` colour shows its Signal value in Fog. The map-label and callout specimens sit on `sg-surface-sunken` in Fog.
 - **The callout border is a recipe, not a token.** It is the status colour at 70%, via `color-mix()` in the component CSS. Overview also uses 45% for the edge marker and 60% for the leader line. These alphas are in `sg-overview-opacity-*`, not core colours.

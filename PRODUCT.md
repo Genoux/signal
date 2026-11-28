@@ -43,7 +43,7 @@ system stays domain-neutral: statuses (run, wait, done, err, idle) and the
   generated and `scripts/check` fails on drift.
 - No per-app styling in the core: app-specific tokens live in extensions
   (`--sg-<app>-*`), which must not redefine core names.
-- Two themes: Signal (dark, default) and Fog (light). Fog is not approved yet.
+- Two themes: Signal (dark, default) and Fog (light). Fog is approved but unused: the owner's apps run dark, and the tests keep Fog working.
 - Fonts are not bundled; apps load JetBrains Mono and Instrument Sans.
 - Open: the command palette is not built.
 

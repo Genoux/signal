@@ -179,7 +179,7 @@ Signal is a bank of graphite gauges that stays dark until a lamp lights. The chr
 
 The panel is dense and legible, built for a person who glances, not one who browses. Type is small (13px body) and precise; facts are set in mono with tabular figures so a changing number never shifts its neighbours. Every fact is visible before you act: a status is a glyph, a colour and a word together, never one alone. Depth is almost absent: bars, cards, rows and buttons sit flat on the panel, and only things that float above it (tooltip, toast, popover, dialog) cast a shadow.
 
-The default theme is **Signal** (dark). **Fog** (light) exists in the tokens but is not approved; its values are listed in `docs/reference/gaps.md`. The frontmatter on this file records Signal. Tokens in `tokens/signal.tokens.json` are the source of truth; this file describes how to use them.
+The default theme is **Signal** (dark). **Fog** (light) is approved but no app uses it yet; notes on its values are in `docs/reference/gaps.md`. The frontmatter on this file records Signal. Tokens in `tokens/signal.tokens.json` are the source of truth; this file describes how to use them.
 
 **Key Characteristics:**
 - Graphite chrome, one or two tonal steps apart, divided by 1px hairlines.
