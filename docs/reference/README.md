@@ -64,6 +64,8 @@ Two families, fourteen roles. The `--sg-type-<role>` custom properties are `font
 - **Flat chrome.** Only floating overlays carry a shadow: `sg-shadow-tooltip`, `sg-shadow-toast`, `sg-shadow-popover` and `sg-shadow-dialog`, stacked by `sg-z-*`.
 - **Focus.** Keyboard focus is a 2px solid `sg-border-focus` outline at `sg-size-focus-offset` (1px), shown only for `:focus-visible`. It follows each element's own radius. A selected or focused attention card swaps its border for a 2px `sg-border-focus` ring.
 - **Motion.** Use `sg-duration-fast` for hover and press colour, `sg-duration-base` for switches and the tab underline, and `sg-duration-slow` with `sg-easing-standard` (in) and `sg-easing-exit` (out) for toasts and dialogs. A toast stays for `sg-duration-toast-min` (3200ms).
+- **One curve.** Every transition runs on `sg-easing-standard`; only the toast's exit uses `sg-easing-exit`. No raw timings, no `transition: all`, no keyword curves: stylelint refuses them.
+- **Overlays enter, then leave at once.** Popovers, menus, the listbox and tooltips fade in and drop `sg-space-2` over `sg-duration-base`; dialogs and the scrim over `sg-duration-slow`. It is CSS (`@starting-style`), so it runs when the app mounts an overlay or removes `hidden`. Closing is instant.
 - **Reduced motion.** `prefers-reduced-motion: reduce` turns transitions off. Force it with `data-motion="reduce"` on `<html>`, or keep transitions with `data-motion="full"`.
 
 ## Iconography

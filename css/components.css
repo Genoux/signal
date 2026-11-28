@@ -19,6 +19,26 @@
   margin-top: calc(-2 * var(--sg-font-optical-offset-mono));
 }
 
+/* ------------------------------------------------------------------ motion
+   One vocabulary, all from tokens, all on the standard curve: colour changes on hover and focus take duration.fast,
+   state changes (switch, check, chevron, tab underline) duration.base, overlays enter over duration.base (dialogs
+   duration.slow) with a fade and a drop of space.2. Overlays leave at once: nobody waits to see a menu go. Only
+   opacity, transform and colour move, and reduced motion turns all of it off (signal.css).
+   Entrances use @starting-style, so an overlay animates when the app mounts it or removes [hidden], with no script;
+   a browser without it shows the overlay at once. translate, not transform, so an app's own positioning transform
+   is left alone. */
+:where(.sg-popover, .sg-tooltip) {
+  transition: opacity var(--sg-duration-base) var(--sg-easing-standard), translate var(--sg-duration-base) var(--sg-easing-standard);
+}
+:where(.sg-dialog) {
+  transition: opacity var(--sg-duration-slow) var(--sg-easing-standard), translate var(--sg-duration-slow) var(--sg-easing-standard);
+}
+:where(.sg-backdrop) { transition: opacity var(--sg-duration-slow) var(--sg-easing-standard); }
+@starting-style {
+  :where(.sg-popover, .sg-tooltip, .sg-dialog) { opacity: 0; translate: 0 calc(-1 * var(--sg-space-2)); }
+  :where(.sg-backdrop) { opacity: 0; }
+}
+
 /* ------------------------------------------------------------------ button
    26px, keycapped, quiet. One primary per container. */
 .sg-btn {
@@ -36,7 +56,7 @@
   border: var(--sg-border-width-hairline) solid var(--sg-border-default);
   border-radius: var(--sg-radius-md);
   cursor: pointer;
-  transition: background-color var(--sg-duration-fast), border-color var(--sg-duration-fast), color var(--sg-duration-fast);
+  transition: background-color var(--sg-duration-fast) var(--sg-easing-standard), border-color var(--sg-duration-fast) var(--sg-easing-standard), color var(--sg-duration-fast) var(--sg-easing-standard);
 }
 .sg-btn:not(:has(kbd, .sg-kbd)) { padding-inline: var(--sg-space-8); }
 /* A keycap sits the same 3px from the button's top, bottom and leading edge at every button height: it stretches to
@@ -100,7 +120,7 @@
   background: none;
   border-radius: var(--sg-radius-box);
   cursor: pointer;
-  transition: color var(--sg-duration-fast), border-color var(--sg-duration-fast);
+  transition: color var(--sg-duration-fast) var(--sg-easing-standard), border-color var(--sg-duration-fast) var(--sg-easing-standard);
 }
 .sg-tag--button:hover { color: var(--sg-text-primary); border-color: var(--sg-border-default); }
 
@@ -120,7 +140,7 @@
   border: 0;
   border-radius: var(--sg-radius-sm);
   cursor: pointer;
-  transition: background-color var(--sg-duration-fast), border-color var(--sg-duration-fast), color var(--sg-duration-fast);
+  transition: background-color var(--sg-duration-fast) var(--sg-easing-standard), border-color var(--sg-duration-fast) var(--sg-easing-standard), color var(--sg-duration-fast) var(--sg-easing-standard);
 }
 .sg-icon-btn:hover { color: var(--sg-text-primary); background: var(--sg-state-hover-control); }
 .sg-icon-btn--bordered {
@@ -144,7 +164,7 @@
   height: var(--sg-size-switch-h);
   background: var(--sg-border-default);
   border-radius: var(--sg-radius-full);
-  transition: background-color var(--sg-duration-base);
+  transition: background-color var(--sg-duration-base) var(--sg-easing-standard);
 }
 .sg-switch::after {
   content: "";
@@ -155,7 +175,7 @@
   height: var(--sg-size-switch-knob);
   background: var(--sg-text-secondary);
   border-radius: var(--sg-radius-full);
-  transition: transform var(--sg-duration-base);
+  transition: transform var(--sg-duration-base) var(--sg-easing-standard);
 }
 .sg-switch.is-on, [aria-pressed="true"] > .sg-switch, [aria-checked="true"] > .sg-switch { background: var(--sg-accent-border); }
 .sg-switch.is-on::after, [aria-pressed="true"] > .sg-switch::after, [aria-checked="true"] > .sg-switch::after {
@@ -176,7 +196,7 @@
   margin-top: var(--sg-border-width-hairline);
   border: var(--sg-border-width-control) solid var(--sg-border-strong);
   border-radius: var(--sg-radius-box);
-  transition: background-color var(--sg-duration-fast), border-color var(--sg-duration-fast);
+  transition: background-color var(--sg-duration-fast) var(--sg-easing-standard), border-color var(--sg-duration-fast) var(--sg-easing-standard);
 }
 .sg-checkbox:hover { border-color: var(--sg-text-primary); }
 .sg-checkbox > svg { width: var(--sg-space-10); height: var(--sg-space-10); opacity: 0; }
@@ -207,7 +227,7 @@
   border: var(--sg-border-width-hairline) solid var(--sg-border-subtle);
   border-radius: var(--sg-radius-lg);
   cursor: pointer;
-  transition: border-color var(--sg-duration-fast), background-color var(--sg-duration-fast);
+  transition: border-color var(--sg-duration-fast) var(--sg-easing-standard), background-color var(--sg-duration-fast) var(--sg-easing-standard);
 }
 .sg-chip:hover { color: var(--sg-text-primary); border-color: var(--sg-border-default); }
 .sg-chip > b { font-weight: var(--sg-font-weight-medium); color: var(--sg-text-primary); }
@@ -256,11 +276,12 @@
   background: none;
   border: 0;
   cursor: pointer;
-  transition: color var(--sg-duration-fast);
+  transition: color var(--sg-duration-fast) var(--sg-easing-standard);
 }
 .sg-tab:hover, .sg-tab[aria-selected="true"] { color: var(--sg-text-primary); }
 .sg-tab__count { font: var(--sg-type-meta); font-variant-numeric: tabular-nums; color: var(--sg-text-subtle); }
-.sg-tab[aria-selected="true"]::after {
+/* The underline is always there, folded to nothing, so selecting a tab grows it from the middle. */
+.sg-tab::after {
   content: "";
   position: absolute;
   left: 0;
@@ -268,7 +289,11 @@
   bottom: calc(-1 * var(--sg-border-width-hairline));
   height: var(--sg-border-width-thick);
   background: var(--sg-text-primary);
+  opacity: 0;
+  transform: scaleX(0);
+  transition: opacity var(--sg-duration-base) var(--sg-easing-standard), transform var(--sg-duration-base) var(--sg-easing-standard);
 }
+.sg-tab[aria-selected="true"]::after { opacity: 1; transform: none; }
 
 /* ------------------------------------------------------------------ section head
    Uppercase mono 11px, always with the list's count ("needs you · 2"). --wait, --err and --done tint
@@ -345,7 +370,7 @@
   padding: var(--sg-row-pad-y, var(--sg-space-8)) var(--sg-row-pad-x, var(--sg-space-10));
   color: var(--sg-text-primary);
   border-radius: var(--sg-radius-md);
-  transition: background-color var(--sg-duration-fast);
+  transition: background-color var(--sg-duration-fast) var(--sg-easing-standard);
 }
 :where(button).sg-row { appearance: none; width: 100%; font: inherit; text-align: left; background: none; border: 0; }
 .sg-row:is(a, button, [tabindex]) { cursor: pointer; }
@@ -430,7 +455,7 @@
   transform: translateY(-50%);
   opacity: 0;
   pointer-events: none;
-  transition: opacity var(--sg-duration-fast), background-color var(--sg-duration-fast), border-color var(--sg-duration-fast), color var(--sg-duration-fast);
+  transition: opacity var(--sg-duration-fast) var(--sg-easing-standard), background-color var(--sg-duration-fast) var(--sg-easing-standard), border-color var(--sg-duration-fast) var(--sg-easing-standard), color var(--sg-duration-fast) var(--sg-easing-standard);
 }
 .sg-row:is(:hover, :focus-within, .is-hovered) > .sg-row__age > .sg-row__reveal { opacity: 1; pointer-events: auto; }
 .sg-row:is(:hover, :focus-within, .is-hovered) > .sg-row__age > .sg-row__age-value { opacity: 0; }
@@ -487,7 +512,7 @@
   width: var(--sg-size-icon-sm);
   height: var(--sg-size-icon-sm);
   color: var(--sg-text-subtle);
-  transition: transform var(--sg-duration-disclosure);
+  transition: transform var(--sg-duration-disclosure) var(--sg-easing-standard);
 }
 .sg-group.is-collapsed .sg-group__chevron { transform: rotate(-90deg); }
 .sg-group.is-collapsed > .sg-group__body { display: none; }
@@ -503,7 +528,7 @@
   border-radius: var(--sg-radius-md);
   cursor: pointer;
   opacity: 0;
-  transition: opacity var(--sg-duration-fast), color var(--sg-duration-fast), border-color var(--sg-duration-fast);
+  transition: opacity var(--sg-duration-fast) var(--sg-easing-standard), color var(--sg-duration-fast) var(--sg-easing-standard), border-color var(--sg-duration-fast) var(--sg-easing-standard);
 }
 .sg-group__head:is(:hover, :focus-within, .is-hovered) .sg-group__action { opacity: 1; }
 .sg-group__action:hover { color: var(--sg-text-primary); border-color: var(--sg-border-strong); }
@@ -578,7 +603,7 @@
   border: var(--sg-border-width-hairline) solid var(--sg-border-subtle);
   border-radius: var(--sg-radius-lg);
   cursor: pointer;
-  transition: border-color var(--sg-duration-fast), background-color var(--sg-duration-fast);
+  transition: border-color var(--sg-duration-fast) var(--sg-easing-standard), background-color var(--sg-duration-fast) var(--sg-easing-standard);
 }
 .sg-stat:hover { border-color: var(--sg-border-default); background: var(--sg-state-hover); }
 .sg-stat__value { font: var(--sg-type-figure); font-variant-numeric: tabular-nums; }
@@ -622,7 +647,7 @@
   padding-inline: calc(var(--sg-space-6) + var(--sg-border-width-hairline));
   font-variant-numeric: tabular-nums;
   border-radius: var(--sg-radius-sm);
-  transition: background-color var(--sg-duration-fast), color var(--sg-duration-fast);
+  transition: background-color var(--sg-duration-fast) var(--sg-easing-standard), color var(--sg-duration-fast) var(--sg-easing-standard);
 }
 .sg-status-item:has(> svg:first-child) { padding-inline-start: calc((var(--sg-size-control-xs) - var(--sg-size-icon-sm)) / 2); }
 :where(button).sg-status-item { appearance: none; margin: 0; font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
@@ -715,7 +740,7 @@
   color: var(--sg-text-secondary);
   background: none;
   border: 0;
-  transition: background-color var(--sg-duration-fast), color var(--sg-duration-fast);
+  transition: background-color var(--sg-duration-fast) var(--sg-easing-standard), color var(--sg-duration-fast) var(--sg-easing-standard);
 }
 .sg-segmented > button { cursor: pointer; }
 .sg-segmented > :is(button, output) + :is(button, output) { border-left: var(--sg-border-width-hairline) solid var(--sg-border-subtle); }
@@ -814,6 +839,7 @@
   background: var(--sg-surface-sunken);
   color: var(--sg-text-primary);
   font: var(--sg-type-body);
+  transition: border-color var(--sg-duration-fast) var(--sg-easing-standard), background-color var(--sg-duration-fast) var(--sg-easing-standard);
 }
 .sg-input::placeholder { color: var(--sg-text-subtle); }
 .sg-input:focus { outline: none; border-color: var(--sg-accent-border); }
@@ -851,6 +877,7 @@
   border: var(--sg-border-width-hairline) solid var(--sg-border-control);
   border-radius: var(--sg-radius-md);
   resize: vertical;
+  transition: border-color var(--sg-duration-fast) var(--sg-easing-standard), background-color var(--sg-duration-fast) var(--sg-easing-standard);
 }
 .sg-textarea::placeholder { color: var(--sg-text-subtle); }
 .sg-textarea:focus { outline: none; border-color: var(--sg-accent-border); }
@@ -879,6 +906,7 @@
   border: var(--sg-border-width-hairline) solid var(--sg-border-control);
   border-radius: var(--sg-radius-md);
   cursor: pointer;
+  transition: border-color var(--sg-duration-fast) var(--sg-easing-standard), background-color var(--sg-duration-fast) var(--sg-easing-standard);
 }
 .sg-select > :is(select, button):focus, .sg-select > button[aria-expanded="true"] { outline: none; border-color: var(--sg-accent-border); }
 .sg-select > button:focus-visible { outline: var(--sg-border-width-thick) solid var(--sg-border-focus); outline-offset: var(--sg-size-focus-offset); }
@@ -902,6 +930,7 @@
     font: var(--sg-type-body);
     border-radius: var(--sg-radius-md);
   }
+  .sg-select > select option + option { margin-top: var(--sg-space-2); }
   .sg-select > select option:is(:hover, :focus-visible) { background: var(--sg-state-hover-control); outline: none; }
   .sg-select > select option:checked { background: none; }
   .sg-select > select option:checked:is(:hover, :focus-visible) { background: var(--sg-state-hover-control); }
@@ -925,7 +954,8 @@
    The open list of a select-only combobox: a popover of options, the chosen one checked in the accent. The app opens
    it under its .sg-select > button[role="combobox"], keeps focus on that button, and moves .is-active with
    aria-activedescendant (WAI-ARIA APG, select-only combobox). */
-.sg-listbox { display: grid; min-width: 0; padding: var(--sg-space-4); outline: none; }
+/* Rows stand space.2 apart, so a hovered row never merges with the active or chosen one beside it. */
+.sg-listbox { display: grid; gap: var(--sg-space-2); min-width: 0; padding: var(--sg-space-4); outline: none; }
 .sg-listbox__option {
   display: flex;
   align-items: center;
@@ -936,6 +966,7 @@
   color: var(--sg-text-primary);
   border-radius: var(--sg-radius-md);
   cursor: pointer;
+  transition: background-color var(--sg-duration-fast) var(--sg-easing-standard), color var(--sg-duration-fast) var(--sg-easing-standard);
 }
 .sg-listbox__option:hover, .sg-listbox__option.is-active { background: var(--sg-state-hover-control); }
 /* One drawn check for this list and the native one, so both read the same. */
@@ -966,7 +997,7 @@
   border: var(--sg-border-width-control) solid var(--sg-border-strong);
   border-radius: var(--sg-radius-full);
   cursor: pointer;
-  transition: border-color var(--sg-duration-fast);
+  transition: border-color var(--sg-duration-fast) var(--sg-easing-standard);
 }
 .sg-radio::before {
   content: "";
@@ -975,7 +1006,7 @@
   border-radius: var(--sg-radius-full);
   background: var(--sg-accent-solid);
   transform: scale(0);
-  transition: transform var(--sg-duration-fast);
+  transition: transform var(--sg-duration-fast) var(--sg-easing-standard);
 }
 .sg-radio:checked { border-color: var(--sg-accent-solid); }
 .sg-radio:checked::before { transform: scale(1); }
@@ -1004,6 +1035,7 @@
   padding: 0 var(--sg-space-12);
   border-bottom: var(--sg-border-width-hairline) solid var(--sg-border-subtle);
 }
+.sg-table tbody tr { transition: background-color var(--sg-duration-fast) var(--sg-easing-standard); }
 .sg-table tbody tr:hover { background: var(--sg-state-hover); }
 .sg-table tr[aria-selected="true"] { background: var(--sg-surface-selected); box-shadow: inset var(--sg-border-width-thick) 0 0 var(--sg-accent-border); }
 .sg-table :is(th, td).sg-table__num { font-family: var(--sg-font-mono); font-variant-numeric: tabular-nums; text-align: right; }
@@ -1058,7 +1090,7 @@
   border-right: var(--sg-border-width-control) solid var(--sg-text-subtle);
   border-bottom: var(--sg-border-width-control) solid var(--sg-text-subtle);
   transform: translateY(-25%) rotate(45deg);
-  transition: transform var(--sg-duration-disclosure);
+  transition: transform var(--sg-duration-disclosure) var(--sg-easing-standard);
 }
 .sg-disclosure[open] > summary::after { transform: translateY(25%) rotate(-135deg); }
 .sg-disclosure > summary:focus-visible { outline-offset: calc(-1 * var(--sg-border-width-thick)); }
@@ -1117,13 +1149,13 @@
    The six dots light one after another, clockwise, each fading behind the next. Set --sg-run-phase on
    an icon to desynchronise several. Static under reduced motion. */
 @keyframes sg-run-dot { 0% { opacity: 1; } 30% { opacity: 0.55; } 50%, 100% { opacity: 0.25; } }
-.sg-icon.sg-tone-run circle { opacity: 0.25; animation: sg-run-dot var(--sg-duration-pulse) linear infinite; }
-.sg-icon.sg-tone-run circle:nth-child(1) { animation-delay: var(--sg-run-phase, 0s); }
-.sg-icon.sg-tone-run circle:nth-child(2) { animation-delay: calc(var(--sg-run-phase, 0s) + var(--sg-duration-pulse) / 6); }
-.sg-icon.sg-tone-run circle:nth-child(4) { animation-delay: calc(var(--sg-run-phase, 0s) + var(--sg-duration-pulse) / 6 * 2); }
-.sg-icon.sg-tone-run circle:nth-child(6) { animation-delay: calc(var(--sg-run-phase, 0s) + var(--sg-duration-pulse) / 6 * 3); }
-.sg-icon.sg-tone-run circle:nth-child(5) { animation-delay: calc(var(--sg-run-phase, 0s) + var(--sg-duration-pulse) / 6 * 4); }
-.sg-icon.sg-tone-run circle:nth-child(3) { animation-delay: calc(var(--sg-run-phase, 0s) + var(--sg-duration-pulse) / 6 * 5); }
+.sg-icon.sg-tone-run circle { opacity: 0.25; animation: sg-run-dot var(--sg-duration-pulse) var(--sg-easing-linear) infinite; }
+.sg-icon.sg-tone-run circle:nth-child(1) { animation-delay: var(--sg-run-phase, var(--sg-duration-instant)); }
+.sg-icon.sg-tone-run circle:nth-child(2) { animation-delay: calc(var(--sg-run-phase, var(--sg-duration-instant)) + var(--sg-duration-pulse) / 6); }
+.sg-icon.sg-tone-run circle:nth-child(4) { animation-delay: calc(var(--sg-run-phase, var(--sg-duration-instant)) + var(--sg-duration-pulse) / 6 * 2); }
+.sg-icon.sg-tone-run circle:nth-child(6) { animation-delay: calc(var(--sg-run-phase, var(--sg-duration-instant)) + var(--sg-duration-pulse) / 6 * 3); }
+.sg-icon.sg-tone-run circle:nth-child(5) { animation-delay: calc(var(--sg-run-phase, var(--sg-duration-instant)) + var(--sg-duration-pulse) / 6 * 4); }
+.sg-icon.sg-tone-run circle:nth-child(3) { animation-delay: calc(var(--sg-run-phase, var(--sg-duration-instant)) + var(--sg-duration-pulse) / 6 * 5); }
 @media (prefers-reduced-motion: reduce) { :root:not([data-motion="full"]) .sg-icon.sg-tone-run circle { opacity: 1; } }
 [data-motion="reduce"] .sg-icon.sg-tone-run circle { opacity: 1; }
 
@@ -1145,7 +1177,7 @@
 }
 .sg-dot--done { background: var(--sg-status-done-fg); }
 .sg-dot--err { background: var(--sg-status-err-fg); }
-.sg-dot--pulse { animation: sg-pulse var(--sg-duration-pulse) ease-in-out infinite; }
+.sg-dot--pulse { animation: sg-pulse var(--sg-duration-pulse) var(--sg-easing-standard) infinite; }
 
 /* ------------------------------------------------------------------ link button
    Inherits the surrounding type; underlines on hover. --underlined keeps a faint underline at rest. */
@@ -1162,7 +1194,7 @@
   text-decoration-color: transparent;
   text-underline-offset: calc(var(--sg-space-2) + var(--sg-border-width-hairline));
   cursor: pointer;
-  transition: text-decoration-color var(--sg-duration-fast), color var(--sg-duration-fast);
+  transition: text-decoration-color var(--sg-duration-fast) var(--sg-easing-standard), color var(--sg-duration-fast) var(--sg-easing-standard);
 }
 .sg-link:hover { color: var(--sg-text-primary); text-decoration-color: var(--sg-border-strong); }
 .sg-link--subtle { color: var(--sg-text-subtle); }
@@ -1251,7 +1283,7 @@
 /* ------------------------------------------------------------------ menu
    A popover of actions (right-click, ⋯): an icon and a verb per row, no title, no description. Groups are split by
    .sg-popover__rule; the destructive action comes last, in the error tone. */
-.sg-menu { display: grid; padding: var(--sg-space-4); outline: none; }
+.sg-menu { display: grid; gap: var(--sg-space-2); padding: var(--sg-space-4); outline: none; }
 .sg-menu > .sg-popover__rule { margin: var(--sg-space-4) 0; }
 .sg-menu__item {
   display: flex;
@@ -1267,6 +1299,7 @@
   border: 0;
   border-radius: var(--sg-radius-md);
   cursor: pointer;
+  transition: background-color var(--sg-duration-fast) var(--sg-easing-standard), color var(--sg-duration-fast) var(--sg-easing-standard);
 }
 .sg-menu__item > .sg-icon { flex: none; width: var(--sg-size-icon-md); height: var(--sg-size-icon-md); color: var(--sg-text-secondary); }
 .sg-menu__item:hover:not(:disabled), .sg-menu__item:focus-visible { background: var(--sg-state-hover-control); outline: none; }

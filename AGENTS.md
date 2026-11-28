@@ -65,5 +65,13 @@ Read `PRODUCT.md` first.
   before: keycaps 2.7/2.3 top/bottom and 4 at the side, chip glyphs 6/6 and 7, status glyphs
   5/5 and 7, the ghost switch 6/6 and 8, and the icon button 28 wide by 24 tall. Keycaps in a
   button stretch to its height minus a 3px margin, so the inset holds at every button size.
+- 2026-11-28: one motion vocabulary. Before, ~20 transitions used token durations but the
+  browser's default curve, and inputs, tab underlines, menu and listbox rows, table rows and
+  every overlay snapped. Now: colour on `duration.fast`, state on `duration.base`, overlay
+  entrance (fade, 2px drop) on `duration.base` or `duration.slow` for dialogs, all on
+  `easing.standard`; overlays leave at once. Entrances use `@starting-style` and the
+  `translate` property, so no script and no clash with an app's positioning transform.
+  stylelint refuses `ms`/`s`, `transition: all` and keyword curves; `tests/motion.spec.mjs`
+  checks the curve on every transition, the listbox entrance timing, and reduced motion.
 
 Every agent follows the shared rules in `.toolkit/RULES.md` (managed by jb-toolkit); deliberate exceptions are in `.jb-exceptions`.

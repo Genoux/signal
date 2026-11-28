@@ -22,6 +22,11 @@ export default {
     'color-no-hex': true,
     'color-named': 'never',
     'function-disallowed-list': ['rgb', 'rgba', 'hsl', 'hsla', 'hwb', 'lab', 'lch', 'oklab', 'oklch'],
-    'unit-disallowed-list': ['px', { ignoreMediaFeatureNames: { px: ['min-width', 'max-width', 'width'] } }],
+    'unit-disallowed-list': [['px', 'ms', 's'], { ignoreMediaFeatureNames: { px: ['min-width', 'max-width', 'width'] } }],
+    // Motion comes from duration and easing tokens: no "all", no browser keyword curves.
+    'declaration-property-value-disallowed-list': {
+      '/^transition(-property)?$/': [/\ball\b/],
+      '/^(transition|animation)(-timing-function)?$/': [/(^|[\s,])(ease|ease-in|ease-out|ease-in-out|linear|step-start|step-end)(?=$|[\s,])/],
+    },
   },
 };
