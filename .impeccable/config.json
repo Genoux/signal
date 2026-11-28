@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "border-accent-on-rounded",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-11-28T13:07:05.033Z",
+        "reason": "agent: every hit is the kbd keycap (css/signal.css:356); its thick grey bottom edge is the documented keycap depth, not an accent stripe"
+      }
+    ]
+  }
+}

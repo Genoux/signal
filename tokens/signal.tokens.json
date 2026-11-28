@@ -9,7 +9,7 @@
         },
         "fog": {
           "colorScheme": "light",
-          "status": "pending owner approval (Hangar roadmap open question 7)"
+          "status": "pending owner approval"
         }
       }
     }
@@ -444,7 +444,7 @@
               "alpha": 0.06
             }
           },
-          "dev.signal.source": "Overview build; Hangar used state.hover (4%) here."
+          "dev.signal.source": "Overview build."
         },
         "$description": "Hover wash on borderless controls (title-bar button, segmented cells)."
       },
@@ -636,7 +636,7 @@
               "alpha": 0.2
             }
           },
-          "dev.signal.source": "Overview 20%; Hangar 18%."
+          "dev.signal.source": "Overview 20%."
         },
         "$description": "Primary button fill on hover."
       },
@@ -693,7 +693,7 @@
               "alpha": 0.6
             }
           },
-          "dev.signal.source": "Overview 60%; Hangar 55%."
+          "dev.signal.source": "Overview 60%."
         },
         "$description": "Primary button border; selected row inset ring."
       }
@@ -787,7 +787,7 @@
                 "alpha": 0.06
               }
             },
-            "dev.signal.source": "Overview 6%; Hangar 8%."
+            "dev.signal.source": "Overview 6%."
           },
           "$description": "Tinted container fill (attention card)."
         },
@@ -850,7 +850,7 @@
                 "alpha": 0.06
               }
             },
-            "dev.signal.source": "Overview 6%; Hangar 8%."
+            "dev.signal.source": "Overview 6%."
           },
           "$description": "Tinted container fill (attention card)."
         },
@@ -913,7 +913,7 @@
                 "alpha": 0.06
               }
             },
-            "dev.signal.source": "Overview 6%; Hangar 8%."
+            "dev.signal.source": "Overview 6%."
           },
           "$description": "Tinted container fill (attention card)."
         },
@@ -976,7 +976,7 @@
                 "alpha": 0.06
               }
             },
-            "dev.signal.source": "Overview 6%; Hangar 8%."
+            "dev.signal.source": "Overview 6%."
           },
           "$description": "Tinted container fill (attention card)."
         },
@@ -1193,7 +1193,7 @@
               "alpha": 0.86
             }
           },
-          "dev.signal.source": "Overview label-scrim 86%; Hangar floor.labelBg 80%."
+          "dev.signal.source": "Overview label-scrim 86%."
         },
         "$description": "Backing of labels drawn over content (map labels)."
       }
@@ -1244,6 +1244,16 @@
       "semibold": {
         "$value": 600
       }
+    },
+    "opticalOffset": {
+      "$type": "dimension",
+      "mono": {
+        "$value": {
+          "value": 0.02,
+          "unit": "em"
+        },
+        "$description": "How far a lowercase mono label's x-height sits above the centre of its line box. Controls move the label down by this much; tests/alignment.spec.mjs measures it."
+      }
     }
   },
   "type": {
@@ -1264,7 +1274,7 @@
       },
       "$description": "Panel and page title.",
       "$extensions": {
-        "dev.signal.source": "Overview Today and settings headings (500, -0.005em); Hangar type.sansLg was 600."
+        "dev.signal.source": "Overview Today and settings headings (500, -0.005em)."
       }
     },
     "headline": {
@@ -1283,7 +1293,7 @@
       },
       "$description": "Largest type in an app view (brief title, dialog title).",
       "$extensions": {
-        "dev.signal.source": "Overview headline; Hangar type.sansMd was 600 / 22px."
+        "dev.signal.source": "Overview headline."
       }
     },
     "title": {
@@ -1334,7 +1344,7 @@
       },
       "$description": "Row titles, questions, toasts.",
       "$extensions": {
-        "dev.signal.source": "Overview body; Hangar type.sansSm was 13/20."
+        "dev.signal.source": "Overview body."
       }
     },
     "bodyStrong": {
@@ -1399,10 +1409,7 @@
         },
         "lineHeight": 1.5385
       },
-      "$description": "Terminal, palette input.",
-      "$extensions": {
-        "dev.signal.source": "Hangar type.monoMd."
-      }
+      "$description": "Terminal, palette input."
     },
     "code": {
       "$value": {
@@ -1436,7 +1443,7 @@
       },
       "$description": "Buttons, tabs, breadcrumbs, segmented controls.",
       "$extensions": {
-        "dev.signal.source": "Overview control; Hangar type.monoSm was 12/18."
+        "dev.signal.source": "Overview control."
       }
     },
     "status": {
@@ -1510,7 +1517,7 @@
       "$description": "Ages, agent and host lines, row summaries, keycaps, tags.",
       "$extensions": {
         "dev.signal.fontVariantNumeric": "tabular-nums",
-        "dev.signal.source": "Overview meta; Hangar type.monoXs."
+        "dev.signal.source": "Overview meta."
       }
     },
     "section": {
@@ -1531,7 +1538,7 @@
       "$extensions": {
         "dev.signal.textTransform": "uppercase",
         "dev.signal.letterSpacingEm": 0.06,
-        "dev.signal.source": "Overview section (400); Hangar type.label was 500."
+        "dev.signal.source": "Overview section (400)."
       }
     },
     "badge": {
@@ -1641,7 +1648,7 @@
       }
     },
     "$type": "dimension",
-    "$description": "4px base. 6 and 10 come from Overview; the rest from Hangar."
+    "$description": "4px base. 6 and 10 were added for Overview."
   },
   "radius": {
     "$type": "dimension",
@@ -1817,12 +1824,26 @@
         "unit": "px"
       }
     },
+    "tag": {
+      "$value": {
+        "value": 20,
+        "unit": "px"
+      },
+      "$description": "Quiet hairline chip (sample data)."
+    },
     "callout": {
       "$value": {
         "value": 20,
         "unit": "px"
       },
       "$description": "Callout height."
+    },
+    "progress": {
+      "$value": {
+        "value": 4,
+        "unit": "px"
+      },
+      "$description": "Progress bar track."
     },
     "dot": {
       "$value": {
@@ -1935,7 +1956,7 @@
         "value": 340,
         "unit": "px"
       },
-      "$description": "Right rail. Overview 340; Hangar 280."
+      "$description": "Right rail. Overview 340."
     },
     "railMin": {
       "$value": {
@@ -2093,7 +2114,7 @@
         "value": 3200,
         "unit": "ms"
       },
-      "$description": "How long a toast stays. Overview 3200; Hangar 5000."
+      "$description": "How long a toast stays. Overview 3200."
     }
   },
   "easing": {

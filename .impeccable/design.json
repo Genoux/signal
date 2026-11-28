@@ -1,0 +1,169 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-28T00:00:00Z",
+  "title": "Design System: signal",
+  "extensions": {
+    "colorMeta": {
+      "graphite-ground": { "role": "neutral", "displayName": "Graphite Ground", "canonical": "#202123", "tonalRamp": ["#1a1b1c", "#202123", "#262729", "#2e2e30", "#303133", "#424345", "#727375", "#abacae"] },
+      "graphite-raised": { "role": "neutral", "displayName": "Graphite Raised", "canonical": "#262729" },
+      "graphite-sunken": { "role": "neutral", "displayName": "Graphite Sunken", "canonical": "#1a1b1c" },
+      "graphite-selected": { "role": "neutral", "displayName": "Graphite Selected", "canonical": "#2e2e30" },
+      "hairline": { "role": "neutral", "displayName": "Hairline", "canonical": "#303133" },
+      "hairline-strong": { "role": "neutral", "displayName": "Hairline Strong", "canonical": "#424345" },
+      "control-edge": { "role": "neutral", "displayName": "Control Edge", "canonical": "#77787a" },
+      "ink": { "role": "neutral", "displayName": "Ink", "canonical": "#e9e9eb" },
+      "ink-dim": { "role": "neutral", "displayName": "Ink Dim", "canonical": "#abacae" },
+      "ink-subtle": { "role": "neutral", "displayName": "Ink Subtle", "canonical": "#9b9c9e" },
+      "ink-faint": { "role": "neutral", "displayName": "Ink Faint", "canonical": "#727375" },
+      "hand-violet": { "role": "primary", "displayName": "Hand Violet", "canonical": "oklch(69.0% 0.152 278)", "tonalRamp": ["#090a17", "#202243", "#3b3e76", "#585cad", "#777dde", "#9ea7f3", "#c5ccff", "#e6ecff"] },
+      "needs-you-amber": { "role": "secondary", "displayName": "Needs-You Amber", "canonical": "oklch(84.4% 0.148 80)", "tonalRamp": ["#110a01", "#352200", "#5e3e00", "#8a5c00", "#b57d00", "#d2a65a", "#eccc97", "#ffebc6"] },
+      "done-sage": { "role": "tertiary", "displayName": "Done Sage", "canonical": "oklch(76.4% 0.077 160)", "tonalRamp": ["#060d09", "#182b21", "#2d4d3c", "#43725a", "#60977a", "#8fb9a2", "#bbdac8", "#dff5e8"] },
+      "failed-coral": { "role": "tertiary", "displayName": "Failed Coral", "canonical": "oklch(69.0% 0.170 29)", "tonalRamp": ["#160604", "#421711", "#732a21", "#a83e31", "#d95c4c", "#f28f7f", "#ffbbaf", "#ffe0d6"] },
+      "running-frost": { "role": "tertiary", "displayName": "Running Frost", "canonical": "oklch(85.5% 0.012 252)", "tonalRamp": ["#0a0b0c", "#252729", "#424549", "#62676c", "#848a90", "#aaaeb3", "#ced1d5", "#eceff1"] }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Rare onboarding headlines only." },
+      "headline": { "displayName": "Headline", "purpose": "The largest type in an app view." },
+      "title": { "displayName": "Title", "purpose": "Card titles." },
+      "body": { "displayName": "Body", "purpose": "Rows, questions, toasts; the page default." },
+      "body-small": { "displayName": "Body Small", "purpose": "Explanations in Ink Dim." },
+      "terminal": { "displayName": "Terminal", "purpose": "Terminal output." },
+      "control": { "displayName": "Control", "purpose": "Buttons, tabs, segmented cells." },
+      "meta": { "displayName": "Meta", "purpose": "Ages, agent lines, tags, keycaps; tabular." },
+      "section": { "displayName": "Section", "purpose": "Uppercase list heads, always with a count." },
+      "badge": { "displayName": "Badge", "purpose": "The amber waiting count." }
+    },
+    "shadows": [
+      { "name": "tooltip", "value": "0px 6px 18px 0px rgb(0 0 0 / 0.5)", "purpose": "Floating detail." },
+      { "name": "toast", "value": "0px 8px 24px 0px rgb(0 0 0 / 0.5)", "purpose": "Confirmations." },
+      { "name": "popover", "value": "0px 10px 28px 0px rgb(0 0 0 / 0.55)", "purpose": "Popovers and menus." },
+      { "name": "dialog", "value": "0px 10px 28px 0px rgb(0 0 0 / 0.55)", "purpose": "Dialogs over a 45% black scrim." }
+    ],
+    "motion": [
+      { "name": "duration-fast", "value": "80ms", "purpose": "Hover and press colour." },
+      { "name": "duration-base", "value": "140ms", "purpose": "Switches and the tab underline." },
+      { "name": "duration-slow", "value": "220ms", "purpose": "Toasts and dialogs." },
+      { "name": "duration-pulse", "value": "1200ms", "purpose": "One cycle of the running glyph." },
+      { "name": "easing-standard", "value": "cubic-bezier(0.2, 0, 0, 1)", "purpose": "Entering overlays and state changes." },
+      { "name": "easing-exit", "value": "cubic-bezier(0.4, 0, 1, 1)", "purpose": "Leaving overlays." },
+      { "name": "easing-settle", "value": "cubic-bezier(0.16, 1, 0.3, 1)", "purpose": "Settling after a drag." }
+    ],
+    "breakpoints": []
+  },
+  "components": [
+    {
+      "name": "Button",
+      "kind": "button",
+      "refersTo": "button",
+      "description": "The 26px keycapped default action.",
+      "html": "<button class=\"ds-btn\">retry</button>",
+      "css": ".ds-btn { height: var(--sg-size-button, 26px); display: inline-flex; align-items: center; padding: 2px 8px 0 4px; font: var(--sg-type-control, 400 12px/1.45 monospace); color: var(--sg-text-primary, #e9e9eb); background: var(--sg-surface-sunken, #1a1b1c); border: 1px solid var(--sg-border-default, #424345); border-radius: var(--sg-radius-md, 5px); cursor: pointer; transition: background-color 80ms, border-color 80ms; } .ds-btn:hover { background: var(--sg-state-hover-control, rgb(233 233 235 / 0.06)); } .ds-btn:focus-visible { outline: 2px solid var(--sg-border-focus, #888ff7); outline-offset: 1px; }"
+    },
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "One per container; a violet tint, never a solid fill.",
+      "html": "<button class=\"ds-btn-primary\">open in orca</button>",
+      "css": ".ds-btn-primary { height: var(--sg-size-button, 26px); display: inline-flex; align-items: center; padding: 2px 8px 0 8px; font: var(--sg-type-control, 400 12px/1.45 monospace); color: var(--sg-text-primary, #e9e9eb); background: var(--sg-accent-bg, rgb(136 143 247 / 0.12)); border: 1px solid var(--sg-accent-border, rgb(136 143 247 / 0.6)); border-radius: var(--sg-radius-md, 5px); cursor: pointer; transition: background-color 80ms; } .ds-btn-primary:hover { background: var(--sg-accent-bg-hover, rgb(136 143 247 / 0.2)); } .ds-btn-primary:active { background: var(--sg-accent-bg-pressed, rgb(136 143 247 / 0.24)); } .ds-btn-primary:focus-visible { outline: 2px solid var(--sg-border-focus, #888ff7); outline-offset: 1px; }"
+    },
+    {
+      "name": "Ghost Button",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Borderless title-bar button.",
+      "html": "<button class=\"ds-btn-ghost\">fit</button>",
+      "css": ".ds-btn-ghost { height: var(--sg-size-control-sm, 24px); display: inline-flex; align-items: center; padding: 2px 8px 0; font: var(--sg-type-control, 400 12px/1.45 monospace); color: var(--sg-text-secondary, #abacae); background: none; border: 0; border-radius: var(--sg-radius-md, 5px); cursor: pointer; transition: background-color 80ms, color 80ms; } .ds-btn-ghost:hover { color: var(--sg-text-primary, #e9e9eb); background: var(--sg-state-hover-control, rgb(233 233 235 / 0.06)); } .ds-btn-ghost:focus-visible { outline: 2px solid var(--sg-border-focus, #888ff7); outline-offset: 1px; }"
+    },
+    {
+      "name": "Input",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "30px text field outlined by the control edge.",
+      "html": "<input class=\"ds-input\" placeholder=\"filter sessions\">",
+      "css": ".ds-input { height: var(--sg-size-control-lg, 30px); padding: 0 10px; font: var(--sg-type-body, 400 13px/1.45 sans-serif); color: var(--sg-text-primary, #e9e9eb); background: var(--sg-surface-sunken, #1a1b1c); border: 1px solid var(--sg-border-control, #77787a); border-radius: var(--sg-radius-md, 5px); } .ds-input::placeholder { color: var(--sg-text-subtle, #9b9c9e); } .ds-input:focus { outline: none; border-color: var(--sg-accent-border, rgb(136 143 247 / 0.6)); }"
+    },
+    {
+      "name": "Tabs",
+      "kind": "nav",
+      "refersTo": "tab",
+      "description": "Equal-width underline tabs.",
+      "html": "<div class=\"ds-tabs\" role=\"tablist\"><button class=\"ds-tab\" role=\"tab\" aria-selected=\"true\">sessions</button><button class=\"ds-tab\" role=\"tab\" aria-selected=\"false\">hosts</button></div>",
+      "css": ".ds-tabs { display: flex; border-bottom: 1px solid var(--sg-border-subtle, #303133); } .ds-tab { position: relative; flex: 1 1 0; height: var(--sg-size-tab-bar, 34px); font: var(--sg-type-control, 400 12px/1.45 monospace); color: var(--sg-text-subtle, #9b9c9e); background: none; border: 0; cursor: pointer; transition: color 80ms; } .ds-tab:hover { color: var(--sg-text-primary, #e9e9eb); } .ds-tab[aria-selected=\"true\"] { color: var(--sg-text-primary, #e9e9eb); } .ds-tab[aria-selected=\"true\"]::after { content: \"\"; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--sg-text-primary, #e9e9eb); } .ds-tab:focus-visible { outline: 2px solid var(--sg-border-focus, #888ff7); outline-offset: -2px; }"
+    },
+    {
+      "name": "Tag and Badge",
+      "kind": "chip",
+      "refersTo": "tag",
+      "description": "A quiet hairline mono tag beside the amber waiting count.",
+      "html": "<span class=\"ds-tag\">sample data</span> <span class=\"ds-badge\">2</span>",
+      "css": ".ds-tag { display: inline-block; padding: 1px 6px; font: var(--sg-type-meta, 400 11px/1.45 monospace); color: var(--sg-text-subtle, #9b9c9e); border: 1px solid var(--sg-border-subtle, #303133); border-radius: var(--sg-radius-sm, 3px); } .ds-badge { display: inline-flex; align-items: center; justify-content: center; min-width: 15px; height: 12px; padding: 0 2px; font: var(--sg-type-badge, 500 10.5px/1 monospace); font-variant-numeric: tabular-nums; color: var(--sg-text-on-accent, #1a1b1c); background: var(--sg-status-wait-fg, #fec04a); border-radius: var(--sg-radius-hair, 2px); }"
+    },
+    {
+      "name": "Attention Card",
+      "kind": "card",
+      "refersTo": "attention-card",
+      "description": "The amber needs-you card; the one loud surface.",
+      "html": "<div class=\"ds-attn\" tabindex=\"0\"><div class=\"ds-attn__head\"><svg class=\"ds-attn__glyph\" viewBox=\"0 0 12 12\" aria-hidden=\"true\"><path d=\"M6 1 11 6 6 11 1 6Z\" fill=\"currentColor\"/></svg><span class=\"ds-attn__title\">Fix sync conflict on reconnect</span><span class=\"ds-attn__age\">waiting 18m</span></div><div class=\"ds-attn__meta\">claude · macbook:gramly · wants to run a command</div></div>",
+      "css": ".ds-attn { display: grid; gap: 6px; padding: 10px 12px; color: var(--sg-text-primary, #e9e9eb); background: var(--sg-status-wait-bg, rgb(254 192 74 / 0.06)); border: 1px solid var(--sg-status-wait-border, rgb(254 192 74 / 0.4)); border-radius: var(--sg-radius-lg, 6px); cursor: pointer; } .ds-attn:focus-visible { outline: none; border-color: transparent; box-shadow: 0 0 0 2px var(--sg-border-focus, #888ff7); } .ds-attn__head { display: flex; align-items: baseline; gap: 8px; } .ds-attn__glyph { width: 12px; height: 12px; flex: none; color: var(--sg-status-wait-fg, #fec04a); align-self: center; } .ds-attn__title { flex: 1; font: var(--sg-type-body-strong, 500 13px/1.45 sans-serif); } .ds-attn__age, .ds-attn__meta { font: var(--sg-type-meta, 400 11px/1.45 monospace); font-variant-numeric: tabular-nums; color: var(--sg-text-subtle, #9b9c9e); }"
+    },
+    {
+      "name": "List Row",
+      "kind": "custom",
+      "refersTo": "list-row",
+      "description": "Glyph, title, age and a meta line; the workhorse.",
+      "html": "<button class=\"ds-row\"><svg class=\"ds-row__glyph\" viewBox=\"0 0 12 12\" aria-hidden=\"true\"><path d=\"M2.5 6.2 5 8.7 9.5 3.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"/></svg><span class=\"ds-row__title\">Keyboard map</span><span class=\"ds-row__age\">41m</span><span class=\"ds-row__meta\">codex · done</span></button>",
+      "css": ".ds-row { display: grid; grid-template-columns: 14px minmax(0, 1fr) auto; column-gap: 8px; row-gap: 1px; align-items: baseline; width: 100%; padding: 8px 10px; font: var(--sg-type-body, 400 13px/1.45 sans-serif); color: var(--sg-text-primary, #e9e9eb); text-align: left; background: none; border: 0; border-radius: var(--sg-radius-md, 5px); cursor: pointer; transition: background-color 80ms; } .ds-row:hover { background: var(--sg-state-hover, rgb(233 233 235 / 0.04)); } .ds-row:focus-visible { outline: 2px solid var(--sg-border-focus, #888ff7); outline-offset: 1px; } .ds-row__glyph { width: 12px; height: 12px; color: var(--sg-status-done-fg, #86c2a2); } .ds-row__age, .ds-row__meta { font: var(--sg-type-meta, 400 11px/1.45 monospace); font-variant-numeric: tabular-nums; color: var(--sg-text-subtle, #9b9c9e); } .ds-row__meta { grid-column: 2 / -1; }"
+    },
+    {
+      "name": "Tooltip",
+      "kind": "custom",
+      "refersTo": "tooltip",
+      "description": "Floating detail; one of four elements allowed a shadow.",
+      "html": "<div class=\"ds-tooltip\" role=\"tooltip\">flow · pnpm test · exit 1 · 3 failing</div>",
+      "css": ".ds-tooltip { width: max-content; max-width: 280px; padding: 8px 12px; font: var(--sg-type-body, 400 13px/1.45 sans-serif); color: var(--sg-text-primary, #e9e9eb); background: var(--sg-surface-overlay, #262729); border: 1px solid var(--sg-border-default, #424345); border-radius: var(--sg-radius-md, 5px); box-shadow: var(--sg-shadow-tooltip, 0 6px 18px rgb(0 0 0 / 0.5)); }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Quiet Instrument Panel",
+    "overview": "Signal is a bank of graphite gauges that stays dark until a lamp lights. The chrome is grey in one or two tonal steps, divided by hairlines; nothing on it glows, tints, pulses or lifts for attention. When something waits on the owner, one amber lamp lights wherever that thing is shown, and it is the loudest mark on the screen by a wide margin. Everything else (activity, success, failure) speaks a step quieter, and running is quietest of all.\n\nThe panel is dense and legible, built for a person who glances, not one who browses. Type is small (13px body) and precise; facts are set in mono with tabular figures so a changing number never shifts its neighbours. Every fact is visible before you act: a status is a glyph, a colour and a word together, never one alone. Depth is almost absent: bars, cards, rows and buttons sit flat on the panel, and only things that float above it (tooltip, toast, popover, dialog) cast a shadow.\n\nThe default theme is Signal (dark). Fog (light) exists in the tokens but is not approved; its values come from Hangar and are listed in docs/reference/gaps.md. The frontmatter on this file records Signal. Tokens in tokens/signal.tokens.json are the source of truth; this file describes how to use them.",
+    "keyCharacteristics": [
+      "Graphite chrome, one or two tonal steps apart, divided by 1px hairlines.",
+      "One loud colour, needs-you amber, reserved for things waiting on the owner.",
+      "Violet is the owner's own hand: focus, selection, the primary action, dragging.",
+      "Mono for machines, sans for prose; tabular figures for every number that updates.",
+      "Flat by default; shadows only on floating overlays.",
+      "Small radii (2px to 6px), small controls (24px to 30px)."
+    ],
+    "rules": [
+      { "name": "The One Lamp Rule", "body": "Amber means \"waiting on you\" and nothing else. No other state, highlight, warning or decoration may borrow it, and when something waits, amber appears everywhere that thing is shown.", "section": "colors" },
+      { "name": "The Grey-Unless Rule", "body": "An element is grey unless it is one of four statuses (run, wait, done, err) or the owner's hand (violet). If you cannot name which, it is grey.", "section": "colors" },
+      { "name": "The Semantic Layer Rule", "body": "Components read sg-surface-*, sg-text-*, sg-border-*, sg-accent-*, sg-status-* and friends. The raw sg-base-* palette is for canvas drawing and deriving values only. Text on a solid fill uses sg-text-on-accent, never literal white or black.", "section": "colors" },
+      { "name": "The Mono-For-Machines Rule", "body": "Names, paths, numbers, commands, controls and labels are mono. Sentences a person reads are sans. Never set a path in sans or a paragraph in mono.", "section": "typography" },
+      { "name": "The Tabular Rule", "body": "Every number that updates (ages, counts, zoom, coordinates) uses tabular figures, via meta, status, badge, .sg-num, output or time.", "section": "typography" },
+      { "name": "The Lowercase Label Rule", "body": "Mono labels are lowercase (open in orca, retry); only section heads are uppercase, through the section role. Sans prose is sentence case.", "section": "typography" },
+      { "name": "The No-Lift Rule", "body": "State is shown with rings and borders, never with lift. Hover is a 4% to 6% ink wash; selection is a tone step plus a violet ring. Nothing rises on hover.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do reserve Needs-You Amber for things waiting on the owner, and show it everywhere that thing appears.",
+      "Do pair every status glyph with its colour and its word.",
+      "Do keep chrome flat: tone steps and 1px hairlines, shadows only on floating overlays.",
+      "Do set machine facts in JetBrains Mono with tabular figures, and prose in Instrument Sans.",
+      "Do separate facts with a middle dot (claude · macbook:gramly) and give every section head a count.",
+      "Do read semantic tokens (sg-surface-*, sg-text-*, sg-status-*), and edit tokens/signal.tokens.json, never the generated CSS.",
+      "Do put app-specific tokens in an extension (--sg-<app>-*) that never redefines core names.",
+      "Do use a 2px violet :focus-visible ring at a 1px offset, following each element's own radius."
+    ],
+    "donts": [
+      "Don't let anything other than a waiting item tint, pulse or move for attention.",
+      "Don't use violet for status, or a status colour for selection or the primary action.",
+      "Don't fill the primary button with solid violet; it is a 12% tint with a 60% edge.",
+      "Don't lift elements on hover or add shadows to bars, cards, rows or buttons.",
+      "Don't set information in Ink Faint (sg-text-disabled); it is under 4.5:1.",
+      "Don't add decorative icons, emoji or a logo. A new icon is a status or it is not drawn.",
+      "Don't add spacing steps for optical values; sum existing tokens.",
+      "Don't use radii above 6px outside dialogs (8px) and windows (10px).",
+      "Don't write exclamation marks, \"please\", \"oops\", \"successfully\" or \"simply\"."
+    ]
+  }
+}

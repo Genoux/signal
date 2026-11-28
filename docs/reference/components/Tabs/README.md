@@ -13,7 +13,7 @@ Underline tabs in 12px mono: subtle until hovered or selected, with a 2px ink un
 
 ## Anatomy
 
-- Bar height `sg-size-tab-bar` (32px). Tab gap and side inset `sg-space-16`. The bar has a `sg-border-subtle` bottom hairline.
+- Bar height `sg-size-tab-bar` (32px). Tabs share the bar in equal cells, label centred. The bar has a `sg-border-subtle` bottom hairline.
 - Tab type `control`, colour `sg-text-subtle`. Hovered and selected tabs go to `sg-text-primary` over `sg-duration-fast`.
 - The selected tab's underline is `sg-border-width-thick`, in `sg-text-primary`, sitting on the divider.
 

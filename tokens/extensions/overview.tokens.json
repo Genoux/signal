@@ -27,7 +27,7 @@
         },
         "$description": "Top face of a project plate.",
         "$extensions": {
-          "dev.signal.derive": "mix(base.bg, base.panel, 0.5); same as Hangar color.floor.plate"
+          "dev.signal.derive": "mix(base.bg, base.panel, 0.5)"
         }
       },
       "plateFaceLeft": {

@@ -12,7 +12,7 @@ A list row: a 14px status glyph, the title, a right-aligned age, and a meta line
   - the status glyph, an `svg.sg-icon` with its tone class;
   - `<span class="sg-row__title">`, the task in sans;
   - `<span class="sg-row__age">`, such as `9m`;
-  - `<span class="sg-row__meta">`, a middle-dot summary such as `flow · pnpm test · exit 1`.
+  - `<span class="sg-row__meta">`, a middle-dot summary such as `billing · pnpm test · exit 1`.
 - `.sg-row--err` for a failed row, whose meta line turns `sg-status-err-fg`.
 - `.is-selected`, or `aria-selected="true"`, for the selected row.
 
