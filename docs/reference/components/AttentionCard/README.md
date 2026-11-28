@@ -11,7 +11,7 @@ The yellow "needs you" card: the one tinted container in Signal. It shows a wait
 
 - `.sg-attn` on a focusable element (`tabindex="0"`, or an `a` or `button`), holding these parts in order:
   - `__title`: the task, in sans sentence case.
-  - `__meta`: agent and host, such as `claude · macbook:gramly`.
+  - `__meta`: agent and host, such as `assistant · laptop:atlas`.
   - `__status`: the wait glyph, the ask in a `<span>`, then `<em class="sg-attn__age">`.
   - Either `__cmd` (the command, led by `<i class="sg-prompt">$</i>`) or `__question` (the question, in sans).
   - `__actions`: one `.sg-btn--primary` and any plain buttons.

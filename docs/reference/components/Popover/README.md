@@ -1,0 +1,21 @@
+# Popover
+
+A floating panel for legends, lists and keys. Menus are popovers too.
+
+## When to use
+
+- Detail that belongs to a control: what the status bar's counts are, which keys work.
+
+## What you provide
+
+- `<div class="sg-popover">` with an optional `__title`, content, `__rule` separators, `__legend` and `__keys`. Positioning, opening and closing are the app's job.
+
+## Anatomy
+
+- Width between `sg-size-popover-min-w` and `sg-size-popover-max-w`, `sg-surface-overlay`, `sg-radius-lg`.
+- It floats, so it casts `sg-shadow-popover` and sits on `sg-z-popover`.
+
+## Do and don't
+
+- Do close it on Escape and on a click outside, and return focus to its control.
+- Don't put a form in a popover; use a Dialog.

@@ -8,24 +8,62 @@ Read `PRODUCT.md` first.
 ## Stack
 
 - Plain CSS custom properties generated from DTCG JSON tokens by a single Node
-  script (`scripts/build.mjs`), no dependencies. Why: the consumers (Overview,
-  Hangar) use different frameworks, so the system cannot depend on one.
+  script (`scripts/build.mjs`), no dependencies. Why: consumers may use different
+  frameworks, so the system cannot depend on one.
 - Node >= 18 (`engines`); CI uses the latest LTS.
+- Dev-only tools: Playwright (screenshots and axe), stylelint. Fonts come from
+  `@fontsource` in tests so renders never depend on Google Fonts or the network.
+  None of them ship in the package.
 
 ## Layout
 
 - `tokens/signal.tokens.json` — the single token source (DTCG).
 - `tokens/extensions/` and `css/extensions/` — per-app extensions, tokens only.
 - `css/signal.css`: the block between the `@sg-tokens` markers is generated, the base styles are hand-written. `css/components.css` holds the plain-CSS components.
-- `scripts/build.mjs` — generates `css/signal.css` and the extension CSS; `--check` fails when generated files drift from the source.
+- `scripts/build.mjs` — generates `css/signal.css`, the extension CSS, and the component
+  docs: `docs/reference/components/bundle.css` and one `preview.html` per element marked
+  `data-doc="Name"` in `index.html` (card meta in `data-doc-group`, `-height`, `-width`,
+  wrapper classes in `data-doc-stage`). `--check` fails when generated files drift from the
+  source, or when a component folder's README and its `data-doc` example do not pair up.
+  Why: the previews were hand copies and the bundle a 0.1.0 snapshot, so cards showed old CSS.
 - `index.html` — live reference of every token and component.
 - `docs/reference/` — token reference and known gaps.
-- `scripts/check` — runs `npm run check` (`node scripts/build.mjs --check`). CI runs exactly this.
+- `tests/` — Playwright suite over `index.html`: one screenshot per specimen per theme
+  (`tests/__screenshots__/`), an axe WCAG 2.2 AA scan per theme, label and glyph centring
+  (`alignment.spec.mjs`), and coverage (`coverage.spec.mjs`): every `.sg-*` class and
+  `.is-*` state in `css/components.css` must appear on the page, or no other test sees it.
+  A new component or state therefore ships with its specimen.
+- `scripts/test` — runs the suite on Ubuntu 24.04: the CI runner, or locally the matching
+  `mcr.microsoft.com/playwright` image. Without docker it runs every other suite and prints
+  `SKIPPED` for the screenshots. Pass `--update-snapshots` after an intended visual change.
+- stylelint is pinned to 17: 18 requires Node 22.22.2, newer than the owner's machine
+  (22.22.1 on 2026-11-28).
+- `stylelint.config.mjs` — correctness rules plus "every value is a token": no hex, colour
+  functions or `px` in `css/components.css`.
+- `scripts/check` — runs `npm run check`: token drift, lint, tests. CI runs exactly this.
 
 ## Decisions
 
 - 2026-11-07: adopted jb-toolkit. `scripts/check` delegates to the existing
   `check` script, which verifies generated files match the tokens; there is no
   formatter, linter or test suite in the project yet.
+- 2026-11-28: added screenshot, axe and stylelint checks, because component glitches
+  (1px label offsets, misalignment) only surfaced inside consuming apps. Screenshots compare
+  with zero tolerance: a 1px shift of the button label changed 399 pixels and failed, and
+  20 repeated runs on unchanged CSS all passed. Baselines must be recorded on Ubuntu 24.04
+  (`scripts/test`), since font rasterisation differs between distributions.
+- 2026-11-28: one centring rule for every fixed-height mono control (top of
+  `css/components.css`, token `font.opticalOffset.mono` = 0.02em). Labels are lowercase, so the
+  rule centres the x-height. Centring the cap band (0.1em), tried first, put labels 0.6 to 1px
+  low; the owner saw it in callouts, chips and the edge marker. Keycaps move with their label so
+  both share a baseline (within 0.2px). `text-box-trim` was rejected: no effect on flex
+  containers in Chromium, and Overview runs on WebKitGTK. `tests/alignment.spec.mjs` fails a
+  label's x-height, a glyph, or a keycap baseline more than 0.5px off; a new mono control joins
+  its list and the rule's selector, and sets only inline padding.
+- 2026-11-28: a box at a control's start or end (glyph, keycap, badge, switch) sits the same
+  distance from that edge as from the top and bottom (`tests/inset.spec.mjs`, 0.5px). Measured
+  before: keycaps 2.7/2.3 top/bottom and 4 at the side, chip glyphs 6/6 and 7, status glyphs
+  5/5 and 7, the ghost switch 6/6 and 8, and the icon button 28 wide by 24 tall. Keycaps in a
+  button stretch to its height minus a 3px margin, so the inset holds at every button size.
 
 Every agent follows the shared rules in `.toolkit/RULES.md` (managed by jb-toolkit); deliberate exceptions are in `.jb-exceptions`.

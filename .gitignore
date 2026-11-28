@@ -21,3 +21,6 @@ dist/
 .next/
 .vercel/
 *.tsbuildinfo
+test-results/
+playwright-report/
+.impeccable/hook.cache.json

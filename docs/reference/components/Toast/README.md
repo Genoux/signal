@@ -19,5 +19,5 @@ A short confirmation of what you just did. It slides in and out in 220ms and lea
 
 ## Do and don't
 
-- Do say what happened: `flow · codex finished keyboard map`.
+- Do say what happened: `billing · builder finished keyboard map`.
 - Don't write "successfully" or use an exclamation mark, and don't use a toast for something that needs the owner. That gets an AttentionCard.

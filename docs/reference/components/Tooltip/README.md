@@ -10,7 +10,7 @@ A floating detail card with a title, a status meta line and an optional command.
 
 - A `<div class="sg-tooltip">` holding:
   - `__title`: the task;
-  - `__meta`: a status glyph and a middle-dot line, such as `needs you · 18m · claude on macbook`;
+  - `__meta`: a status glyph and a middle-dot line, such as `needs you · 18m · assistant on laptop`;
   - optionally `__code`: a command.
 - Positioning is the app's job.
 

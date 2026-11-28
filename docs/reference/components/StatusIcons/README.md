@@ -28,5 +28,5 @@ The five 12px status glyphs: braille dots for running, a diamond for needs you, 
 ## Do and don't
 
 - Do let a coloured parent set the colour instead of a tone class (`.sg-status-item--wait`).
-- The running glyph is static (⠿). Hangar's animated braille spinner is not built.
+- The running glyph animates its six dots, and is static under reduced motion.
 - Don't draw new decorative icons.

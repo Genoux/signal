@@ -1,0 +1,26 @@
+#!/usr/bin/env bash
+# Runs the Playwright suite where the screenshots were recorded: Ubuntu 24.04.
+# CI runs it on the runner; locally it runs in the matching Playwright image, because font rasterisation differs
+# between distributions and a host run would fail on pixels nobody changed. Without docker, the host runs every
+# suite but the screenshots and prints SKIPPED. Extra arguments go to `playwright test`
+# (for example --update-snapshots).
+set -euo pipefail
+cd "$(dirname "$0")/.."
+
+playwright_version=$(node -p "require('@playwright/test/package.json').version")
+image="mcr.microsoft.com/playwright:v${playwright_version}-noble"
+
+if [ -n "${CI:-}" ]; then
+  npx playwright install --with-deps chromium
+  exec npx playwright test "$@"
+fi
+
+if docker info >/dev/null 2>&1; then
+  exec docker run --rm --ipc=host -u "$(id -u):$(id -g)" -e HOME=/tmp -e CI= \
+    -v "$PWD":/work -w /work "$image" npx playwright test "$@"
+fi
+
+# Screenshots compared on another distribution fail on every pixel, so the host runs everything else and says so;
+# CI and the container still compare them.
+echo "SKIPPED: screenshot comparison (docker is not reachable; CI and the container run it). Running every other suite." >&2
+exec npx playwright test --grep-invert screenshot "$@"

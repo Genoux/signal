@@ -60,6 +60,7 @@ h2 + p { margin: var(--sg-space-2) var(--sg-space-4) 0; font: var(--sg-type-meta
 .specimen.wide { grid-column: 1 / -1; }
 .specimen > header { display: flex; justify-content: space-between; gap: var(--sg-space-8); padding: var(--sg-space-8) var(--sg-space-12); font: var(--sg-type-meta); color: var(--sg-text-subtle); border-bottom: var(--sg-border-width-hairline) solid var(--sg-border-subtle); }
 .specimen > header b { font-weight: var(--sg-font-weight-regular); color: var(--sg-text-primary); }
+/* @sg-stage:start */
 .stage { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sg-space-10); padding: var(--sg-space-16); }
 .stage.col { flex-direction: column; align-items: stretch; }
 .stage.raised { background: var(--sg-surface-raised); }
@@ -75,9 +76,16 @@ h2 + p { margin: var(--sg-space-2) var(--sg-space-4) 0; font: var(--sg-type-meta
 .note { margin: 0; font: var(--sg-type-meta); color: var(--sg-text-subtle); }
 .grid-2 { display: grid; gap: var(--sg-space-16); min-width: 0; }
 .static { position: static; transform: none; }
+/* A transform makes the stage the containing block of fixed overlays, so a backdrop and a centred dialog render inside it. */
+.stage.frame { position: relative; display: block; height: calc(4 * var(--sg-space-48)); transform: translateZ(0); overflow: hidden; }
+.fill-box { height: calc(2 * var(--sg-space-48)); }
+/* Positioning a listbox is the app's job; this page puts it under its trigger. */
+.listbox-anchor { position: relative; display: grid; }
+.listbox-anchor > .sg-listbox { position: absolute; top: calc(100% + var(--sg-space-4)); left: 0; right: 0; max-width: none; }
 .pop-stage { display: grid; gap: var(--sg-space-12); justify-items: start; }
 .size-note { font: var(--sg-type-meta); color: var(--sg-text-subtle); }
 .toast-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sg-space-12); }
+/* @sg-stage:end */
 
 @media (max-width: 720px) {
   main { padding: var(--sg-space-16) var(--sg-space-16) var(--sg-space-48); }
@@ -97,7 +105,7 @@ h2 + p { margin: var(--sg-space-2) var(--sg-space-4) 0; font: var(--sg-type-meta
   <div class="ref-crumb"><b>reference</b> · @barrymind/signal</div>
   <div class="ref-right">
     <span class="sg-tag">local</span>
-    <button class="sg-btn" id="theme" type="button" aria-label="Switch theme"><kbd>t</kbd><span id="theme-label">theme · signal</span></button>
+    <button class="sg-btn" id="theme" type="button"><kbd>t</kbd><span id="theme-label">theme · signal</span></button>
   </div>
 </header>
 
@@ -110,8 +118,8 @@ h2 + p { margin: var(--sg-space-2) var(--sg-space-4) 0; font: var(--sg-type-meta
 
     <section class="specimen">
       <header><b>button</b><span>.sg-btn · --primary · --ghost · --lg · --icon · .is-armed</span></header>
-      <div class="stage">
-        <button class="sg-btn sg-btn--primary" type="button"><kbd>Enter</kbd>open in orca</button>
+      <div class="stage" data-doc="Button" data-doc-group="Actions" data-doc-height="120">
+        <button class="sg-btn sg-btn--primary" type="button"><kbd>Enter</kbd>open in editor</button>
         <button class="sg-btn" type="button"><kbd>l</kbd>locate</button>
         <button class="sg-btn" type="button">cancel</button>
         <button class="sg-btn sg-btn--ghost" type="button" aria-pressed="true" id="demo-switch">live demo <span class="sg-switch" aria-hidden="true"></span></button>
@@ -123,42 +131,44 @@ h2 + p { margin: var(--sg-space-2) var(--sg-space-4) 0; font: var(--sg-type-meta
     </section>
 
     <section class="specimen">
-      <header><b>keycap, tag, badge</b><span>kbd · .sg-tag · .sg-badge</span></header>
+      <header><b>keycap, tag, badge</b><span>kbd · .sg-kbd · .sg-tag · .sg-badge</span></header>
       <div class="stage">
-        <kbd>Enter</kbd><kbd>Tab</kbd><kbd>l</kbd><kbd>f</kbd>
-        <span class="sg-tag">sample data</span>
-        <span class="sg-badge">1</span><span class="sg-badge">12</span>
-        <button class="sg-tag sg-tag--button" type="button">esc</button>
+        <kbd data-doc="Kbd" data-doc-group="Chips" data-doc-height="56">Enter</kbd><kbd data-doc="Kbd">Tab</kbd><kbd data-doc="Kbd">l</kbd><kbd data-doc="Kbd">f</kbd><span class="sg-kbd" data-doc="Kbd">Esc</span>
+        <span class="sg-tag" data-doc="Tag" data-doc-group="Chips" data-doc-height="56">sample data</span>
+        <span class="sg-badge" data-doc="Badge" data-doc-group="Chips" data-doc-height="56">1</span><span class="sg-badge" data-doc="Badge">12</span>
+        <button class="sg-tag sg-tag--button" type="button" data-doc="Tag">esc</button>
       </div>
     </section>
 
     <section class="specimen">
-      <header><b>chip, checkbox, icon button, dot</b><span>.sg-chip · .sg-checkbox · .sg-icon-btn · .sg-dot</span></header>
+      <header><b>chip, checkbox, switch, icon button, dot</b><span>.sg-chip · .sg-checkbox · .sg-switch · .is-on · .sg-icon-btn · .sg-dot</span></header>
       <div class="stage">
-        <button class="sg-chip" type="button" aria-pressed="true"><svg class="sg-icon sg-tone-wait" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1 11 6 6 11 1 6Z" fill="currentColor"/></svg><b>2</b> waiting</button>
-        <button class="sg-chip" type="button"><svg class="sg-icon sg-tone-run" viewBox="0 0 12 12" aria-hidden="true"><g fill="currentColor"><circle cx="4" cy="2.5" r="1"/><circle cx="8" cy="2.5" r="1"/><circle cx="4" cy="6" r="1"/><circle cx="8" cy="6" r="1"/><circle cx="4" cy="9.5" r="1"/><circle cx="8" cy="9.5" r="1"/></g></svg><b>4</b> running</button>
-        <button class="sg-chip is-zero" type="button"><svg class="sg-icon sg-tone-err" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 3l6 6M9 3 3 9" stroke="currentColor" stroke-width="1.5"/></svg><b>0</b> failed</button>
-        <span class="sg-checkbox" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2.2 6.4 4.8 9 9.8 3" fill="none" stroke="var(--sg-text-on-accent)" stroke-width="1.8"/></svg></span>
-        <span class="sg-checkbox is-checked" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2.2 6.4 4.8 9 9.8 3" fill="none" stroke="var(--sg-text-on-accent)" stroke-width="1.8"/></svg></span>
-        <button class="sg-icon-btn" type="button" aria-label="Close"><svg class="sg-icon" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 3l6 6M9 3 3 9" stroke="currentColor" stroke-width="1.3"/></svg></button>
-        <button class="sg-icon-btn sg-icon-btn--bordered" type="button" aria-label="Go to session"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 8.5 8.5 3.5M4.5 3.5h4v4" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></button>
-        <span class="sg-dot sg-dot--done" title="connected"></span><span class="sg-dot sg-dot--err" title="offline"></span><span class="sg-dot sg-dot--pulse" title="connecting"></span>
+        <button class="sg-chip" type="button" aria-pressed="true" data-doc="Chip" data-doc-group="Chips" data-doc-height="64"><svg class="sg-icon sg-tone-wait" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1 11 6 6 11 1 6Z" fill="currentColor"/></svg><b>2</b> waiting</button>
+        <button class="sg-chip" type="button" data-doc="Chip"><svg class="sg-icon sg-tone-run" viewBox="0 0 12 12" aria-hidden="true"><g fill="currentColor"><circle cx="4" cy="2.5" r="1"/><circle cx="8" cy="2.5" r="1"/><circle cx="4" cy="6" r="1"/><circle cx="8" cy="6" r="1"/><circle cx="4" cy="9.5" r="1"/><circle cx="8" cy="9.5" r="1"/></g></svg><b>4</b> running</button>
+        <button class="sg-chip is-zero" type="button" data-doc="Chip"><svg class="sg-icon sg-tone-err" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 3l6 6M9 3 3 9" stroke="currentColor" stroke-width="1.5"/></svg><b>0</b> failed</button>
+        <span class="sg-checkbox" aria-hidden="true" data-doc="Checkbox" data-doc-group="Inputs" data-doc-height="56"><svg viewBox="0 0 12 12"><path d="M2.2 6.4 4.8 9 9.8 3" fill="none" stroke="var(--sg-text-on-accent)" stroke-width="1.8"/></svg></span>
+        <span class="sg-checkbox is-checked" aria-hidden="true" data-doc="Checkbox"><svg viewBox="0 0 12 12"><path d="M2.2 6.4 4.8 9 9.8 3" fill="none" stroke="var(--sg-text-on-accent)" stroke-width="1.8"/></svg></span>
+        <span class="sg-switch" aria-hidden="true" data-doc="Switch" data-doc-group="Inputs" data-doc-height="56"></span><span class="sg-switch is-on" aria-hidden="true" data-doc="Switch"></span>
+        <button class="sg-icon-btn" type="button" aria-label="Close" data-doc="IconButton" data-doc-group="Actions" data-doc-height="64"><svg class="sg-icon" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 3l6 6M9 3 3 9" stroke="currentColor" stroke-width="1.3"/></svg></button>
+        <button class="sg-icon-btn sg-icon-btn--bordered" type="button" aria-label="Go to session" data-doc="IconButton"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 8.5 8.5 3.5M4.5 3.5h4v4" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></button>
+        <span class="sg-dot sg-dot--done" title="connected" data-doc="Dot" data-doc-group="Status" data-doc-height="56"></span><span class="sg-dot sg-dot--err" title="offline" data-doc="Dot"></span><span class="sg-dot sg-dot--pulse" title="connecting" data-doc="Dot"></span>
       </div>
     </section>
 
     <section class="specimen">
-      <header><b>input, link, empty state</b><span>.sg-input · --edit · .sg-link · .sg-empty</span></header>
+      <header><b>input, link, empty state</b><span>.sg-input · --edit · .sg-link · --subtle · .sg-empty · --fill</span></header>
       <div class="stage col">
-        <input class="sg-input" type="text" placeholder="add a task" aria-label="Add a task">
-        <input class="sg-input sg-input--edit" type="text" value="arch-workstation" aria-label="Rename">
-        <p class="note"><button class="sg-link sg-link--underlined" type="button">show archived</button> · <button class="sg-link" type="button">open folder</button> · <button class="sg-link is-armed" type="button">clear all</button></p>
-        <div class="sg-empty">nothing needs you.<br>agents that ask for a decision land here.</div>
+        <input class="sg-input" type="text" placeholder="add a task" aria-label="Add a task" data-doc="Input" data-doc-group="Inputs" data-doc-height="120" data-doc-stage="col">
+        <input class="sg-input sg-input--edit" type="text" value="workstation" aria-label="Rename" data-doc="Input">
+        <p class="note" data-doc="Link" data-doc-group="Actions" data-doc-height="64"><button class="sg-link sg-link--underlined" type="button">show archived</button> · <button class="sg-link" type="button">open folder</button> · <button class="sg-link is-armed" type="button">clear all</button> · <button class="sg-link sg-link--subtle" type="button">hide</button></p>
+        <div class="sg-empty" data-doc="EmptyState" data-doc-group="Status" data-doc-height="280" data-doc-stage="col">nothing needs you.<br>agents that ask for a decision land here.</div>
+        <div class="fill-box" data-doc="EmptyState"><div class="sg-empty sg-empty--fill">no tasks yet.</div></div>
       </div>
     </section>
 
     <section class="specimen">
       <header><b>tabs</b><span>.sg-tabs · .sg-tab · __count</span></header>
-      <div class="stage flush raised">
+      <div class="stage flush raised" data-doc="Tabs" data-doc-group="Navigation" data-doc-height="64">
         <div class="sg-tabs" role="tablist" id="tabs">
           <button class="sg-tab" role="tab" type="button" aria-selected="true">today</button>
           <button class="sg-tab" role="tab" type="button" aria-selected="false">projects</button>
@@ -170,7 +180,7 @@ h2 + p { margin: var(--sg-space-2) var(--sg-space-4) 0; font: var(--sg-type-meta
     <section class="specimen">
       <header><b>segmented group</b><span>.sg-segmented</span></header>
       <div class="stage">
-        <div class="sg-segmented" role="group" aria-label="Zoom">
+        <div class="sg-segmented" role="group" aria-label="Zoom" data-doc="SegmentedControl" data-doc-group="Actions" data-doc-height="72">
           <button type="button" id="zout" aria-label="Zoom out"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6h7" stroke="currentColor" stroke-width="1.3"/></svg></button>
           <output id="zval" aria-live="polite">2×</output>
           <button type="button" id="zin" aria-label="Zoom in"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6h7M6 2.5v7" stroke="currentColor" stroke-width="1.3"/></svg></button>
@@ -180,52 +190,64 @@ h2 + p { margin: var(--sg-space-2) var(--sg-space-4) 0; font: var(--sg-type-meta
     </section>
 
     <section class="specimen">
-      <header><b>rail: section head, attention card, list row</b><span>.sg-section-head · .sg-attn · .sg-row</span></header>
+      <header><b>rail: section head, attention card, list row</b><span>.sg-section-head · .sg-attn · --err · .sg-row · __where · __hint · .sg-flash</span></header>
       <div class="stage flush rail">
         <div class="rail-body">
-          <div class="sg-section-head sg-section-head--wait"><span>needs you</span><span class="sg-section-head__count">2</span></div>
-          <div class="sg-attn" tabindex="0">
+          <div data-doc="SectionHead" data-doc-group="Navigation" data-doc-height="200" data-doc-stage="col rail" class="sg-section-head sg-section-head--wait"><span>needs you</span><span class="sg-section-head__count">2</span></div>
+          <div class="sg-attn" tabindex="0" data-doc="AttentionCard" data-doc-group="Cards" data-doc-height="560" data-doc-stage="col rail">
             <div class="sg-attn__title">Fix sync conflict on reconnect</div>
-            <div class="sg-attn__meta">claude · macbook:gramly</div>
+            <div class="sg-attn__meta">assistant · laptop:atlas</div>
             <div class="sg-attn__status"><svg class="sg-icon" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1 11 6 6 11 1 6Z" fill="currentColor"/></svg><span>wants to run a command</span><em class="sg-attn__age">waiting 18m</em></div>
             <div class="sg-attn__cmd"><i class="sg-prompt">$</i> pnpm db:migrate</div>
-            <div class="sg-attn__actions"><button class="sg-btn sg-btn--primary" type="button"><kbd>Enter</kbd>open in orca</button><button class="sg-btn" type="button"><kbd>l</kbd>locate</button></div>
+            <div class="sg-attn__actions"><button class="sg-btn sg-btn--primary" type="button"><kbd>Enter</kbd>open in editor</button><button class="sg-btn" type="button"><kbd>l</kbd>locate</button></div>
           </div>
-          <div class="sg-attn is-selected" tabindex="0">
+          <div class="sg-attn is-selected" tabindex="0" data-doc="AttentionCard">
             <div class="sg-attn__title">Pick the app shell</div>
-            <div class="sg-attn__meta">claude · arch-workstation:hangar-roadmap</div>
+            <div class="sg-attn__meta">assistant · workstation:notes</div>
             <div class="sg-attn__status"><svg class="sg-icon" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1 11 6 6 11 1 6Z" fill="currentColor"/></svg><span>is asking a question</span><em class="sg-attn__age">waiting 4m</em></div>
             <div class="sg-attn__question">Electron or Tauri for P0? Comparison is in the session.</div>
-            <div class="sg-attn__actions"><button class="sg-btn sg-btn--primary" type="button"><kbd>Enter</kbd>open in orca</button><button class="sg-btn" type="button"><kbd>l</kbd>locate</button></div>
+            <div class="sg-attn__actions"><button class="sg-btn sg-btn--primary" type="button"><kbd>Enter</kbd>open in editor</button><button class="sg-btn" type="button"><kbd>l</kbd>locate</button></div>
           </div>
-          <div class="sg-section-head sg-section-head--err"><span>failed</span><span class="sg-section-head__count">1</span></div>
-          <div class="sg-row sg-row--err" tabindex="0">
+          <div data-doc="SectionHead" class="sg-section-head sg-section-head--err"><span>failed</span><span class="sg-section-head__count">2</span></div>
+          <div class="sg-attn sg-attn--err" tabindex="0" data-doc="AttentionCard">
+            <div class="sg-attn__title">Deploy preview</div>
+            <div class="sg-attn__meta">builder · laptop:website</div>
+            <div class="sg-attn__status"><svg class="sg-icon" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 3l6 6M9 3 3 9" stroke="currentColor" stroke-width="1.5"/></svg><span>stopped on an error</span><em class="sg-attn__age">failed 2m</em></div>
+            <div class="sg-attn__where">~/code/website · pnpm build · exit 1</div>
+          </div>
+          <div class="sg-row sg-row--err" tabindex="0" data-doc="ListRow" data-doc-group="Navigation" data-doc-height="360" data-doc-stage="col rail">
             <svg class="sg-icon sg-tone-err" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 3l6 6M9 3 3 9" stroke="currentColor" stroke-width="1.5"/></svg>
             <span class="sg-row__title">Timeline view tests</span><span class="sg-row__age">9m</span>
-            <span class="sg-row__meta">flow · pnpm test · exit 1 · 3 failing in Timeline.spec</span>
+            <span class="sg-row__meta">billing · pnpm test · exit 1 · 3 failing in Timeline.spec</span>
           </div>
-          <div class="sg-section-head"><span>running</span><span class="sg-section-head__count">2</span></div>
-          <div class="sg-row" tabindex="0">
+          <div data-doc="SectionHead" class="sg-section-head"><span>running</span><span class="sg-section-head__count">3</span></div>
+          <div class="sg-row" tabindex="0" data-doc="ListRow">
+            <svg class="sg-icon sg-tone-run" viewBox="0 0 12 12" aria-hidden="true"><g fill="currentColor"><circle cx="4" cy="2.5" r="1"/><circle cx="8" cy="2.5" r="1"/><circle cx="4" cy="6" r="1"/><circle cx="8" cy="6" r="1"/><circle cx="4" cy="9.5" r="1"/><circle cx="8" cy="9.5" r="1"/></g></svg>
+            <span class="sg-row__title sg-row__title--mono">pnpm dev</span><span class="sg-row__age">3h</span>
+            <span class="sg-row__where">laptop · ~/code/atlas</span>
+          </div>
+          <div class="sg-row" tabindex="0" data-doc="ListRow">
             <svg class="sg-icon sg-tone-run" viewBox="0 0 12 12" aria-hidden="true"><g fill="currentColor"><circle cx="4" cy="2.5" r="1"/><circle cx="8" cy="2.5" r="1"/><circle cx="4" cy="6" r="1"/><circle cx="8" cy="6" r="1"/><circle cx="4" cy="9.5" r="1"/><circle cx="8" cy="9.5" r="1"/></g></svg>
             <span class="sg-row__title">Rewrite suggestion ranking</span><span class="sg-row__age">12m</span>
-            <span class="sg-row__meta">gramly · 4 of 7 call sites moved to rank()</span>
+            <span class="sg-row__meta">atlas · 4 of 7 call sites moved to rank()</span>
           </div>
-          <div class="sg-row is-selected" tabindex="0">
+          <div class="sg-row is-selected sg-flash" tabindex="0" data-doc="ListRow">
             <svg class="sg-icon sg-tone-run" viewBox="0 0 12 12" aria-hidden="true"><g fill="currentColor"><circle cx="4" cy="2.5" r="1"/><circle cx="8" cy="2.5" r="1"/><circle cx="4" cy="6" r="1"/><circle cx="8" cy="6" r="1"/><circle cx="4" cy="9.5" r="1"/><circle cx="8" cy="9.5" r="1"/></g></svg>
             <span class="sg-row__title">Isometric map prototype</span><span class="sg-row__age">6m</span>
-            <span class="sg-row__meta">overview · drawing the plane and the rail</span>
+            <span class="sg-row__meta">atlas · laying out the map view</span>
           </div>
-          <div class="sg-section-head sg-section-head--done"><span>done</span><span class="sg-section-head__count">1</span></div>
-          <div class="sg-row" tabindex="0">
+          <div data-doc="SectionHead" class="sg-section-head sg-section-head--done"><span>done</span><span class="sg-section-head__count">1</span></div>
+          <div class="sg-row" tabindex="0" data-doc="ListRow">
             <svg class="sg-icon sg-tone-done" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.2 6.4 4.8 9 9.8 3" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
             <span class="sg-row__title">Landing page copy pass</span><span class="sg-row__age">41m</span>
-            <span class="sg-row__meta">culture · ready to review · 3 files</span>
+            <span class="sg-row__meta">website · 3 files</span>
+            <span class="sg-row__hint"><svg class="sg-icon sg-icon--xs" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.2 6.4 4.8 9 9.8 3" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>ready to review</span>
           </div>
-          <div class="sg-section-head"><span>asleep</span><span class="sg-section-head__count">1</span></div>
-          <div class="sg-row" tabindex="0">
+          <div data-doc="SectionHead" class="sg-section-head"><span>asleep</span><span class="sg-section-head__count">1</span></div>
+          <div class="sg-row" tabindex="0" data-doc="ListRow">
             <svg class="sg-icon sg-tone-idle" viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="6" r="3.6" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>
             <span class="sg-row__title">Resume or archive</span><span class="sg-row__age">2d</span>
-            <span class="sg-row__meta">live-cam · quiet since tuesday</span>
+            <span class="sg-row__meta">camera · quiet since tuesday</span>
           </div>
         </div>
       </div>
@@ -233,16 +255,16 @@ h2 + p { margin: var(--sg-space-2) var(--sg-space-4) 0; font: var(--sg-type-meta
 
 
     <section class="specimen">
-      <header><b>stat strip, grouped list</b><span>.sg-stats · .sg-group · .sg-row</span></header>
+      <header><b>stat strip, grouped list</b><span>.sg-stats · .sg-group · .sg-row · --blocked · __children · .is-hovered</span></header>
       <div class="stage flush rail">
         <div class="rail-body">
-          <div class="sg-stats">
+          <div class="sg-stats" data-doc="StatStrip" data-doc-group="Navigation" data-doc-height="80">
             <button class="sg-stat sg-stat--wait" type="button"><span class="sg-stat__value">2</span><span class="sg-stat__label">needs you</span></button>
             <button class="sg-stat" type="button"><span class="sg-stat__value">4</span><span class="sg-stat__label">running</span></button>
             <button class="sg-stat" type="button"><span class="sg-stat__value">2</span><span class="sg-stat__label">done</span></button>
             <button class="sg-stat is-zero" type="button"><span class="sg-stat__value">0</span><span class="sg-stat__label">failed</span></button>
           </div>
-          <div class="sg-group sg-group--wait">
+          <div class="sg-group sg-group--wait" data-doc="GroupedList" data-doc-group="Navigation" data-doc-height="820" data-doc-stage="col rail">
             <div class="sg-group__head">
               <button class="sg-group__toggle" type="button" aria-expanded="true"><svg class="sg-icon sg-tone-wait" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1 11 6 6 11 1 6Z" fill="currentColor"/></svg><span>needs you</span><span class="sg-group__count">2</span></button>
               <button class="sg-group__action" type="button">close all</button>
@@ -255,22 +277,22 @@ h2 + p { margin: var(--sg-space-2) var(--sg-space-4) 0; font: var(--sg-type-meta
                 <span class="sg-row__age"><span class="sg-row__age-value">18m</span><button class="sg-icon-btn sg-icon-btn--bordered sg-row__reveal" type="button" aria-label="Go to session"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 8.5 8.5 3.5M4.5 3.5h4v4" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></button></span>
                 <span class="sg-row__summary"><b>needs</b>approval to run pnpm db:migrate</span>
                 <div class="sg-row__details">
-                  <div class="sg-detail"><span class="sg-detail__label">where</span><span>macbook · gramly</span></div>
-                  <div class="sg-detail"><span class="sg-detail__label">folder</span><button class="sg-link" type="button">~/code/gramly</button></div>
-                  <div class="sg-row__actions"><button class="sg-btn sg-btn--primary" type="button"><kbd>Enter</kbd>open in orca</button></div>
+                  <div class="sg-detail"><span class="sg-detail__label">where</span><span>laptop · atlas</span></div>
+                  <div class="sg-detail"><span class="sg-detail__label">folder</span><button class="sg-link" type="button">~/code/atlas</button></div>
+                  <div class="sg-row__actions"><button class="sg-btn sg-btn--primary" type="button"><kbd>Enter</kbd>open in editor</button></div>
                 </div>
               </div>
-              <div class="sg-row" tabindex="0">
+              <div class="sg-row is-hovered" tabindex="0">
                 <svg class="sg-icon sg-tone-wait" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1 11 6 6 11 1 6Z" fill="currentColor"/></svg>
                 <span class="sg-row__title">Pick the app shell</span>
                 <span class="sg-row__age"><span class="sg-row__age-value">4m</span><button class="sg-icon-btn sg-icon-btn--bordered sg-row__reveal" type="button" aria-label="Go to session"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 8.5 8.5 3.5M4.5 3.5h4v4" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></button></span>
-                <span class="sg-row__meta">claude · arch-workstation:hangar-roadmap</span>
+                <span class="sg-row__meta">assistant · workstation:notes</span>
               </div>
             </div>
           </div>
           <div class="sg-group">
             <div class="sg-group__head">
-              <button class="sg-group__toggle" type="button" aria-expanded="true"><svg class="sg-icon sg-tone-run" viewBox="0 0 12 12" aria-hidden="true"><g fill="currentColor"><circle cx="4" cy="2.5" r="1"/><circle cx="8" cy="2.5" r="1"/><circle cx="4" cy="6" r="1"/><circle cx="8" cy="6" r="1"/><circle cx="4" cy="9.5" r="1"/><circle cx="8" cy="9.5" r="1"/></g></svg><span>running</span><span class="sg-group__count">1</span></button>
+              <button class="sg-group__toggle" type="button" aria-expanded="true"><svg class="sg-icon sg-tone-run" viewBox="0 0 12 12" aria-hidden="true"><g fill="currentColor"><circle cx="4" cy="2.5" r="1"/><circle cx="8" cy="2.5" r="1"/><circle cx="4" cy="6" r="1"/><circle cx="8" cy="6" r="1"/><circle cx="4" cy="9.5" r="1"/><circle cx="8" cy="9.5" r="1"/></g></svg><span>running</span><span class="sg-group__count">3</span></button>
               <svg class="sg-group__chevron" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>
             </div>
             <div class="sg-group__body">
@@ -280,6 +302,28 @@ h2 + p { margin: var(--sg-space-2) var(--sg-space-4) 0; font: var(--sg-type-meta
                 <div class="sg-summary">
                   <div class="sg-summary__line is-need"><b>needs</b>nothing yet</div>
                   <div class="sg-summary__line"><b>doing</b>4 of 7 call sites moved to rank()</div>
+                </div>
+              </div>
+              <div class="sg-row sg-row--blocked" tabindex="0">
+                <svg class="sg-icon sg-tone-run" viewBox="0 0 12 12" aria-hidden="true"><g fill="currentColor"><circle cx="4" cy="2.5" r="1"/><circle cx="8" cy="2.5" r="1"/><circle cx="4" cy="6" r="1"/><circle cx="8" cy="6" r="1"/><circle cx="4" cy="9.5" r="1"/><circle cx="8" cy="9.5" r="1"/></g></svg>
+                <span class="sg-row__title">Seed the staging database</span><span class="sg-row__age">7m</span>
+                <span class="sg-row__summary"><b>blocked</b>waits for the migration to be approved</span>
+              </div>
+              <div class="sg-row is-open" tabindex="0">
+                <svg class="sg-icon sg-tone-run" viewBox="0 0 12 12" aria-hidden="true"><g fill="currentColor"><circle cx="4" cy="2.5" r="1"/><circle cx="8" cy="2.5" r="1"/><circle cx="4" cy="6" r="1"/><circle cx="8" cy="6" r="1"/><circle cx="4" cy="9.5" r="1"/><circle cx="8" cy="9.5" r="1"/></g></svg>
+                <span class="sg-row__title">notes</span><span class="sg-row__age">25m</span>
+                <span class="sg-row__meta">workstation · 2 sessions</span>
+                <div class="sg-row__children">
+                  <div class="sg-row" tabindex="0">
+                    <svg class="sg-icon sg-tone-run" viewBox="0 0 12 12" aria-hidden="true"><g fill="currentColor"><circle cx="4" cy="2.5" r="1"/><circle cx="8" cy="2.5" r="1"/><circle cx="4" cy="6" r="1"/><circle cx="8" cy="6" r="1"/><circle cx="4" cy="9.5" r="1"/><circle cx="8" cy="9.5" r="1"/></g></svg>
+                    <span class="sg-row__title">Sketch the editor toolbar</span><span class="sg-row__age">25m</span>
+                    <span class="sg-row__meta">assistant · drawing the button states</span>
+                  </div>
+                  <div class="sg-row" tabindex="0">
+                    <svg class="sg-icon sg-tone-idle" viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="6" r="3.6" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>
+                    <span class="sg-row__title">Terminal</span><span class="sg-row__age">1h</span>
+                    <span class="sg-row__meta">zsh · ~/code/notes</span>
+                  </div>
                 </div>
               </div>
             </div>
@@ -296,8 +340,8 @@ h2 + p { margin: var(--sg-space-2) var(--sg-space-4) 0; font: var(--sg-type-meta
     </section>
 
     <section class="specimen">
-      <header><b>tasks</b><span>.sg-row--task · .sg-checkbox · .sg-row__reveal</span></header>
-      <div class="stage flush rail">
+      <header><b>tasks</b><span>.sg-row--task · .is-linked · .is-done · .sg-checkbox · .sg-row__reveal</span></header>
+      <div class="stage flush rail" data-doc="TaskRow" data-doc-group="Navigation" data-doc-height="200">
         <div class="rail-body">
           <div class="sg-group">
             <div class="sg-group__body">
@@ -305,6 +349,12 @@ h2 + p { margin: var(--sg-space-2) var(--sg-space-4) 0; font: var(--sg-type-meta
                 <span class="sg-checkbox"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.2 6.4 4.8 9 9.8 3" fill="none" stroke="var(--sg-text-on-accent)" stroke-width="1.8"/></svg></span>
                 <span class="sg-row__title sg-row__title--clamp">Review the migration before it runs on production</span>
                 <span class="sg-row__age"><span class="sg-row__age-value">2h</span><button class="sg-icon-btn sg-row__reveal" type="button" aria-label="Remove task"><svg class="sg-icon" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 3l6 6M9 3 3 9" stroke="currentColor" stroke-width="1.3"/></svg></button></span>
+              </div>
+              <div class="sg-row sg-row--task is-linked" tabindex="0">
+                <span class="sg-checkbox"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.2 6.4 4.8 9 9.8 3" fill="none" stroke="var(--sg-text-on-accent)" stroke-width="1.8"/></svg></span>
+                <span class="sg-row__title">Answer the shell question</span>
+                <span class="sg-row__age"><span class="sg-row__age-value">5m</span><button class="sg-icon-btn sg-row__reveal" type="button" aria-label="Remove task"><svg class="sg-icon" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 3l6 6M9 3 3 9" stroke="currentColor" stroke-width="1.3"/></svg></button></span>
+                <span class="sg-row__meta"><svg class="sg-icon sg-tone-wait" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1 11 6 6 11 1 6Z" fill="currentColor"/></svg>sent to assistant · notes</span>
               </div>
               <div class="sg-row sg-row--task is-done" tabindex="0">
                 <span class="sg-checkbox"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.2 6.4 4.8 9 9.8 3" fill="none" stroke="var(--sg-text-on-accent)" stroke-width="1.8"/></svg></span>
@@ -321,35 +371,179 @@ h2 + p { margin: var(--sg-space-2) var(--sg-space-4) 0; font: var(--sg-type-meta
       <header><b>popover, card, key-value</b><span>.sg-popover · .sg-card · .sg-kv</span></header>
       <div class="stage raised">
         <div class="pop-stage">
-          <div class="sg-popover">
+          <div class="sg-popover" data-doc="Popover" data-doc-group="Overlays" data-doc-height="200" data-doc-stage="raised">
             <div class="sg-popover__title">needs you · 2</div>
             <div class="sg-row sg-row--menu" tabindex="0">
               <svg class="sg-icon sg-tone-wait" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1 11 6 6 11 1 6Z" fill="currentColor"/></svg>
               <span class="sg-row__title">Fix sync conflict</span><span class="sg-row__age">18m</span>
-              <span class="sg-row__meta">claude · macbook:gramly</span>
+              <span class="sg-row__meta">assistant · laptop:atlas</span>
             </div>
             <div class="sg-popover__rule"></div>
             <div class="sg-popover__legend"><svg class="sg-icon sg-tone-wait" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1 11 6 6 11 1 6Z" fill="currentColor"/></svg>needs you</div>
             <div class="sg-popover__keys"><kbd>Tab</kbd><span>next waiting</span><kbd>Enter</kbd><span>open it</span></div>
           </div>
-          <div class="sg-card">
+          <div class="sg-card" data-doc="Card" data-doc-group="Cards" data-doc-height="160" data-doc-stage="raised">
             <span class="sg-card__index">1</span><span class="sg-card__title">Approve the migration</span>
-            <span class="sg-card__body"><span class="sg-card__label">gramly</span>It needs your decision before it can continue.</span>
+            <span class="sg-card__body"><span class="sg-card__label">atlas</span>It needs your decision before it can continue.</span>
             <div class="sg-card__actions"><button class="sg-btn" type="button">open</button></div>
           </div>
-          <div class="sg-kv"><span class="sg-kv__label">host</span><b class="sg-kv__value">macbook</b><span class="sg-kv__label">latency</span><b class="sg-kv__value">14 ms</b></div>
+          <div class="sg-kv" data-doc="KeyValue" data-doc-group="Cards" data-doc-height="80" data-doc-stage="raised"><span class="sg-kv__label">host</span><b class="sg-kv__value">laptop</b><span class="sg-kv__label">latency</span><b class="sg-kv__value">14 ms</b></div>
         </div>
       </div>
     </section>
 
     <section class="specimen">
-      <header><b>dialog</b><span>.sg-dialog · .sg-backdrop</span></header>
+      <header><b>menu</b><span>.sg-popover · .sg-menu · __item · --danger · :disabled</span></header>
+      <div class="stage raised">
+        <div class="sg-popover sg-menu" role="menu" aria-label="Project" data-doc="Menu" data-doc-group="Overlays" data-doc-height="200" data-doc-stage="raised">
+          <button class="sg-menu__item" role="menuitem" type="button"><svg class="sg-icon" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6h7M6 2.5v7" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>new terminal</button>
+          <button class="sg-menu__item" role="menuitem" type="button"><svg class="sg-icon" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 9.5 3 7.5 8 2.5 9.5 4 4.5 9Z" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>rename</button>
+          <button class="sg-menu__item" role="menuitem" type="button" disabled><svg class="sg-icon" viewBox="0 0 12 12" aria-hidden="true"><path d="M1.5 3h3.5l1 1.2h4.5v5.3h-9Z" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>show folder</button>
+          <div class="sg-popover__rule" role="separator"></div>
+          <button class="sg-menu__item sg-menu__item--danger" role="menuitem" type="button"><svg class="sg-icon" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 3l6 6M9 3 3 9" stroke="currentColor" stroke-width="1.3"/></svg>remove</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="specimen">
+      <header><b>dialog</b><span>.sg-dialog · __title · .sg-lead</span></header>
       <div class="stage raised">
         <div class="sg-dialog static" role="dialog" aria-label="Add a machine">
-          <h4 class="sg-dialog__title" style="margin-top: 0">add a machine</h4>
-          <p class="sg-lead">Overview reaches a machine over ssh. Enter its address.</p>
+          <h3 class="sg-dialog__title" style="margin-top: 0">add a machine</h3>
+          <p class="sg-lead">The app reaches a machine over ssh. Enter its address.</p>
           <input class="sg-input" type="text" placeholder="user@host" aria-label="Address">
         </div>
+      </div>
+    </section>
+
+    <section class="specimen wide">
+      <header><b>dialog, centred</b><span>.sg-backdrop · .sg-dialog--center · __actions</span></header>
+      <div class="stage flush frame" data-doc="Dialog" data-doc-group="Overlays" data-doc-height="200">
+        <div class="sg-backdrop"></div>
+        <div class="sg-dialog sg-dialog--center" role="dialog" aria-label="Remove project">
+          <h3 class="sg-dialog__title" style="margin-top: 0">remove project</h3>
+          <p class="sg-lead">atlas leaves the sidebar. Its folder stays on laptop.</p>
+          <div class="sg-dialog__actions"><button class="sg-btn" type="button">cancel</button><button class="sg-btn is-armed" type="button">remove</button></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="specimen">
+      <header><b>form field</b><span>.sg-form · .sg-field · __label · __help · __error · .sg-select · .sg-textarea · [aria-invalid]</span></header>
+      <div class="stage col">
+        <form class="sg-form" action="#" onsubmit="return false" data-doc="FormField" data-doc-group="Inputs" data-doc-height="460" data-doc-stage="col">
+        <div class="sg-field">
+          <label class="sg-field__label" for="f-host">host</label>
+          <input class="sg-input" id="f-host" type="text" value="workstation" aria-describedby="f-host-help">
+          <span class="sg-field__help" id="f-host-help">The name in ~/.ssh/config.</span>
+        </div>
+        <div class="sg-field">
+          <label class="sg-field__label" for="f-port">port</label>
+          <input class="sg-input" id="f-port" type="text" value="22x" aria-invalid="true" aria-describedby="f-port-error">
+          <span class="sg-field__error" id="f-port-error"><svg class="sg-icon" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 3l6 6M9 3 3 9" stroke="currentColor" stroke-width="1.5"/></svg>A port is a number from 1 to 65535.</span>
+        </div>
+        <div class="sg-field">
+          <span class="sg-field__label" id="f-agent-label">agent</span>
+          <div class="listbox-anchor">
+            <span class="sg-select"><button type="button" role="combobox" id="f-agent" aria-labelledby="f-agent-label" aria-haspopup="listbox" aria-expanded="false" aria-controls="f-agent-list">assistant</button></span>
+            <div class="sg-popover sg-listbox" id="f-agent-list" role="listbox" aria-labelledby="f-agent-label" hidden>
+              <div class="sg-listbox__option" id="f-agent-1" role="option" aria-selected="true">assistant</div>
+              <div class="sg-listbox__option" id="f-agent-2" role="option" aria-selected="false">builder</div>
+              <div class="sg-listbox__option" id="f-agent-3" role="option" aria-selected="false">reviewer</div>
+            </div>
+          </div>
+        </div>
+        <div class="sg-field">
+          <label class="sg-field__label" for="f-note">note</label>
+          <textarea class="sg-textarea" data-doc="Textarea" data-doc-group="Inputs" data-doc-height="104" data-doc-stage="col" aria-label="Note" id="f-note" placeholder="what this machine is for"></textarea>
+        </div>
+        <div class="sg-field">
+          <label class="sg-field__label" for="f-key">key</label>
+          <input class="sg-input" id="f-key" type="text" value="stored in the keychain" disabled>
+        </div>
+        </form>
+      </div>
+    </section>
+
+    <section class="specimen">
+      <header><b>dropdown</b><span>.sg-select > select · > button[role=combobox] · .sg-listbox · __option · .is-active · [aria-selected]</span></header>
+      <div class="stage col">
+        <div class="sg-field" data-doc="Select" data-doc-group="Inputs" data-doc-height="96" data-doc-stage="col">
+          <label class="sg-field__label" for="f-native">native select · Signal's list in Chromium 135+</label>
+          <span class="sg-select"><select id="f-native"><option>assistant</option><option>builder</option><option>reviewer</option></select></span>
+        </div>
+      </div>
+      <div class="stage col" data-doc="Listbox" data-doc-group="Inputs" data-doc-height="220">
+        <div class="sg-field">
+          <span class="sg-field__label" id="lb-label">agent</span>
+          <span class="sg-select"><button type="button" role="combobox" aria-labelledby="lb-label" aria-haspopup="listbox" aria-expanded="true" aria-controls="lb-list" aria-activedescendant="lb-2">builder</button></span>
+          <div class="sg-popover sg-listbox" id="lb-list" role="listbox" aria-labelledby="lb-label">
+            <div class="sg-listbox__option" id="lb-1" role="option" aria-selected="false">assistant</div>
+            <div class="sg-listbox__option is-active" id="lb-2" role="option" aria-selected="true">builder</div>
+            <div class="sg-listbox__option" id="lb-3" role="option" aria-selected="false">reviewer</div>
+            <div class="sg-listbox__option" id="lb-4" role="option" aria-selected="false" aria-disabled="true">auditor · offline</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="specimen">
+      <header><b>radio, banner, progress</b><span>.sg-choices · .sg-choice · .sg-radio · .sg-banner · --wait/--err/--done · .sg-progress</span></header>
+      <div class="stage col">
+        <fieldset class="sg-choices" data-doc="Radio" data-doc-group="Inputs" data-doc-height="140">
+          <legend>summaries</legend>
+          <label class="sg-choice"><input class="sg-radio" type="radio" name="sum" checked>after every turn</label>
+          <label class="sg-choice"><input class="sg-radio" type="radio" name="sum">when I ask</label>
+          <label class="sg-choice"><input class="sg-radio" type="radio" name="sum" disabled>on a schedule</label>
+        </fieldset>
+        <div class="sg-banner" role="status" data-doc="Banner" data-doc-group="Status" data-doc-height="240" data-doc-stage="col"><svg class="sg-icon" viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="6" r="3.6" fill="none" stroke="currentColor" stroke-width="1.2"/></svg><span class="sg-banner__text">laptop is offline. Sessions there resume when it is back.</span></div>
+        <div class="sg-banner sg-banner--wait" role="status" data-doc="Banner"><svg class="sg-icon" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1 11 6 6 11 1 6Z" fill="currentColor"/></svg><span class="sg-banner__text">2 agents need you.</span><span class="sg-banner__actions"><button class="sg-btn" type="button"><kbd>Tab</kbd>next</button></span></div>
+        <div class="sg-banner sg-banner--err" role="alert" data-doc="Banner"><svg class="sg-icon" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 3l6 6M9 3 3 9" stroke="currentColor" stroke-width="1.5"/></svg><span class="sg-banner__text">Summaries failed: the endpoint refused the key.</span><span class="sg-banner__actions"><button class="sg-btn" type="button">retry</button></span></div>
+        <div class="sg-banner sg-banner--done" role="status" data-doc="Banner"><svg class="sg-icon" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.2 6.4 4.8 9 9.8 3" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><span class="sg-banner__text">workstation is connected.</span></div>
+        <div class="sg-field" data-doc="Progress" data-doc-group="Status" data-doc-height="120" data-doc-stage="col">
+          <span class="sg-field__label" id="p-index">indexing · 4 of 7</span>
+          <progress class="sg-progress" max="7" value="4" aria-labelledby="p-index"></progress>
+        </div>
+        <div class="sg-field" data-doc="Progress">
+          <span class="sg-field__label" id="p-wait">connecting</span>
+          <progress class="sg-progress" aria-labelledby="p-wait"></progress>
+        </div>
+      </div>
+    </section>
+
+    <section class="specimen">
+      <header><b>disclosure, skeleton</b><span>.sg-disclosure · __body · [open] · .sg-skeleton · --block · .sg-visually-hidden</span></header>
+      <div class="stage col">
+        <div data-doc="Disclosure" data-doc-group="Navigation" data-doc-height="160" data-doc-stage="col">
+          <details class="sg-disclosure" open>
+            <summary>Why is this session asleep?</summary>
+            <div class="sg-disclosure__body">Nothing has written to its terminal for an hour. Resume it to wake the agent.</div>
+          </details>
+          <details class="sg-disclosure">
+            <summary>What leaves this machine?</summary>
+            <div class="sg-disclosure__body">Only redacted summaries, sent to the endpoint you set.</div>
+          </details>
+        </div>
+        <div aria-busy="true" data-doc="Skeleton" data-doc-group="Status" data-doc-height="104" data-doc-stage="col">
+          <span class="sg-visually-hidden" role="status">Loading sessions</span>
+          <span class="sg-skeleton" style="--sg-skeleton-w: 60%" aria-hidden="true"></span>
+          <span class="sg-skeleton" style="--sg-skeleton-w: 85%" aria-hidden="true"></span>
+          <span class="sg-skeleton sg-skeleton--block" aria-hidden="true"></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="specimen wide">
+      <header><b>table</b><span>.sg-table · __num · __mono · tr[aria-selected]</span></header>
+      <div class="stage flush" data-doc="Table" data-doc-group="Cards" data-doc-height="160" data-doc-width="960">
+        <table class="sg-table">
+          <thead><tr><th scope="col">machine</th><th scope="col">address</th><th scope="col" class="sg-table__num">agents</th><th scope="col" class="sg-table__num">latency</th></tr></thead>
+          <tbody>
+            <tr><td>laptop</td><td class="sg-table__mono">local</td><td class="sg-table__num">5</td><td class="sg-table__num">0 ms</td></tr>
+            <tr aria-selected="true"><td>workstation</td><td class="sg-table__mono">dev@workstation.local</td><td class="sg-table__num">2</td><td class="sg-table__num">14 ms</td></tr>
+            <tr><td>build-01</td><td class="sg-table__mono">ci@build-01.local</td><td class="sg-table__num">0</td><td class="sg-table__num">31 ms</td></tr>
+          </tbody>
+        </table>
       </div>
     </section>
 
@@ -357,12 +551,13 @@ h2 + p { margin: var(--sg-space-2) var(--sg-space-4) 0; font: var(--sg-type-meta
       <section class="specimen">
         <header><b>status glyphs</b><span>.sg-icon · .sg-tone-*</span></header>
         <div class="stage">
-          <div class="glyphs">
+          <div class="glyphs" data-doc="StatusIcons" data-doc-group="Status" data-doc-height="180">
             <svg class="sg-icon sg-tone-wait" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1 11 6 6 11 1 6Z" fill="currentColor"/></svg><b>needs you</b><span>diamond · status.wait</span>
             <svg class="sg-icon sg-tone-run" viewBox="0 0 12 12" aria-hidden="true"><g fill="currentColor"><circle cx="4" cy="2.5" r="1"/><circle cx="8" cy="2.5" r="1"/><circle cx="4" cy="6" r="1"/><circle cx="8" cy="6" r="1"/><circle cx="4" cy="9.5" r="1"/><circle cx="8" cy="9.5" r="1"/></g></svg><b>running</b><span>braille dots · status.run</span>
             <svg class="sg-icon sg-tone-done" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.2 6.4 4.8 9 9.8 3" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><b>done</b><span>check · status.done</span>
             <svg class="sg-icon sg-tone-err" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 3l6 6M9 3 3 9" stroke="currentColor" stroke-width="1.5"/></svg><b>failed</b><span>cross · status.err</span>
             <svg class="sg-icon sg-tone-idle" viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="6" r="3.6" fill="none" stroke="currentColor" stroke-width="1.2"/></svg><b>asleep</b><span>ring · status.idle</span>
+            <svg class="sg-icon sg-tone-you" viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="6" r="2.5" fill="currentColor"/></svg><b>you</b><span>any mark · accent</span>
           </div>
         </div>
       </section>
@@ -370,10 +565,10 @@ h2 + p { margin: var(--sg-space-2) var(--sg-space-4) 0; font: var(--sg-type-meta
       <section class="specimen">
         <header><b>tooltip</b><span>.sg-tooltip · __kicker</span></header>
         <div class="stage">
-          <div class="sg-tooltip">
-            <div class="sg-tooltip__kicker">gramly</div>
+          <div class="sg-tooltip" data-doc="Tooltip" data-doc-group="Overlays" data-doc-height="140">
+            <div class="sg-tooltip__kicker">atlas</div>
             <div class="sg-tooltip__title">Fix sync conflict on reconnect</div>
-            <div class="sg-tooltip__meta"><svg class="sg-icon sg-tone-wait" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1 11 6 6 11 1 6Z" fill="currentColor"/></svg>needs you · 18m · claude on macbook</div>
+            <div class="sg-tooltip__meta"><svg class="sg-icon sg-tone-wait" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1 11 6 6 11 1 6Z" fill="currentColor"/></svg>needs you · 18m · assistant on laptop</div>
             <div class="sg-tooltip__code">$ pnpm db:migrate</div>
           </div>
         </div>
@@ -383,27 +578,31 @@ h2 + p { margin: var(--sg-space-2) var(--sg-space-4) 0; font: var(--sg-type-meta
         <header><b>toast</b><span>.sg-toast · .is-hidden</span></header>
         <div class="stage col">
           <div class="toast-row">
-            <div class="sg-toast" id="toast" role="status" aria-live="polite">flow · codex finished keyboard map</div>
+            <div class="sg-toast" id="toast" role="status" aria-live="polite" data-doc="Toast" data-doc-group="Overlays" data-doc-height="96">billing · builder finished keyboard map</div>
           </div>
+          <div class="toast-row"><div class="sg-toast is-hidden" aria-hidden="true">atlas · assistant needs you</div><p class="note">.is-hidden: gone, but still laid out</p></div>
           <div class="toast-row"><button class="sg-btn" id="toast-btn" type="button"><kbd>n</kbd>replay toast</button><p class="note">220ms in and out · stays 3200ms</p></div>
         </div>
       </section>
 
       <section class="specimen">
-        <header><b>map label and callout</b><span>.sg-map-label · .sg-callout</span></header>
+        <header><b>map label and callout</b><span>.sg-map-label · __name · .is-dragging · .sg-callout · --run · --done · --err</span></header>
         <div class="stage ground">
           <div class="map-demo">
-            <span class="sg-map-label sg-map-label--machine"><b>macbook</b>local · 5 agents <span class="sg-badge">1</span></span>
-            <span class="sg-callout sg-callout--pointer">run pnpm db:migrate?</span>
-            <span class="sg-callout sg-callout--err">exit 1 · 3 failing</span>
-            <span class="sg-map-label sg-map-label--plot"><b>gramly</b>02·08</span>
+            <span class="sg-map-label sg-map-label--machine" data-doc="MapLabel" data-doc-group="Map" data-doc-height="160" data-doc-stage="ground col"><b>laptop</b>local · 5 agents <span class="sg-badge">1</span></span>
+            <span class="sg-callout sg-callout--pointer" data-doc="Callout" data-doc-group="Map" data-doc-height="200" data-doc-stage="ground col">run pnpm db:migrate?</span>
+            <span class="sg-callout sg-callout--err" data-doc="Callout">exit 1 · 3 failing</span>
+            <span class="sg-callout sg-callout--run" data-doc="Callout">4 of 7 moved</span>
+            <span class="sg-callout sg-callout--done" data-doc="Callout">ready to review</span>
+            <span class="sg-map-label sg-map-label--plot" data-doc="MapLabel"><b>atlas</b>02·08</span>
+            <span class="sg-map-label sg-map-label--plot is-dragging" data-doc="MapLabel"><span class="sg-map-label__name">website</span>03·−02</span>
           </div>
         </div>
       </section>
 
       <section class="specimen">
-        <header><b>Overview HUD</b><span>.sg-minimap · .sg-edge-marker</span></header>
-        <div class="stage ground">
+        <header><b>Overview HUD</b><span>.sg-minimap · .sg-edge-marker · dark only</span></header>
+        <div class="stage ground" data-theme="signal" data-doc="OverviewHUD" data-doc-group="Map" data-doc-height="300">
           <div class="sg-minimap"><div class="sg-minimap__head"><span>minimap</span><span>5 machines</span></div><canvas width="352" height="216"></canvas></div>
           <span class="sg-edge-marker" style="position: static; transform: none"><span>2 waiting</span></span>
           <span class="sg-edge-marker sg-edge-marker--err" style="position: static; transform: none"><span>1 failed</span></span>
@@ -412,17 +611,23 @@ h2 + p { margin: var(--sg-space-2) var(--sg-space-4) 0; font: var(--sg-type-meta
     </div>
 
     <section class="specimen wide">
-      <header><b>status bar</b><span>.sg-statusbar · .sg-status-item · __spacer · .sg-status-host</span></header>
-      <div class="stage flush">
+      <header><b>status bar</b><span>.sg-statusbar · .sg-status-item · --idle · __spacer · __keys · .sg-status-host</span></header>
+      <div class="stage flush col" data-doc="StatusBarItem" data-doc-group="Status" data-doc-height="64" data-doc-width="960">
         <footer class="sg-statusbar" style="border-top: 0">
-          <button class="sg-status-item sg-status-item--brand" type="button">overview</button>
+          <button class="sg-status-item sg-status-item--brand" type="button">signal</button>
           <button class="sg-status-item sg-status-item--wait" type="button"><svg class="sg-icon" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1 11 6 6 11 1 6Z" fill="currentColor"/></svg>2 waiting</button>
           <button class="sg-status-item" type="button" aria-expanded="true"><svg class="sg-icon sg-tone-run" viewBox="0 0 12 12" aria-hidden="true"><g fill="currentColor"><circle cx="4" cy="2.5" r="1"/><circle cx="8" cy="2.5" r="1"/><circle cx="4" cy="6" r="1"/><circle cx="8" cy="6" r="1"/><circle cx="4" cy="9.5" r="1"/><circle cx="8" cy="9.5" r="1"/></g></svg>4 running</button>
           <button class="sg-status-item sg-status-item--done" type="button"><svg class="sg-icon" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.2 6.4 4.8 9 9.8 3" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>2 done</button>
           <button class="sg-status-item sg-status-item--err" type="button"><svg class="sg-icon" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 3l6 6M9 3 3 9" stroke="currentColor" stroke-width="1.5"/></svg>1 failed</button>
           <span class="sg-statusbar__spacer"></span>
-          <button class="sg-status-item sg-status-host" type="button">macbook</button>
-          <button class="sg-status-item sg-status-host" type="button">arch-workstation 14 ms</button>
+          <button class="sg-status-item sg-status-host" type="button">laptop</button>
+          <button class="sg-status-item sg-status-host" type="button">workstation 14 ms</button>
+        </footer>
+        <footer class="sg-statusbar">
+          <button class="sg-status-item sg-status-item--brand" type="button">signal</button>
+          <button class="sg-status-item sg-status-item--idle" type="button"><svg class="sg-icon" viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="6" r="3.6" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>1 asleep</button>
+          <span class="sg-statusbar__keys">tab next waiting · enter open · t theme</span>
+          <button class="sg-status-item sg-status-host" type="button">laptop</button>
         </footer>
       </div>
     </section>
@@ -459,7 +664,7 @@ h2 + p { margin: var(--sg-space-2) var(--sg-space-4) 0; font: var(--sg-type-meta
 
 <!-- @sg-manifest:start -->
 <script type="application/json" id="sg-manifest">
-{"colors":[{"name":"--sg-base-bg","path":"color.base.bg","desc":"Page, title bar, status bar.","group":"base","alias":null},{"name":"--sg-base-panel","path":"color.base.panel","desc":"Rails, panels, tooltips, toasts.","group":"base","alias":null},{"name":"--sg-base-side","path":"color.base.side","desc":"Wells: inset controls, keycaps, sidebar.","group":"base","alias":null},{"name":"--sg-base-line","path":"color.base.line","desc":"Hairline dividers.","group":"base","alias":null},{"name":"--sg-base-line2","path":"color.base.line2","desc":"Control borders.","group":"base","alias":null},{"name":"--sg-base-sel","path":"color.base.sel","desc":"Selected row fill.","group":"base","alias":null},{"name":"--sg-base-fg","path":"color.base.fg","desc":"Ink: primary text.","group":"base","alias":null},{"name":"--sg-base-dim","path":"color.base.dim","desc":"Secondary text.","group":"base","alias":null},{"name":"--sg-base-faint","path":"color.base.faint","desc":"Decorative glyphs only; never readable text.","group":"base","alias":null},{"name":"--sg-base-accent","path":"color.base.accent","desc":"Periwinkle (Signal) / iris (Fog): the owner's hand.","group":"base","alias":null},{"name":"--sg-base-green","path":"color.base.green","desc":"Done.","group":"base","alias":null},{"name":"--sg-base-yellow","path":"color.base.yellow","desc":"Needs you. The loudest colour.","group":"base","alias":null},{"name":"--sg-base-red","path":"color.base.red","desc":"Failed.","group":"base","alias":null},{"name":"--sg-base-blue","path":"color.base.blue","desc":"Running. The faintest status.","group":"base","alias":null},{"name":"--sg-surface-base","path":"color.surface.base","desc":"Content and page background.","group":"surface","alias":"color.base.bg"},{"name":"--sg-surface-raised","path":"color.surface.raised","desc":"Rails, panels.","group":"surface","alias":"color.base.panel"},{"name":"--sg-surface-sunken","path":"color.surface.sunken","desc":"Wells and inset controls.","group":"surface","alias":"color.base.side"},{"name":"--sg-surface-overlay","path":"color.surface.overlay","desc":"Tooltips, toasts, menus, callouts.","group":"surface","alias":"color.base.panel"},{"name":"--sg-surface-selected","path":"color.surface.selected","desc":"Selected row.","group":"surface","alias":"color.base.sel"},{"name":"--sg-state-hover","path":"color.state.hover","desc":"Row hover wash.","group":"state","alias":null},{"name":"--sg-state-hover-control","path":"color.state.hoverControl","desc":"Hover wash on borderless controls (title-bar button, segmented cells).","group":"state","alias":null},{"name":"--sg-state-pressed","path":"color.state.pressed","desc":"Pressed wash.","group":"state","alias":null},{"name":"--sg-text-primary","path":"color.text.primary","desc":"Body text.","group":"text","alias":"color.base.fg"},{"name":"--sg-text-secondary","path":"color.text.secondary","desc":"Metadata, control labels.","group":"text","alias":"color.base.dim"},{"name":"--sg-text-subtle","path":"color.text.subtle","desc":"Section heads, ages, paths, placeholders (>= 4.55:1 on every surface).","group":"text","alias":null},{"name":"--sg-text-disabled","path":"color.text.disabled","desc":"Disabled controls, the \"$\" prompt, ambient marks.","group":"text","alias":"color.base.faint"},{"name":"--sg-text-link","path":"color.text.link","desc":"","group":"text","alias":"color.base.accent"},{"name":"--sg-text-on-accent","path":"color.text.onAccent","desc":"Text on a solid status or accent fill (count badge).","group":"text","alias":"color.base.side"},{"name":"--sg-border-subtle","path":"color.border.subtle","desc":"Hairline dividers, tags.","group":"border","alias":"color.base.line"},{"name":"--sg-border-default","path":"color.border.default","desc":"Control borders, keycaps.","group":"border","alias":"color.base.line2"},{"name":"--sg-border-strong","path":"color.border.strong","desc":"Control border on hover.","group":"border","alias":null},{"name":"--sg-border-focus","path":"color.border.focus","desc":"Focus ring.","group":"border","alias":"color.base.accent"},{"name":"--sg-border-control","path":"color.border.control","desc":"Outline of inputs and other controls whose edge identifies them. Meets 3:1 against every surface in both themes (WCAG 1.4.11). Buttons keep border.default because their label identifies them.","group":"border","alias":"color.border.strong"},{"name":"--sg-accent-fg","path":"color.accent.fg","desc":"Accent text and marks.","group":"accent","alias":"color.base.accent"},{"name":"--sg-accent-solid","path":"color.accent.solid","desc":"Accent fills (checked controls, caret).","group":"accent","alias":"color.base.accent"},{"name":"--sg-accent-bg","path":"color.accent.bg","desc":"Primary button fill.","group":"accent","alias":null},{"name":"--sg-accent-bg-hover","path":"color.accent.bgHover","desc":"Primary button fill on hover.","group":"accent","alias":null},{"name":"--sg-accent-bg-pressed","path":"color.accent.bgPressed","desc":"Primary button fill when pressed.","group":"accent","alias":null},{"name":"--sg-accent-border","path":"color.accent.border","desc":"Primary button border; selected row inset ring.","group":"accent","alias":null},{"name":"--sg-selection-bg","path":"color.selection.bg","desc":"Text selection.","group":"selection","alias":null},{"name":"--sg-selection-bg-inactive","path":"color.selection.bgInactive","desc":"Text selection in an unfocused region.","group":"selection","alias":null},{"name":"--sg-status-run-fg","path":"color.status.run.fg","desc":"Running. Glyph and label.","group":"status","alias":"color.base.blue"},{"name":"--sg-status-run-bg","path":"color.status.run.bg","desc":"Tinted container fill (attention card).","group":"status","alias":null},{"name":"--sg-status-run-border","path":"color.status.run.border","desc":"Tinted container border.","group":"status","alias":null},{"name":"--sg-status-wait-fg","path":"color.status.wait.fg","desc":"Needs you. Glyph and label.","group":"status","alias":"color.base.yellow"},{"name":"--sg-status-wait-bg","path":"color.status.wait.bg","desc":"Tinted container fill (attention card).","group":"status","alias":null},{"name":"--sg-status-wait-border","path":"color.status.wait.border","desc":"Tinted container border.","group":"status","alias":null},{"name":"--sg-status-done-fg","path":"color.status.done.fg","desc":"Done. Glyph and label.","group":"status","alias":"color.base.green"},{"name":"--sg-status-done-bg","path":"color.status.done.bg","desc":"Tinted container fill (attention card).","group":"status","alias":null},{"name":"--sg-status-done-border","path":"color.status.done.border","desc":"Tinted container border.","group":"status","alias":null},{"name":"--sg-status-err-fg","path":"color.status.err.fg","desc":"Failed. Glyph and label.","group":"status","alias":"color.base.red"},{"name":"--sg-status-err-bg","path":"color.status.err.bg","desc":"Tinted container fill (attention card).","group":"status","alias":null},{"name":"--sg-status-err-border","path":"color.status.err.border","desc":"Tinted container border.","group":"status","alias":null},{"name":"--sg-status-idle-fg","path":"color.status.idle.fg","desc":"Idle, asleep, stopped, offline.","group":"status","alias":"color.text.subtle"},{"name":"--sg-diff-add-fg","path":"color.diff.add.fg","desc":"","group":"diff","alias":"color.base.green"},{"name":"--sg-diff-add-bg","path":"color.diff.add.bg","desc":"","group":"diff","alias":null},{"name":"--sg-diff-add-emph","path":"color.diff.add.emph","desc":"","group":"diff","alias":null},{"name":"--sg-diff-del-fg","path":"color.diff.del.fg","desc":"","group":"diff","alias":"color.base.red"},{"name":"--sg-diff-del-bg","path":"color.diff.del.bg","desc":"","group":"diff","alias":null},{"name":"--sg-diff-del-emph","path":"color.diff.del.emph","desc":"","group":"diff","alias":null},{"name":"--sg-diff-gutter","path":"color.diff.gutter","desc":"","group":"diff","alias":"color.text.subtle"},{"name":"--sg-overlay-scrim","path":"color.overlay.scrim","desc":"Behind dialogs.","group":"overlay","alias":null},{"name":"--sg-overlay-label","path":"color.overlay.label","desc":"Backing of labels drawn over content (map labels).","group":"overlay","alias":null},{"name":"--sg-scrollbar-thumb","path":"color.scrollbar.thumb","desc":"","group":"scrollbar","alias":"color.base.line2"},{"name":"--sg-scrollbar-thumb-hover","path":"color.scrollbar.thumbHover","desc":"","group":"scrollbar","alias":"color.base.faint"}],"type":[{"name":"--sg-type-display","path":"type.display","desc":"Panel and page title.","spec":"sans 500 · 20/1.4","upper":false,"tnum":false},{"name":"--sg-type-headline","path":"type.headline","desc":"Largest type in an app view (brief title, dialog title).","spec":"sans 500 · 15/1.45","upper":false,"tnum":false},{"name":"--sg-type-title","path":"type.title","desc":"Card title.","spec":"sans 500 · 14/1.45","upper":false,"tnum":false},{"name":"--sg-type-item-title","path":"type.itemTitle","desc":"Title of a row in a grouped list.","spec":"sans 500 · 13.5/1.45","upper":false,"tnum":false},{"name":"--sg-type-body","path":"type.body","desc":"Row titles, questions, toasts.","spec":"sans 400 · 13/1.45","upper":false,"tnum":false},{"name":"--sg-type-body-strong","path":"type.bodyStrong","desc":"Tooltip and item titles.","spec":"sans 500 · 13/1.45","upper":false,"tnum":false},{"name":"--sg-type-body-small","path":"type.bodySmall","desc":"Explanations under a title.","spec":"sans 400 · 12.5/1.45","upper":false,"tnum":false},{"name":"--sg-type-caption","path":"type.caption","desc":"Footnotes and key lists inside popovers and panels.","spec":"sans 400 · 12/1.5","upper":false,"tnum":false},{"name":"--sg-type-terminal","path":"type.terminal","desc":"Terminal, palette input.","spec":"mono 400 · 13/1.5385","upper":false,"tnum":false},{"name":"--sg-type-code","path":"type.code","desc":"A command shown for approval.","spec":"mono 400 · 12.5/1.45","upper":false,"tnum":false},{"name":"--sg-type-control","path":"type.control","desc":"Buttons, tabs, breadcrumbs, segmented controls.","spec":"mono 400 · 12/1.45","upper":false,"tnum":false},{"name":"--sg-type-status","path":"type.status","desc":"Status bar.","spec":"mono 400 · 11.5/1.45 · tnum","upper":false,"tnum":true},{"name":"--sg-type-figure","path":"type.figure","desc":"Count in a stat cell.","spec":"mono 500 · 15/1.1 · tnum","upper":false,"tnum":true},{"name":"--sg-type-map-label","path":"type.mapLabel","desc":"Labels drawn over content: map labels.","spec":"mono 500 · 11.5/1.45","upper":false,"tnum":false},{"name":"--sg-type-meta","path":"type.meta","desc":"Ages, agent and host lines, row summaries, keycaps, tags.","spec":"mono 400 · 11/1.45 · tnum","upper":false,"tnum":true},{"name":"--sg-type-section","path":"type.section","desc":"List section heads, always with a count.","spec":"mono 400 · 11/1.45 · uppercase · +0.06em","upper":true,"tnum":false},{"name":"--sg-type-badge","path":"type.badge","desc":"Count badge.","spec":"mono 500 · 10.5/1 · tnum","upper":false,"tnum":true}],"space":[{"name":"--sg-space-0","path":"space.0","desc":""},{"name":"--sg-space-2","path":"space.2","desc":""},{"name":"--sg-space-4","path":"space.4","desc":""},{"name":"--sg-space-6","path":"space.6","desc":"Gaps between related items."},{"name":"--sg-space-8","path":"space.8","desc":"Between siblings."},{"name":"--sg-space-10","path":"space.10","desc":"Card padding (block)."},{"name":"--sg-space-12","path":"space.12","desc":"Card padding (inline), bar insets."},{"name":"--sg-space-14","path":"space.14","desc":"Row inset in a grouped list, panel padding."},{"name":"--sg-space-16","path":"space.16","desc":"Between list sections."},{"name":"--sg-space-20","path":"space.20","desc":"Dialog padding."},{"name":"--sg-space-24","path":"space.24","desc":""},{"name":"--sg-space-32","path":"space.32","desc":""},{"name":"--sg-space-48","path":"space.48","desc":""}],"radius":[{"name":"--sg-radius-hair","path":"radius.hair","desc":"Count badge."},{"name":"--sg-radius-sm","path":"radius.sm","desc":"Tags, keycaps."},{"name":"--sg-radius-box","path":"radius.box","desc":"Checkbox, small square buttons."},{"name":"--sg-radius-md","path":"radius.md","desc":"Controls, rows, tooltips, map labels, callouts."},{"name":"--sg-radius-lg","path":"radius.lg","desc":"Cards, toasts."},{"name":"--sg-radius-dialog","path":"radius.dialog","desc":"Dialogs."},{"name":"--sg-radius-window","path":"radius.window","desc":"Window corners."},{"name":"--sg-radius-full","path":"radius.full","desc":"Pills (switch track)."}],"size":[{"name":"--sg-size-icon-sm","path":"size.iconSm","desc":"Status glyphs."},{"name":"--sg-size-icon-md","path":"size.iconMd","desc":"Row icon column."},{"name":"--sg-size-icon-lg","path":"size.iconLg","desc":""},{"name":"--sg-size-icon-xs","path":"size.iconXs","desc":"Glyph inside a dense row or a small icon button."},{"name":"--sg-size-control-sm","path":"size.controlSm","desc":"Borderless title-bar button, edge chips."},{"name":"--sg-size-control-xs","path":"size.controlXs","desc":"Status bar item, reveal button on a row."},{"name":"--sg-size-button","path":"size.button","desc":"Bordered button."},{"name":"--sg-size-control-md","path":"size.controlMd","desc":"Segmented cell."},{"name":"--sg-size-control-lg","path":"size.controlLg","desc":"Form field and large button."},{"name":"--sg-size-kbd","path":"size.kbd","desc":"Keycap minimum width."},{"name":"--sg-size-kbd-line","path":"size.kbdLine","desc":"Keycap line height."},{"name":"--sg-size-badge-w","path":"size.badgeW","desc":""},{"name":"--sg-size-badge-h","path":"size.badgeH","desc":""},{"name":"--sg-size-callout","path":"size.callout","desc":"Callout height."},{"name":"--sg-size-dot","path":"size.dot","desc":"Connected-host dot in the status bar."},{"name":"--sg-size-dot-lg","path":"size.dotLg","desc":"Connection dot in a list."},{"name":"--sg-size-switch-w","path":"size.switchW","desc":"Switch track width."},{"name":"--sg-size-switch-h","path":"size.switchH","desc":"Switch track height."},{"name":"--sg-size-switch-knob","path":"size.switchKnob","desc":"Switch knob."},{"name":"--sg-size-focus-offset","path":"size.focusOffset","desc":"Focus ring offset."},{"name":"--sg-size-row","path":"size.row","desc":""},{"name":"--sg-size-row-table","path":"size.rowTable","desc":""},{"name":"--sg-size-title-bar","path":"size.titleBar","desc":""},{"name":"--sg-size-status-bar","path":"size.statusBar","desc":""},{"name":"--sg-size-group-head","path":"size.groupHead","desc":"Head of a grouped list."},{"name":"--sg-size-empty-min-h","path":"size.emptyMinH","desc":"Empty-state frame."},{"name":"--sg-size-label-sm","path":"size.labelSm","desc":"Label column of a detail line."},{"name":"--sg-size-label-md","path":"size.labelMd","desc":"Label column of a key-value list."},{"name":"--sg-size-tab-bar","path":"size.tabBar","desc":""},{"name":"--sg-size-pane-header","path":"size.paneHeader","desc":""},{"name":"--sg-size-rail","path":"size.rail","desc":"Right rail. Overview 340; Hangar 280."},{"name":"--sg-size-rail-min","path":"size.railMin","desc":""},{"name":"--sg-size-rail-max","path":"size.railMax","desc":""},{"name":"--sg-size-sidebar","path":"size.sidebar","desc":""},{"name":"--sg-size-sidebar-min","path":"size.sidebarMin","desc":""},{"name":"--sg-size-sidebar-max","path":"size.sidebarMax","desc":""},{"name":"--sg-size-tooltip-max-w","path":"size.tooltipMaxW","desc":""},{"name":"--sg-size-popover-min-w","path":"size.popoverMinW","desc":"Popover minimum width."},{"name":"--sg-size-popover-max-w","path":"size.popoverMaxW","desc":"Popover maximum width."},{"name":"--sg-size-toast-w","path":"size.toastW","desc":""},{"name":"--sg-size-palette-w","path":"size.paletteW","desc":""},{"name":"--sg-size-dialog-sm","path":"size.dialogSm","desc":""},{"name":"--sg-size-dialog-md","path":"size.dialogMd","desc":""},{"name":"--sg-size-dialog-lg","path":"size.dialogLg","desc":""}],"shadow":[{"name":"--sg-shadow-tooltip","path":"shadow.tooltip","desc":"Tooltip."},{"name":"--sg-shadow-toast","path":"shadow.toast","desc":"Toast."},{"name":"--sg-shadow-popover","path":"shadow.popover","desc":"Menus, popovers, panels."},{"name":"--sg-shadow-dialog","path":"shadow.dialog","desc":"Dialogs."}],"duration":[{"name":"--sg-duration-instant","path":"duration.instant","desc":"Selection, focus, status and theme changes."},{"name":"--sg-duration-fast","path":"duration.fast","desc":"Hover and press colour changes."},{"name":"--sg-duration-base","path":"duration.base","desc":"Switches, tab underline, popovers in."},{"name":"--sg-duration-disclosure","path":"duration.disclosure","desc":"Chevron turn on collapse."},{"name":"--sg-duration-slow","path":"duration.slow","desc":"Toasts and dialogs in and out."},{"name":"--sg-duration-flash","path":"duration.flash","desc":"Accent wash that marks where a map click landed."},{"name":"--sg-duration-pulse","path":"duration.pulse","desc":"One cycle of the running dots and of a connecting dot."},{"name":"--sg-duration-spinner-frame","path":"duration.spinnerFrame","desc":"Braille spinner frame."},{"name":"--sg-duration-tooltip-delay","path":"duration.tooltipDelay","desc":""},{"name":"--sg-duration-caret-blink","path":"duration.caretBlink","desc":""},{"name":"--sg-duration-toast-min","path":"duration.toastMin","desc":"How long a toast stays. Overview 3200; Hangar 5000."},{"name":"--sg-easing-standard","path":"easing.standard","desc":"Enter."},{"name":"--sg-easing-exit","path":"easing.exit","desc":"Exit."},{"name":"--sg-easing-settle","path":"easing.settle","desc":"Wash that eases out and rests."},{"name":"--sg-easing-linear","path":"easing.linear","desc":""}]}
+{"colors":[{"name":"--sg-base-bg","path":"color.base.bg","desc":"Page, title bar, status bar.","group":"base","alias":null},{"name":"--sg-base-panel","path":"color.base.panel","desc":"Rails, panels, tooltips, toasts.","group":"base","alias":null},{"name":"--sg-base-side","path":"color.base.side","desc":"Wells: inset controls, keycaps, sidebar.","group":"base","alias":null},{"name":"--sg-base-line","path":"color.base.line","desc":"Hairline dividers.","group":"base","alias":null},{"name":"--sg-base-line2","path":"color.base.line2","desc":"Control borders.","group":"base","alias":null},{"name":"--sg-base-sel","path":"color.base.sel","desc":"Selected row fill.","group":"base","alias":null},{"name":"--sg-base-fg","path":"color.base.fg","desc":"Ink: primary text.","group":"base","alias":null},{"name":"--sg-base-dim","path":"color.base.dim","desc":"Secondary text.","group":"base","alias":null},{"name":"--sg-base-faint","path":"color.base.faint","desc":"Decorative glyphs only; never readable text.","group":"base","alias":null},{"name":"--sg-base-accent","path":"color.base.accent","desc":"Periwinkle (Signal) / iris (Fog): the owner's hand.","group":"base","alias":null},{"name":"--sg-base-green","path":"color.base.green","desc":"Done.","group":"base","alias":null},{"name":"--sg-base-yellow","path":"color.base.yellow","desc":"Needs you. The loudest colour.","group":"base","alias":null},{"name":"--sg-base-red","path":"color.base.red","desc":"Failed.","group":"base","alias":null},{"name":"--sg-base-blue","path":"color.base.blue","desc":"Running. The faintest status.","group":"base","alias":null},{"name":"--sg-surface-base","path":"color.surface.base","desc":"Content and page background.","group":"surface","alias":"color.base.bg"},{"name":"--sg-surface-raised","path":"color.surface.raised","desc":"Rails, panels.","group":"surface","alias":"color.base.panel"},{"name":"--sg-surface-sunken","path":"color.surface.sunken","desc":"Wells and inset controls.","group":"surface","alias":"color.base.side"},{"name":"--sg-surface-overlay","path":"color.surface.overlay","desc":"Tooltips, toasts, menus, callouts.","group":"surface","alias":"color.base.panel"},{"name":"--sg-surface-selected","path":"color.surface.selected","desc":"Selected row.","group":"surface","alias":"color.base.sel"},{"name":"--sg-state-hover","path":"color.state.hover","desc":"Row hover wash.","group":"state","alias":null},{"name":"--sg-state-hover-control","path":"color.state.hoverControl","desc":"Hover wash on borderless controls (title-bar button, segmented cells).","group":"state","alias":null},{"name":"--sg-state-pressed","path":"color.state.pressed","desc":"Pressed wash.","group":"state","alias":null},{"name":"--sg-text-primary","path":"color.text.primary","desc":"Body text.","group":"text","alias":"color.base.fg"},{"name":"--sg-text-secondary","path":"color.text.secondary","desc":"Metadata, control labels.","group":"text","alias":"color.base.dim"},{"name":"--sg-text-subtle","path":"color.text.subtle","desc":"Section heads, ages, paths, placeholders (>= 4.55:1 on every surface).","group":"text","alias":null},{"name":"--sg-text-disabled","path":"color.text.disabled","desc":"Disabled controls, the \"$\" prompt, ambient marks.","group":"text","alias":"color.base.faint"},{"name":"--sg-text-link","path":"color.text.link","desc":"","group":"text","alias":"color.base.accent"},{"name":"--sg-text-on-accent","path":"color.text.onAccent","desc":"Text on a solid status or accent fill (count badge).","group":"text","alias":"color.base.side"},{"name":"--sg-border-subtle","path":"color.border.subtle","desc":"Hairline dividers, tags.","group":"border","alias":"color.base.line"},{"name":"--sg-border-default","path":"color.border.default","desc":"Control borders, keycaps.","group":"border","alias":"color.base.line2"},{"name":"--sg-border-strong","path":"color.border.strong","desc":"Control border on hover.","group":"border","alias":null},{"name":"--sg-border-focus","path":"color.border.focus","desc":"Focus ring.","group":"border","alias":"color.base.accent"},{"name":"--sg-border-control","path":"color.border.control","desc":"Outline of inputs and other controls whose edge identifies them. Meets 3:1 against every surface in both themes (WCAG 1.4.11). Buttons keep border.default because their label identifies them.","group":"border","alias":"color.border.strong"},{"name":"--sg-accent-fg","path":"color.accent.fg","desc":"Accent text and marks.","group":"accent","alias":"color.base.accent"},{"name":"--sg-accent-solid","path":"color.accent.solid","desc":"Accent fills (checked controls, caret).","group":"accent","alias":"color.base.accent"},{"name":"--sg-accent-bg","path":"color.accent.bg","desc":"Primary button fill.","group":"accent","alias":null},{"name":"--sg-accent-bg-hover","path":"color.accent.bgHover","desc":"Primary button fill on hover.","group":"accent","alias":null},{"name":"--sg-accent-bg-pressed","path":"color.accent.bgPressed","desc":"Primary button fill when pressed.","group":"accent","alias":null},{"name":"--sg-accent-border","path":"color.accent.border","desc":"Primary button border; selected row inset ring.","group":"accent","alias":null},{"name":"--sg-selection-bg","path":"color.selection.bg","desc":"Text selection.","group":"selection","alias":null},{"name":"--sg-selection-bg-inactive","path":"color.selection.bgInactive","desc":"Text selection in an unfocused region.","group":"selection","alias":null},{"name":"--sg-status-run-fg","path":"color.status.run.fg","desc":"Running. Glyph and label.","group":"status","alias":"color.base.blue"},{"name":"--sg-status-run-bg","path":"color.status.run.bg","desc":"Tinted container fill (attention card).","group":"status","alias":null},{"name":"--sg-status-run-border","path":"color.status.run.border","desc":"Tinted container border.","group":"status","alias":null},{"name":"--sg-status-wait-fg","path":"color.status.wait.fg","desc":"Needs you. Glyph and label.","group":"status","alias":"color.base.yellow"},{"name":"--sg-status-wait-bg","path":"color.status.wait.bg","desc":"Tinted container fill (attention card).","group":"status","alias":null},{"name":"--sg-status-wait-border","path":"color.status.wait.border","desc":"Tinted container border.","group":"status","alias":null},{"name":"--sg-status-done-fg","path":"color.status.done.fg","desc":"Done. Glyph and label.","group":"status","alias":"color.base.green"},{"name":"--sg-status-done-bg","path":"color.status.done.bg","desc":"Tinted container fill (attention card).","group":"status","alias":null},{"name":"--sg-status-done-border","path":"color.status.done.border","desc":"Tinted container border.","group":"status","alias":null},{"name":"--sg-status-err-fg","path":"color.status.err.fg","desc":"Failed. Glyph and label.","group":"status","alias":"color.base.red"},{"name":"--sg-status-err-bg","path":"color.status.err.bg","desc":"Tinted container fill (attention card).","group":"status","alias":null},{"name":"--sg-status-err-border","path":"color.status.err.border","desc":"Tinted container border.","group":"status","alias":null},{"name":"--sg-status-idle-fg","path":"color.status.idle.fg","desc":"Idle, asleep, stopped, offline.","group":"status","alias":"color.text.subtle"},{"name":"--sg-diff-add-fg","path":"color.diff.add.fg","desc":"","group":"diff","alias":"color.base.green"},{"name":"--sg-diff-add-bg","path":"color.diff.add.bg","desc":"","group":"diff","alias":null},{"name":"--sg-diff-add-emph","path":"color.diff.add.emph","desc":"","group":"diff","alias":null},{"name":"--sg-diff-del-fg","path":"color.diff.del.fg","desc":"","group":"diff","alias":"color.base.red"},{"name":"--sg-diff-del-bg","path":"color.diff.del.bg","desc":"","group":"diff","alias":null},{"name":"--sg-diff-del-emph","path":"color.diff.del.emph","desc":"","group":"diff","alias":null},{"name":"--sg-diff-gutter","path":"color.diff.gutter","desc":"","group":"diff","alias":"color.text.subtle"},{"name":"--sg-overlay-scrim","path":"color.overlay.scrim","desc":"Behind dialogs.","group":"overlay","alias":null},{"name":"--sg-overlay-label","path":"color.overlay.label","desc":"Backing of labels drawn over content (map labels).","group":"overlay","alias":null},{"name":"--sg-scrollbar-thumb","path":"color.scrollbar.thumb","desc":"","group":"scrollbar","alias":"color.base.line2"},{"name":"--sg-scrollbar-thumb-hover","path":"color.scrollbar.thumbHover","desc":"","group":"scrollbar","alias":"color.base.faint"}],"type":[{"name":"--sg-type-display","path":"type.display","desc":"Panel and page title.","spec":"sans 500 · 20/1.4","upper":false,"tnum":false},{"name":"--sg-type-headline","path":"type.headline","desc":"Largest type in an app view (brief title, dialog title).","spec":"sans 500 · 15/1.45","upper":false,"tnum":false},{"name":"--sg-type-title","path":"type.title","desc":"Card title.","spec":"sans 500 · 14/1.45","upper":false,"tnum":false},{"name":"--sg-type-item-title","path":"type.itemTitle","desc":"Title of a row in a grouped list.","spec":"sans 500 · 13.5/1.45","upper":false,"tnum":false},{"name":"--sg-type-body","path":"type.body","desc":"Row titles, questions, toasts.","spec":"sans 400 · 13/1.45","upper":false,"tnum":false},{"name":"--sg-type-body-strong","path":"type.bodyStrong","desc":"Tooltip and item titles.","spec":"sans 500 · 13/1.45","upper":false,"tnum":false},{"name":"--sg-type-body-small","path":"type.bodySmall","desc":"Explanations under a title.","spec":"sans 400 · 12.5/1.45","upper":false,"tnum":false},{"name":"--sg-type-caption","path":"type.caption","desc":"Footnotes and key lists inside popovers and panels.","spec":"sans 400 · 12/1.5","upper":false,"tnum":false},{"name":"--sg-type-terminal","path":"type.terminal","desc":"Terminal, palette input.","spec":"mono 400 · 13/1.5385","upper":false,"tnum":false},{"name":"--sg-type-code","path":"type.code","desc":"A command shown for approval.","spec":"mono 400 · 12.5/1.45","upper":false,"tnum":false},{"name":"--sg-type-control","path":"type.control","desc":"Buttons, tabs, breadcrumbs, segmented controls.","spec":"mono 400 · 12/1.45","upper":false,"tnum":false},{"name":"--sg-type-status","path":"type.status","desc":"Status bar.","spec":"mono 400 · 11.5/1.45 · tnum","upper":false,"tnum":true},{"name":"--sg-type-figure","path":"type.figure","desc":"Count in a stat cell.","spec":"mono 500 · 15/1.1 · tnum","upper":false,"tnum":true},{"name":"--sg-type-map-label","path":"type.mapLabel","desc":"Labels drawn over content: map labels.","spec":"mono 500 · 11.5/1.45","upper":false,"tnum":false},{"name":"--sg-type-meta","path":"type.meta","desc":"Ages, agent and host lines, row summaries, keycaps, tags.","spec":"mono 400 · 11/1.45 · tnum","upper":false,"tnum":true},{"name":"--sg-type-section","path":"type.section","desc":"List section heads, always with a count.","spec":"mono 400 · 11/1.45 · uppercase · +0.06em","upper":true,"tnum":false},{"name":"--sg-type-badge","path":"type.badge","desc":"Count badge.","spec":"mono 500 · 10.5/1 · tnum","upper":false,"tnum":true}],"space":[{"name":"--sg-space-0","path":"space.0","desc":""},{"name":"--sg-space-2","path":"space.2","desc":""},{"name":"--sg-space-4","path":"space.4","desc":""},{"name":"--sg-space-6","path":"space.6","desc":"Gaps between related items."},{"name":"--sg-space-8","path":"space.8","desc":"Between siblings."},{"name":"--sg-space-10","path":"space.10","desc":"Card padding (block)."},{"name":"--sg-space-12","path":"space.12","desc":"Card padding (inline), bar insets."},{"name":"--sg-space-14","path":"space.14","desc":"Row inset in a grouped list, panel padding."},{"name":"--sg-space-16","path":"space.16","desc":"Between list sections."},{"name":"--sg-space-20","path":"space.20","desc":"Dialog padding."},{"name":"--sg-space-24","path":"space.24","desc":""},{"name":"--sg-space-32","path":"space.32","desc":""},{"name":"--sg-space-48","path":"space.48","desc":""}],"radius":[{"name":"--sg-radius-hair","path":"radius.hair","desc":"Count badge."},{"name":"--sg-radius-sm","path":"radius.sm","desc":"Tags, keycaps."},{"name":"--sg-radius-box","path":"radius.box","desc":"Checkbox, small square buttons."},{"name":"--sg-radius-md","path":"radius.md","desc":"Controls, rows, tooltips, map labels, callouts."},{"name":"--sg-radius-lg","path":"radius.lg","desc":"Cards, toasts."},{"name":"--sg-radius-dialog","path":"radius.dialog","desc":"Dialogs."},{"name":"--sg-radius-window","path":"radius.window","desc":"Window corners."},{"name":"--sg-radius-full","path":"radius.full","desc":"Pills (switch track)."}],"size":[{"name":"--sg-size-icon-sm","path":"size.iconSm","desc":"Status glyphs."},{"name":"--sg-size-icon-md","path":"size.iconMd","desc":"Row icon column."},{"name":"--sg-size-icon-lg","path":"size.iconLg","desc":""},{"name":"--sg-size-icon-xs","path":"size.iconXs","desc":"Glyph inside a dense row or a small icon button."},{"name":"--sg-size-control-sm","path":"size.controlSm","desc":"Borderless title-bar button, edge chips."},{"name":"--sg-size-control-xs","path":"size.controlXs","desc":"Status bar item, reveal button on a row."},{"name":"--sg-size-button","path":"size.button","desc":"Bordered button."},{"name":"--sg-size-control-md","path":"size.controlMd","desc":"Segmented cell."},{"name":"--sg-size-control-lg","path":"size.controlLg","desc":"Form field and large button."},{"name":"--sg-size-kbd","path":"size.kbd","desc":"Keycap minimum width."},{"name":"--sg-size-kbd-line","path":"size.kbdLine","desc":"Keycap line height."},{"name":"--sg-size-badge-w","path":"size.badgeW","desc":""},{"name":"--sg-size-badge-h","path":"size.badgeH","desc":""},{"name":"--sg-size-tag","path":"size.tag","desc":"Quiet hairline chip (sample data)."},{"name":"--sg-size-callout","path":"size.callout","desc":"Callout height."},{"name":"--sg-size-progress","path":"size.progress","desc":"Progress bar track."},{"name":"--sg-size-dot","path":"size.dot","desc":"Connected-host dot in the status bar."},{"name":"--sg-size-dot-lg","path":"size.dotLg","desc":"Connection dot in a list."},{"name":"--sg-size-switch-w","path":"size.switchW","desc":"Switch track width."},{"name":"--sg-size-switch-h","path":"size.switchH","desc":"Switch track height."},{"name":"--sg-size-switch-knob","path":"size.switchKnob","desc":"Switch knob."},{"name":"--sg-size-focus-offset","path":"size.focusOffset","desc":"Focus ring offset."},{"name":"--sg-size-row","path":"size.row","desc":""},{"name":"--sg-size-row-table","path":"size.rowTable","desc":""},{"name":"--sg-size-title-bar","path":"size.titleBar","desc":""},{"name":"--sg-size-status-bar","path":"size.statusBar","desc":""},{"name":"--sg-size-group-head","path":"size.groupHead","desc":"Head of a grouped list."},{"name":"--sg-size-empty-min-h","path":"size.emptyMinH","desc":"Empty-state frame."},{"name":"--sg-size-label-sm","path":"size.labelSm","desc":"Label column of a detail line."},{"name":"--sg-size-label-md","path":"size.labelMd","desc":"Label column of a key-value list."},{"name":"--sg-size-tab-bar","path":"size.tabBar","desc":""},{"name":"--sg-size-pane-header","path":"size.paneHeader","desc":""},{"name":"--sg-size-rail","path":"size.rail","desc":"Right rail. Overview 340."},{"name":"--sg-size-rail-min","path":"size.railMin","desc":""},{"name":"--sg-size-rail-max","path":"size.railMax","desc":""},{"name":"--sg-size-sidebar","path":"size.sidebar","desc":""},{"name":"--sg-size-sidebar-min","path":"size.sidebarMin","desc":""},{"name":"--sg-size-sidebar-max","path":"size.sidebarMax","desc":""},{"name":"--sg-size-tooltip-max-w","path":"size.tooltipMaxW","desc":""},{"name":"--sg-size-popover-min-w","path":"size.popoverMinW","desc":"Popover minimum width."},{"name":"--sg-size-popover-max-w","path":"size.popoverMaxW","desc":"Popover maximum width."},{"name":"--sg-size-toast-w","path":"size.toastW","desc":""},{"name":"--sg-size-palette-w","path":"size.paletteW","desc":""},{"name":"--sg-size-dialog-sm","path":"size.dialogSm","desc":""},{"name":"--sg-size-dialog-md","path":"size.dialogMd","desc":""},{"name":"--sg-size-dialog-lg","path":"size.dialogLg","desc":""}],"shadow":[{"name":"--sg-shadow-tooltip","path":"shadow.tooltip","desc":"Tooltip."},{"name":"--sg-shadow-toast","path":"shadow.toast","desc":"Toast."},{"name":"--sg-shadow-popover","path":"shadow.popover","desc":"Menus, popovers, panels."},{"name":"--sg-shadow-dialog","path":"shadow.dialog","desc":"Dialogs."}],"duration":[{"name":"--sg-duration-instant","path":"duration.instant","desc":"Selection, focus, status and theme changes."},{"name":"--sg-duration-fast","path":"duration.fast","desc":"Hover and press colour changes."},{"name":"--sg-duration-base","path":"duration.base","desc":"Switches, tab underline, popovers in."},{"name":"--sg-duration-disclosure","path":"duration.disclosure","desc":"Chevron turn on collapse."},{"name":"--sg-duration-slow","path":"duration.slow","desc":"Toasts and dialogs in and out."},{"name":"--sg-duration-flash","path":"duration.flash","desc":"Accent wash that marks where a map click landed."},{"name":"--sg-duration-pulse","path":"duration.pulse","desc":"One cycle of the running dots and of a connecting dot."},{"name":"--sg-duration-spinner-frame","path":"duration.spinnerFrame","desc":"Braille spinner frame."},{"name":"--sg-duration-tooltip-delay","path":"duration.tooltipDelay","desc":""},{"name":"--sg-duration-caret-blink","path":"duration.caretBlink","desc":""},{"name":"--sg-duration-toast-min","path":"duration.toastMin","desc":"How long a toast stays. Overview 3200."},{"name":"--sg-easing-standard","path":"easing.standard","desc":"Enter."},{"name":"--sg-easing-exit","path":"easing.exit","desc":"Exit."},{"name":"--sg-easing-settle","path":"easing.settle","desc":"Wash that eases out and rests."},{"name":"--sg-easing-linear","path":"easing.linear","desc":""}]}
 </script>
 <!-- @sg-manifest:end -->
 
@@ -514,12 +719,12 @@ h2 + p { margin: var(--sg-space-2) var(--sg-space-4) 0; font: var(--sg-type-meta
     caption: 'Drag to pan, scroll to zoom, Tab to visit what needs you.',
     figure: '12',
     bodySmall: 'Two agents are waiting on a decision you deferred yesterday.',
-    terminal: '$ pnpm test --filter flow',
+    terminal: '$ pnpm test --filter billing',
     code: '$ pnpm db:migrate',
-    control: 'open in orca · locate · fit · 2×',
+    control: 'open in editor · locate · fit · 2×',
     status: '2 waiting · 4 running · 2 done · 1 failed',
-    mapLabel: 'macbook local · 5 agents',
-    meta: 'claude · macbook:gramly · 18m',
+    mapLabel: 'laptop local · 5 agents',
+    meta: 'assistant · laptop:atlas · 18m',
     section: 'needs you · 2',
     badge: '1 · 12'
   };
@@ -627,8 +832,56 @@ h2 + p { margin: var(--sg-space-2) var(--sg-space-4) 0; font: var(--sg-type-meta
   }
   document.getElementById('toast-btn').addEventListener('click', replay);
 
+  // ---- listbox: the WAI-ARIA APG select-only combobox, as an app would wire it
+  document.querySelectorAll('.sg-select > button[role="combobox"]').forEach(function (button) {
+    var list = document.getElementById(button.getAttribute('aria-controls'));
+    if (!list || !list.hidden) return;
+    var options = Array.prototype.slice.call(list.querySelectorAll('[role="option"]:not([aria-disabled="true"])'));
+    var active = -1;
+    var chosen = function () { return options.findIndex(function (o) { return o.getAttribute('aria-selected') === 'true'; }); };
+    function activate(i) {
+      active = Math.max(0, Math.min(options.length - 1, i));
+      options.forEach(function (o, n) { o.classList.toggle('is-active', n === active); });
+      button.setAttribute('aria-activedescendant', options[active].id);
+    }
+    function open() { list.hidden = false; button.setAttribute('aria-expanded', 'true'); activate(Math.max(0, chosen())); }
+    function close() {
+      list.hidden = true; button.setAttribute('aria-expanded', 'false'); button.removeAttribute('aria-activedescendant');
+      options.forEach(function (o) { o.classList.remove('is-active'); });
+    }
+    function choose(i) {
+      options.forEach(function (o, n) { o.setAttribute('aria-selected', n === i ? 'true' : 'false'); });
+      button.textContent = options[i].textContent;
+      close();
+    }
+    button.addEventListener('click', function () { list.hidden ? open() : close(); });
+    button.addEventListener('blur', function () { if (!list.hidden) close(); });
+    button.addEventListener('keydown', function (e) {
+      var isOpen = !list.hidden;
+      if (!isOpen && ['ArrowDown', 'ArrowUp', 'Enter', ' '].indexOf(e.key) >= 0) { e.preventDefault(); open(); return; }
+      if (!isOpen) return;
+      if (e.key === 'ArrowDown') activate(active + 1);
+      else if (e.key === 'ArrowUp') activate(active - 1);
+      else if (e.key === 'Home') activate(0);
+      else if (e.key === 'End') activate(options.length - 1);
+      else if (e.key === 'Enter' || e.key === ' ') choose(active);
+      else if (e.key === 'Escape' || e.key === 'Tab') { if (e.key === 'Escape') e.preventDefault(); close(); return; }
+      else if (e.key.length === 1) {
+        var match = options.findIndex(function (o) { return o.textContent.trim().toLowerCase().indexOf(e.key.toLowerCase()) === 0; });
+        if (match >= 0) activate(match);
+        return;
+      } else return;
+      e.preventDefault();
+    });
+    // mousedown, not click: the button's blur would close the list before a click lands.
+    options.forEach(function (o, n) {
+      o.addEventListener('mousedown', function (e) { e.preventDefault(); choose(n); });
+      o.addEventListener('mousemove', function () { activate(n); });
+    });
+  });
+
   document.addEventListener('keydown', function (e) {
-    if (e.metaKey || e.ctrlKey || e.altKey || /input|textarea/i.test(e.target.tagName)) return;
+    if (e.metaKey || e.ctrlKey || e.altKey || /input|textarea|select/i.test(e.target.tagName) || e.target.getAttribute('role') === 'combobox') return;
     if (e.key === 't') document.getElementById('theme').click();
     if (e.key === 'n') replay();
   });
