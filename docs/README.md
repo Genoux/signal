@@ -43,6 +43,7 @@ The principles, voice, tokens, naming and how to use Signal in an app are in
 | `.sg-popover`, `__title`, `__legend`, `__keys`, `__rule` | Menu and legend panel. |
 | `.sg-dialog`, `--center`, `__title`, `__actions`; `.sg-backdrop` | Dialog and its scrim. `__actions` holds the answers, cancel first. |
 | `.sg-menu`, `__item`, `--danger` (on `.sg-popover`) | Action menu: an icon and a verb per row. |
+| `.sg-palette`, `__search`, `__input`, `__list`, `__group`, `__item`, `__title`, `__meta`, `__empty`, `__footer` | Command palette: search, then act (Ctrl+K). |
 | `.sg-form`, `.sg-field`, `__label`, `__help`, `__error` | Form stack and field: label, control, help or error (`aria-invalid`, `aria-describedby`). |
 | `.sg-select` (wraps `<select>`), `.sg-textarea` | Native select and textarea in the input's well. In Chromium 135+ the open list is Signal's (`appearance: base-select`). |
 | `.sg-select > button[role=combobox]`, `.sg-listbox`, `__option`, `.is-active` | Dropdown list drawn the same in every browser; the app wires the keyboard. |

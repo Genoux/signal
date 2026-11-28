@@ -30,12 +30,12 @@
 :where(.sg-popover, .sg-tooltip) {
   transition: opacity var(--sg-duration-base) var(--sg-easing-standard), translate var(--sg-duration-base) var(--sg-easing-standard);
 }
-:where(.sg-dialog) {
+:where(.sg-dialog, .sg-palette) {
   transition: opacity var(--sg-duration-slow) var(--sg-easing-standard), translate var(--sg-duration-slow) var(--sg-easing-standard);
 }
 :where(.sg-backdrop) { transition: opacity var(--sg-duration-slow) var(--sg-easing-standard); }
 @starting-style {
-  :where(.sg-popover, .sg-tooltip, .sg-dialog) { opacity: 0; translate: 0 calc(-1 * var(--sg-space-2)); }
+  :where(.sg-popover, .sg-tooltip, .sg-dialog, .sg-palette) { opacity: 0; translate: 0 calc(-1 * var(--sg-space-2)); }
   :where(.sg-backdrop) { opacity: 0; }
 }
 
@@ -1338,6 +1338,93 @@
 .sg-dialog > .sg-lead { margin-top: var(--sg-space-8); }
 /* The answers, trailing: cancel first, the action last, so Enter's button sits under the hand. */
 .sg-dialog__actions { display: flex; justify-content: flex-end; gap: var(--sg-space-6); margin-top: var(--sg-space-16); }
+
+/* ------------------------------------------------------------------ command palette
+   Search, then act: a query field over grouped results. The field is a combobox that owns the list, so focus stays in
+   it while the arrows move .is-active (WAI-ARIA APG, combobox with listbox popup). The app mounts it with a
+   .sg-backdrop, filters the list, and returns focus to where it was on close. */
+.sg-palette {
+  position: fixed;
+  top: calc(var(--sg-size-title-bar) + var(--sg-space-32));
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  width: min(var(--sg-size-palette-w), calc(100vw - 2 * var(--sg-space-16)));
+  max-height: calc(100vh - 2 * (var(--sg-size-title-bar) + var(--sg-space-32)));
+  overflow: hidden;
+  background: var(--sg-surface-overlay);
+  border: var(--sg-border-width-hairline) solid var(--sg-border-default);
+  border-radius: var(--sg-radius-dialog);
+  box-shadow: var(--sg-shadow-dialog);
+  z-index: var(--sg-z-dialog);
+}
+.sg-palette__search {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--sg-space-10);
+  height: calc(var(--sg-size-control-lg) + 2 * var(--sg-space-8));
+  padding: 0 var(--sg-space-16);
+  color: var(--sg-text-subtle);
+  border-bottom: var(--sg-border-width-hairline) solid var(--sg-border-subtle);
+}
+.sg-palette__search > .sg-icon { flex: none; }
+.sg-palette__input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  font: var(--sg-type-terminal);
+  color: var(--sg-text-primary);
+  background: none;
+  border: 0;
+  outline: none;
+}
+.sg-palette__input::placeholder { color: var(--sg-text-subtle); }
+.sg-palette__list { display: grid; align-content: start; gap: var(--sg-space-2); min-height: 0; margin: 0; padding: var(--sg-space-6); overflow-y: auto; list-style: none; }
+.sg-palette__group {
+  padding: var(--sg-space-10) var(--sg-space-10) var(--sg-space-4);
+  font: var(--sg-type-section);
+  letter-spacing: var(--sg-type-section-tracking);
+  text-transform: uppercase;
+  color: var(--sg-text-subtle);
+}
+.sg-palette__group:first-child { padding-top: var(--sg-space-4); }
+.sg-palette__item {
+  display: flex;
+  align-items: center;
+  gap: var(--sg-space-10);
+  min-height: var(--sg-size-control-lg);
+  padding: 0 var(--sg-space-10);
+  font: var(--sg-type-body);
+  color: var(--sg-text-primary);
+  border-radius: var(--sg-radius-md);
+  cursor: pointer;
+  transition: background-color var(--sg-duration-fast) var(--sg-easing-standard);
+}
+.sg-palette__item > .sg-icon { flex: none; color: var(--sg-text-secondary); }
+.sg-palette__item:hover, .sg-palette__item.is-active { background: var(--sg-state-hover-control); }
+.sg-palette__title { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sg-palette__title > mark { font-weight: var(--sg-font-weight-semibold); color: inherit; background: none; }
+.sg-palette__meta { flex: none; margin-left: auto; font: var(--sg-type-meta); color: var(--sg-text-subtle); }
+.sg-palette__item > :is(kbd, .sg-kbd) { flex: none; }
+.sg-palette__meta + :is(kbd, .sg-kbd) { margin-left: 0; }
+.sg-palette__title + :is(kbd, .sg-kbd) { margin-left: auto; }
+.sg-palette__empty { padding: var(--sg-space-24) var(--sg-space-16); font: var(--sg-type-body-small); text-align: center; color: var(--sg-text-subtle); }
+.sg-palette__footer {
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sg-space-6) var(--sg-space-16);
+  padding: var(--sg-space-8) var(--sg-space-16);
+  font: var(--sg-type-meta);
+  color: var(--sg-text-subtle);
+  border-top: var(--sg-border-width-hairline) solid var(--sg-border-subtle);
+}
+.sg-palette__footer > span { display: inline-flex; align-items: center; gap: var(--sg-space-6); }
 
 /* ------------------------------------------------------------------ Overview map HUD
    Needs signal.css and extensions/overview.css. Other apps leave these classes out. */
