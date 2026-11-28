@@ -79,5 +79,9 @@ Read `PRODUCT.md` first.
   unchanged, so screenshot names hold; the harness un-sticks `.ref-bar` and `.jump` so they
   never paint over a tall specimen. Moving content above a specimen shifts its sub-pixel
   position and re-rasterises its text, so such a change re-records the baselines.
+- 2026-11-28: `.sg-palette`, the command palette, absorbs Overview's app-local finder (raw px,
+  its own shadow and keycap). It is CSS only, like the listbox; `index.html` wires it (Ctrl+K
+  or `/`) the way an app would, and `tests/palette.spec.mjs` pins that contract. Overview can
+  move `finder.js` onto it.
 
 Every agent follows the shared rules in `.toolkit/RULES.md` (managed by jb-toolkit); deliberate exceptions are in `.jb-exceptions`.

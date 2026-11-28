@@ -114,6 +114,7 @@ Plain classes, no framework. Every value is a `--sg-*` custom property. Classes 
 | Callout | `.sg-callout`, `--err/--run/--done`, `--pointer` | Status callout over content |
 | StatusIcons | `.sg-icon`, `.sg-tone-*` | The five status glyphs |
 | Menu | `.sg-menu`, `__item`, `--danger` | Right-click and ⋯ actions |
+| CommandPalette | `.sg-palette` and parts | Search, then act (Ctrl+K) |
 | Dialog | `.sg-dialog`, `--center`, `__actions`, `.sg-backdrop` | A decision before going on |
 | FormField | `.sg-form`, `.sg-field` and parts | Label, control, help or error |
 | Select, Textarea | `.sg-select`, `.sg-textarea` | Native fields in the input's well |
