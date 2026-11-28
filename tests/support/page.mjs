@@ -51,8 +51,8 @@ export async function openReference(page, { theme }) {
   });
   await page.goto(`${pathToFileURL(join(projectRoot, 'index.html')).href}?theme=${theme}`);
   await page.evaluate(() => document.fonts.ready);
-  // The sticky bar would paint over any specimen taller than the viewport once the screenshot scrolls to it.
-  await page.addStyleTag({ content: '.ref-bar { position: static; }' });
+  // Sticky bars would paint over any specimen taller than the viewport once the screenshot scrolls to it.
+  await page.addStyleTag({ content: '.ref-bar, .jump { position: static; }' });
 }
 
 export const themes = ['signal', 'fog'];

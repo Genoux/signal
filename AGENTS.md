@@ -73,5 +73,11 @@ Read `PRODUCT.md` first.
   `translate` property, so no script and no clash with an app's positioning transform.
   stylelint refuses `ms`/`s`, `transition: all` and keyword curves; `tests/motion.spec.mjs`
   checks the curve on every transition, the listbox entrance timing, and reduced motion.
+- 2026-11-28: `index.html` is also the public face (owner's portfolio): a hero with a live
+  rail, three principles, then the specimens grouped by purpose (actions, inputs, lists,
+  status, overlays, map) and the token tables last. Specimen markup and header names are
+  unchanged, so screenshot names hold; the harness un-sticks `.ref-bar` and `.jump` so they
+  never paint over a tall specimen. Moving content above a specimen shifts its sub-pixel
+  position and re-rasterises its text, so such a change re-records the baselines.
 
 Every agent follows the shared rules in `.toolkit/RULES.md` (managed by jb-toolkit); deliberate exceptions are in `.jb-exceptions`.

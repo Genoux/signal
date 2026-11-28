@@ -25,8 +25,43 @@
 main { max-width: 1180px; margin: 0 auto; padding: var(--sg-space-24) var(--sg-space-32) var(--sg-space-48); }
 .lede { max-width: 640px; margin: var(--sg-space-8) var(--sg-space-4) 0; color: var(--sg-text-secondary); }
 .lede code { font: var(--sg-type-code); color: var(--sg-text-primary); }
-h2 { margin: var(--sg-space-48) var(--sg-space-4) 0; font: var(--sg-type-headline); }
-h2 + p { margin: var(--sg-space-2) var(--sg-space-4) 0; font: var(--sg-type-meta); color: var(--sg-text-subtle); }
+h2 { margin: calc(2 * var(--sg-space-48)) var(--sg-space-4) 0; font: var(--sg-type-display); scroll-margin-top: calc(var(--sg-size-title-bar) + var(--sg-space-16)); }
+h2 + p { margin: var(--sg-space-6) var(--sg-space-4) 0; max-width: 60ch; font: var(--sg-type-body); color: var(--sg-text-secondary); }
+.group { scroll-margin-top: var(--sg-size-title-bar); }
+.group > .specimens { margin-top: var(--sg-space-20); }
+
+/* hero */
+.hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 440px); gap: var(--sg-space-48); align-items: center; padding: var(--sg-space-48) var(--sg-space-4) var(--sg-space-32); }
+.eyebrow { margin: 0; font: var(--sg-type-control); color: var(--sg-text-subtle); }
+.hero h1 { margin: var(--sg-space-12) 0 0; font-family: var(--sg-font-sans); font-weight: var(--sg-font-weight-medium); font-size: calc(var(--sg-type-display-size) * 1.8); line-height: 1.12; letter-spacing: -0.015em; text-wrap: balance; }
+.hero-lead { max-width: 52ch; margin: var(--sg-space-16) 0 0; font-family: var(--sg-font-sans); font-size: var(--sg-type-headline-size); line-height: 1.55; color: var(--sg-text-secondary); text-wrap: pretty; }
+.facts { display: flex; flex-wrap: wrap; gap: var(--sg-space-8); margin: var(--sg-space-24) 0 0; padding: 0; list-style: none; }
+.facts li { display: grid; gap: var(--sg-space-2); min-width: calc(2 * var(--sg-space-48)); padding: var(--sg-space-10) var(--sg-space-12); border: var(--sg-border-width-hairline) solid var(--sg-border-subtle); border-radius: var(--sg-radius-md); }
+.facts b { font: var(--sg-type-figure); color: var(--sg-text-primary); }
+.facts span { font: var(--sg-type-meta); color: var(--sg-text-subtle); }
+.hero-note { max-width: 52ch; margin: var(--sg-space-20) 0 0; font: var(--sg-type-body-small); color: var(--sg-text-subtle); }
+.hero-note code { font: var(--sg-type-code); color: var(--sg-text-secondary); }
+.hero-window { overflow: hidden; background: var(--sg-surface-raised); border: var(--sg-border-width-hairline) solid var(--sg-border-default); border-radius: var(--sg-radius-window); box-shadow: var(--sg-shadow-dialog); }
+.hero-titlebar { display: flex; justify-content: space-between; align-items: center; height: var(--sg-size-title-bar); padding: 0 var(--sg-space-12); font: var(--sg-type-control); color: var(--sg-text-secondary); background: var(--sg-surface-base); border-bottom: var(--sg-border-width-hairline) solid var(--sg-border-subtle); }
+.hero-rail { padding: var(--sg-space-4) var(--sg-space-12) var(--sg-space-12); }
+.hero-rail > .sg-attn { margin-bottom: var(--sg-space-8); }
+
+/* jump navigation */
+.jump { position: sticky; top: var(--sg-size-title-bar); z-index: var(--sg-z-sticky); display: flex; flex-wrap: wrap; gap: var(--sg-space-4) var(--sg-space-16); margin: 0 calc(-1 * var(--sg-space-32)); padding: var(--sg-space-10) calc(var(--sg-space-32) + var(--sg-space-4)); background: var(--sg-surface-base); border-bottom: var(--sg-border-width-hairline) solid var(--sg-border-subtle); }
+.jump a { font: var(--sg-type-control); color: var(--sg-text-subtle); text-decoration: none; border-radius: var(--sg-radius-sm); transition: color var(--sg-duration-fast) var(--sg-easing-standard); }
+.jump a:hover { color: var(--sg-text-primary); }
+
+/* principles */
+.principles { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: var(--sg-space-16); margin-top: var(--sg-space-20); }
+.principle { display: grid; align-content: start; padding: var(--sg-space-16); border: var(--sg-border-width-hairline) solid var(--sg-border-subtle); border-radius: var(--sg-radius-lg); }
+.principle h3 { margin: var(--sg-space-16) 0 0; font: var(--sg-type-title); }
+.principle p { margin: var(--sg-space-6) 0 0; font: var(--sg-type-body-small); color: var(--sg-text-secondary); text-wrap: pretty; }
+.principle-demo { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sg-space-6); min-height: calc(2 * var(--sg-space-48)); padding: var(--sg-space-12); background: var(--sg-surface-sunken); border-radius: var(--sg-radius-md); }
+.principle-type { flex-direction: column; align-items: flex-start; justify-content: center; gap: var(--sg-space-4); }
+.principle-sans { font: var(--sg-type-title); }
+.principle-mono { font: var(--sg-type-meta); color: var(--sg-text-subtle); }
+.principle-glyphs { gap: var(--sg-space-6) var(--sg-space-10); font: var(--sg-type-control); color: var(--sg-text-secondary); }
+.principle-glyphs > span { display: inline-flex; align-items: center; gap: var(--sg-space-6); }
 
 /* colour */
 .sw-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(208px, 1fr)); gap: var(--sg-space-8); }
@@ -55,7 +90,7 @@ h2 + p { margin: var(--sg-space-2) var(--sg-space-4) 0; font: var(--sg-type-meta
 .shadow-box b { font-weight: var(--sg-font-weight-regular); color: var(--sg-text-primary); }
 
 /* components */
-.specimens { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: var(--sg-space-16); align-items: start; }
+.specimens { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: var(--sg-space-16); align-items: start; }
 .specimen { min-width: 0; border: var(--sg-border-width-hairline) solid var(--sg-border-subtle); border-radius: var(--sg-radius-lg); overflow: hidden; }
 .specimen.wide { grid-column: 1 / -1; }
 .specimen > header { display: flex; justify-content: space-between; gap: var(--sg-space-8); padding: var(--sg-space-8) var(--sg-space-12); font: var(--sg-type-meta); color: var(--sg-text-subtle); border-bottom: var(--sg-border-width-hairline) solid var(--sg-border-subtle); }
@@ -93,6 +128,8 @@ h2 + p { margin: var(--sg-space-2) var(--sg-space-4) 0; font: var(--sg-type-meta
   .ref-crumb { display: none; }
   .type-row { grid-template-columns: minmax(0, 1fr); gap: var(--sg-space-4); }
   .specimens, .scales { grid-template-columns: minmax(0, 1fr); }
+  .hero { grid-template-columns: minmax(0, 1fr); gap: var(--sg-space-32); padding-top: var(--sg-space-24); }
+  .jump { margin: 0 calc(-1 * var(--sg-space-16)); padding-inline: calc(var(--sg-space-16) + var(--sg-space-4)); }
 }
 </style>
 </head>
@@ -110,12 +147,72 @@ h2 + p { margin: var(--sg-space-2) var(--sg-space-4) 0; font: var(--sg-type-meta
 </header>
 
 <main>
-  <p class="lede">Every value on this page is read at runtime from <code>css/signal.css</code>, and every component is a class from <code>css/components.css</code>. The CSS is generated from <code>tokens/signal.tokens.json</code>. Press <kbd>t</kbd> to switch between Signal (dark) and Fog (light).</p>
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero-copy">
+      <p class="eyebrow">signal · design system</p>
+      <h1 id="hero-title">Quiet until something needs you.</h1>
+      <p class="hero-lead">Tokens and plain-CSS components for tools that watch work happen. The chrome stays grey, one loud colour marks what waits on you, and every fact is visible before you act.</p>
+      <ul class="facts">
+        <li><b id="fact-components">40</b><span>components</span></li>
+        <li><b>0</b><span>dependencies</span></li>
+        <li><b>2</b><span>themes</span></li>
+        <li><b>AA</b><span>WCAG 2.2</span></li>
+      </ul>
+      <p class="hero-note">Press <kbd>t</kbd> to switch between Signal, dark, and Fog, light. Every value here is read from <code>css/signal.css</code>, generated from one token file.</p>
+    </div>
+    <div class="hero-demo">
+      <div class="hero-window">
+        <div class="hero-titlebar"><span>atlas</span><span class="sg-tag">sample data</span></div>
+        <div class="hero-rail">
+          <div class="sg-section-head sg-section-head--wait"><span>needs you</span><span class="sg-section-head__count">1</span></div>
+          <div class="sg-attn" tabindex="0">
+            <div class="sg-attn__title">Approve the database migration</div>
+            <div class="sg-attn__meta">assistant · laptop:atlas</div>
+            <div class="sg-attn__status"><svg class="sg-icon" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1 11 6 6 11 1 6Z" fill="currentColor"/></svg><span>wants to run a command</span><em class="sg-attn__age">waiting 4m</em></div>
+            <div class="sg-attn__cmd"><i class="sg-prompt">$</i> pnpm db:migrate</div>
+            <div class="sg-attn__actions"><button class="sg-btn sg-btn--primary" type="button"><kbd>Enter</kbd>open</button><button class="sg-btn" type="button"><kbd>l</kbd>locate</button></div>
+          </div>
+          <div class="sg-section-head"><span>running</span><span class="sg-section-head__count">2</span></div>
+          <div class="sg-row" tabindex="0"><svg class="sg-icon sg-tone-run" viewBox="0 0 12 12" aria-hidden="true"><g fill="currentColor"><circle cx="4" cy="2.5" r="1"/><circle cx="8" cy="2.5" r="1"/><circle cx="4" cy="6" r="1"/><circle cx="8" cy="6" r="1"/><circle cx="4" cy="9.5" r="1"/><circle cx="8" cy="9.5" r="1"/></g></svg><span class="sg-row__title">Rewrite search ranking</span><span class="sg-row__age">12m</span><span class="sg-row__meta">builder · 4 of 7 call sites moved</span></div>
+          <div class="sg-row" tabindex="0"><svg class="sg-icon sg-tone-run" viewBox="0 0 12 12" aria-hidden="true"><g fill="currentColor"><circle cx="4" cy="2.5" r="1"/><circle cx="8" cy="2.5" r="1"/><circle cx="4" cy="6" r="1"/><circle cx="8" cy="6" r="1"/><circle cx="4" cy="9.5" r="1"/><circle cx="8" cy="9.5" r="1"/></g></svg><span class="sg-row__title">Lay out the map view</span><span class="sg-row__age">6m</span><span class="sg-row__meta">assistant · drawing the rail</span></div>
+          <div class="sg-section-head sg-section-head--done"><span>done</span><span class="sg-section-head__count">1</span></div>
+          <div class="sg-row" tabindex="0"><svg class="sg-icon sg-tone-done" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.2 6.4 4.8 9 9.8 3" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><span class="sg-row__title">Landing page copy pass</span><span class="sg-row__age">41m</span><span class="sg-row__meta">website · 3 files</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
 
-  <h2>Components</h2>
-  <p>plain classes · no framework · drawn from Overview's build</p>
-  <div class="specimens" style="margin-top: var(--sg-space-16)">
+  <nav class="jump" aria-label="Sections">
+    <a href="#principles">principles</a><a href="#actions">actions</a><a href="#inputs">inputs</a><a href="#lists">lists</a><a href="#status">status</a><a href="#overlays">overlays</a><a href="#map">map</a><a href="#tokens">tokens</a>
+  </nav>
 
+  <section class="group" id="principles" aria-labelledby="principles-title">
+    <h2 id="principles-title">Principles</h2>
+    <p class="group-lead">Three rules decide almost every choice in the system.</p>
+    <div class="principles">
+      <article class="principle">
+        <div aria-hidden="true" class="principle-demo"><span class="sg-chip"><svg class="sg-icon sg-tone-run" viewBox="0 0 12 12" aria-hidden="true"><g fill="currentColor"><circle cx="4" cy="2.5" r="1"/><circle cx="8" cy="2.5" r="1"/><circle cx="4" cy="6" r="1"/><circle cx="8" cy="6" r="1"/><circle cx="4" cy="9.5" r="1"/><circle cx="8" cy="9.5" r="1"/></g></svg><b>4</b> running</span><span class="sg-chip"><svg class="sg-icon sg-tone-done" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.2 6.4 4.8 9 9.8 3" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><b>2</b> done</span><span class="sg-chip"><svg class="sg-icon sg-tone-wait" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1 11 6 6 11 1 6Z" fill="currentColor"/></svg><b>1</b> waiting</span></div>
+        <h3>Quiet until needed</h3>
+        <p>Surfaces, borders and text stay graphite. Only something waiting on you gets the loud colour, and nothing else pulses for attention.</p>
+      </article>
+      <article class="principle">
+        <div aria-hidden="true" class="principle-demo principle-type"><span class="principle-sans">Approve the database migration</span><span class="principle-mono">assistant · laptop:atlas · 18m</span></div>
+        <h3>Mono for machines, sans for prose</h3>
+        <p>Names, paths, numbers and commands are set in JetBrains Mono. Sentences a person reads are set in Instrument Sans.</p>
+      </article>
+      <article class="principle">
+        <div aria-hidden="true" class="principle-demo principle-glyphs"><span><svg class="sg-icon sg-tone-wait" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1 11 6 6 11 1 6Z" fill="currentColor"/></svg>waiting</span><span><svg class="sg-icon sg-tone-run" viewBox="0 0 12 12" aria-hidden="true"><g fill="currentColor"><circle cx="4" cy="2.5" r="1"/><circle cx="8" cy="2.5" r="1"/><circle cx="4" cy="6" r="1"/><circle cx="8" cy="6" r="1"/><circle cx="4" cy="9.5" r="1"/><circle cx="8" cy="9.5" r="1"/></g></svg>running</span><span><svg class="sg-icon sg-tone-done" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.2 6.4 4.8 9 9.8 3" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>done</span><span><svg class="sg-icon sg-tone-err" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 3l6 6M9 3 3 9" stroke="currentColor" stroke-width="1.5"/></svg>failed</span><span><svg class="sg-icon sg-tone-idle" viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="6" r="3.6" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>asleep</span></div>
+        <h3>Glyph, colour and word</h3>
+        <p>A status is never colour alone. Each has its own glyph, and the word always sits beside it or in its accessible name.</p>
+      </article>
+    </div>
+  </section>
+
+
+  <section class="group" id="actions" aria-labelledby="actions-title">
+    <h2 id="actions-title">Actions</h2>
+    <p class="group-lead">Buttons carry their shortcut. One primary per container, in the accent: the owner’s hand.</p>
+    <div class="specimens">
     <section class="specimen">
       <header><b>button</b><span>.sg-btn · --primary · --ghost · --lg · --icon · .is-armed</span></header>
       <div class="stage" data-doc="Button" data-doc-group="Actions" data-doc-height="120">
@@ -129,7 +226,17 @@ h2 + p { margin: var(--sg-space-2) var(--sg-space-4) 0; font: var(--sg-type-meta
         <button class="sg-btn" type="button" disabled><kbd>r</kbd>retry</button>
       </div>
     </section>
-
+    <section class="specimen">
+      <header><b>segmented group</b><span>.sg-segmented</span></header>
+      <div class="stage">
+        <div class="sg-segmented" role="group" aria-label="Zoom" data-doc="SegmentedControl" data-doc-group="Actions" data-doc-height="72">
+          <button type="button" id="zout" aria-label="Zoom out"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6h7" stroke="currentColor" stroke-width="1.3"/></svg></button>
+          <output id="zval" aria-live="polite">2×</output>
+          <button type="button" id="zin" aria-label="Zoom in"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6h7M6 2.5v7" stroke="currentColor" stroke-width="1.3"/></svg></button>
+          <button type="button" id="zfit">fit</button>
+        </div>
+      </div>
+    </section>
     <section class="specimen">
       <header><b>keycap, tag, badge</b><span>kbd · .sg-kbd · .sg-tag · .sg-badge</span></header>
       <div class="stage">
@@ -139,7 +246,70 @@ h2 + p { margin: var(--sg-space-2) var(--sg-space-4) 0; font: var(--sg-type-meta
         <button class="sg-tag sg-tag--button" type="button" data-doc="Tag">esc</button>
       </div>
     </section>
+    </div>
+  </section>
 
+  <section class="group" id="inputs" aria-labelledby="inputs-title">
+    <h2 id="inputs-title">Inputs</h2>
+    <p class="group-lead">Native controls in one well. Errors say how to fix them, with a glyph and words.</p>
+    <div class="specimens">
+    <section class="specimen">
+      <header><b>form field</b><span>.sg-form · .sg-field · __label · __help · __error · .sg-select · .sg-textarea · [aria-invalid]</span></header>
+      <div class="stage col">
+        <form class="sg-form" action="#" onsubmit="return false" data-doc="FormField" data-doc-group="Inputs" data-doc-height="460" data-doc-stage="col">
+        <div class="sg-field">
+          <label class="sg-field__label" for="f-host">host</label>
+          <input class="sg-input" id="f-host" type="text" value="workstation" aria-describedby="f-host-help">
+          <span class="sg-field__help" id="f-host-help">The name in ~/.ssh/config.</span>
+        </div>
+        <div class="sg-field">
+          <label class="sg-field__label" for="f-port">port</label>
+          <input class="sg-input" id="f-port" type="text" value="22x" aria-invalid="true" aria-describedby="f-port-error">
+          <span class="sg-field__error" id="f-port-error"><svg class="sg-icon" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 3l6 6M9 3 3 9" stroke="currentColor" stroke-width="1.5"/></svg>A port is a number from 1 to 65535.</span>
+        </div>
+        <div class="sg-field">
+          <span class="sg-field__label" id="f-agent-label">agent</span>
+          <div class="listbox-anchor">
+            <span class="sg-select"><button type="button" role="combobox" id="f-agent" aria-labelledby="f-agent-label" aria-haspopup="listbox" aria-expanded="false" aria-controls="f-agent-list">assistant</button></span>
+            <div class="sg-popover sg-listbox" id="f-agent-list" role="listbox" aria-labelledby="f-agent-label" hidden>
+              <div class="sg-listbox__option" id="f-agent-1" role="option" aria-selected="true">assistant</div>
+              <div class="sg-listbox__option" id="f-agent-2" role="option" aria-selected="false">builder</div>
+              <div class="sg-listbox__option" id="f-agent-3" role="option" aria-selected="false">reviewer</div>
+            </div>
+          </div>
+        </div>
+        <div class="sg-field">
+          <label class="sg-field__label" for="f-note">note</label>
+          <textarea class="sg-textarea" data-doc="Textarea" data-doc-group="Inputs" data-doc-height="104" data-doc-stage="col" aria-label="Note" id="f-note" placeholder="what this machine is for"></textarea>
+        </div>
+        <div class="sg-field">
+          <label class="sg-field__label" for="f-key">key</label>
+          <input class="sg-input" id="f-key" type="text" value="stored in the keychain" disabled>
+        </div>
+        </form>
+      </div>
+    </section>
+    <section class="specimen">
+      <header><b>dropdown</b><span>.sg-select > select · > button[role=combobox] · .sg-listbox · __option · .is-active · [aria-selected]</span></header>
+      <div class="stage col">
+        <div class="sg-field" data-doc="Select" data-doc-group="Inputs" data-doc-height="96" data-doc-stage="col">
+          <label class="sg-field__label" for="f-native">native select · Signal's list in Chromium 135+</label>
+          <span class="sg-select"><select id="f-native"><option>assistant</option><option>builder</option><option>reviewer</option></select></span>
+        </div>
+      </div>
+      <div class="stage col" data-doc="Listbox" data-doc-group="Inputs" data-doc-height="220">
+        <div class="sg-field">
+          <span class="sg-field__label" id="lb-label">agent</span>
+          <span class="sg-select"><button type="button" role="combobox" aria-labelledby="lb-label" aria-haspopup="listbox" aria-expanded="true" aria-controls="lb-list" aria-activedescendant="lb-2">builder</button></span>
+          <div class="sg-popover sg-listbox" id="lb-list" role="listbox" aria-labelledby="lb-label">
+            <div class="sg-listbox__option" id="lb-1" role="option" aria-selected="false">assistant</div>
+            <div class="sg-listbox__option is-active" id="lb-2" role="option" aria-selected="true">builder</div>
+            <div class="sg-listbox__option" id="lb-3" role="option" aria-selected="false">reviewer</div>
+            <div class="sg-listbox__option" id="lb-4" role="option" aria-selected="false" aria-disabled="true">auditor · offline</div>
+          </div>
+        </div>
+      </div>
+    </section>
     <section class="specimen">
       <header><b>chip, checkbox, switch, icon button, dot</b><span>.sg-chip · .sg-checkbox · .sg-switch · .is-on · .sg-icon-btn · .sg-dot</span></header>
       <div class="stage">
@@ -154,7 +324,6 @@ h2 + p { margin: var(--sg-space-2) var(--sg-space-4) 0; font: var(--sg-type-meta
         <span class="sg-dot sg-dot--done" title="connected" data-doc="Dot" data-doc-group="Status" data-doc-height="56"></span><span class="sg-dot sg-dot--err" title="offline" data-doc="Dot"></span><span class="sg-dot sg-dot--pulse" title="connecting" data-doc="Dot"></span>
       </div>
     </section>
-
     <section class="specimen">
       <header><b>input, link, empty state</b><span>.sg-input · --edit · .sg-link · --subtle · .sg-empty · --fill</span></header>
       <div class="stage col">
@@ -165,30 +334,36 @@ h2 + p { margin: var(--sg-space-2) var(--sg-space-4) 0; font: var(--sg-type-meta
         <div class="fill-box" data-doc="EmptyState"><div class="sg-empty sg-empty--fill">no tasks yet.</div></div>
       </div>
     </section>
-
     <section class="specimen">
-      <header><b>tabs</b><span>.sg-tabs · .sg-tab · __count</span></header>
-      <div class="stage flush raised" data-doc="Tabs" data-doc-group="Navigation" data-doc-height="64">
-        <div class="sg-tabs" role="tablist" id="tabs">
-          <button class="sg-tab" role="tab" type="button" aria-selected="true">today</button>
-          <button class="sg-tab" role="tab" type="button" aria-selected="false">projects</button>
-          <button class="sg-tab" role="tab" type="button" aria-selected="false">tasks <span class="sg-tab__count">3</span></button>
+      <header><b>radio, banner, progress</b><span>.sg-choices · .sg-choice · .sg-radio · .sg-banner · --wait/--err/--done · .sg-progress</span></header>
+      <div class="stage col">
+        <fieldset class="sg-choices" data-doc="Radio" data-doc-group="Inputs" data-doc-height="140">
+          <legend>summaries</legend>
+          <label class="sg-choice"><input class="sg-radio" type="radio" name="sum" checked>after every turn</label>
+          <label class="sg-choice"><input class="sg-radio" type="radio" name="sum">when I ask</label>
+          <label class="sg-choice"><input class="sg-radio" type="radio" name="sum" disabled>on a schedule</label>
+        </fieldset>
+        <div class="sg-banner" role="status" data-doc="Banner" data-doc-group="Status" data-doc-height="240" data-doc-stage="col"><svg class="sg-icon" viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="6" r="3.6" fill="none" stroke="currentColor" stroke-width="1.2"/></svg><span class="sg-banner__text">laptop is offline. Sessions there resume when it is back.</span></div>
+        <div class="sg-banner sg-banner--wait" role="status" data-doc="Banner"><svg class="sg-icon" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1 11 6 6 11 1 6Z" fill="currentColor"/></svg><span class="sg-banner__text">2 agents need you.</span><span class="sg-banner__actions"><button class="sg-btn" type="button"><kbd>Tab</kbd>next</button></span></div>
+        <div class="sg-banner sg-banner--err" role="alert" data-doc="Banner"><svg class="sg-icon" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 3l6 6M9 3 3 9" stroke="currentColor" stroke-width="1.5"/></svg><span class="sg-banner__text">Summaries failed: the endpoint refused the key.</span><span class="sg-banner__actions"><button class="sg-btn" type="button">retry</button></span></div>
+        <div class="sg-banner sg-banner--done" role="status" data-doc="Banner"><svg class="sg-icon" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.2 6.4 4.8 9 9.8 3" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><span class="sg-banner__text">workstation is connected.</span></div>
+        <div class="sg-field" data-doc="Progress" data-doc-group="Status" data-doc-height="120" data-doc-stage="col">
+          <span class="sg-field__label" id="p-index">indexing · 4 of 7</span>
+          <progress class="sg-progress" max="7" value="4" aria-labelledby="p-index"></progress>
+        </div>
+        <div class="sg-field" data-doc="Progress">
+          <span class="sg-field__label" id="p-wait">connecting</span>
+          <progress class="sg-progress" aria-labelledby="p-wait"></progress>
         </div>
       </div>
     </section>
+    </div>
+  </section>
 
-    <section class="specimen">
-      <header><b>segmented group</b><span>.sg-segmented</span></header>
-      <div class="stage">
-        <div class="sg-segmented" role="group" aria-label="Zoom" data-doc="SegmentedControl" data-doc-group="Actions" data-doc-height="72">
-          <button type="button" id="zout" aria-label="Zoom out"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6h7" stroke="currentColor" stroke-width="1.3"/></svg></button>
-          <output id="zval" aria-live="polite">2×</output>
-          <button type="button" id="zin" aria-label="Zoom in"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6h7M6 2.5v7" stroke="currentColor" stroke-width="1.3"/></svg></button>
-          <button type="button" id="zfit">fit</button>
-        </div>
-      </div>
-    </section>
-
+  <section class="group" id="lists" aria-labelledby="lists-title">
+    <h2 id="lists-title">Lists</h2>
+    <p class="group-lead">Work grouped by status, every group with its count, the one that needs you first.</p>
+    <div class="specimens">
     <section class="specimen">
       <header><b>rail: section head, attention card, list row</b><span>.sg-section-head · .sg-attn · --err · .sg-row · __where · __hint · .sg-flash</span></header>
       <div class="stage flush rail">
@@ -252,8 +427,6 @@ h2 + p { margin: var(--sg-space-2) var(--sg-space-4) 0; font: var(--sg-type-meta
         </div>
       </div>
     </section>
-
-
     <section class="specimen">
       <header><b>stat strip, grouped list</b><span>.sg-stats · .sg-group · .sg-row · --blocked · __children · .is-hovered</span></header>
       <div class="stage flush rail">
@@ -338,7 +511,6 @@ h2 + p { margin: var(--sg-space-2) var(--sg-space-4) 0; font: var(--sg-type-meta
         </div>
       </div>
     </section>
-
     <section class="specimen">
       <header><b>tasks</b><span>.sg-row--task · .is-linked · .is-done · .sg-checkbox · .sg-row__reveal</span></header>
       <div class="stage flush rail" data-doc="TaskRow" data-doc-group="Navigation" data-doc-height="200">
@@ -366,7 +538,119 @@ h2 + p { margin: var(--sg-space-2) var(--sg-space-4) 0; font: var(--sg-type-meta
         </div>
       </div>
     </section>
+    <section class="specimen">
+      <header><b>tabs</b><span>.sg-tabs · .sg-tab · __count</span></header>
+      <div class="stage flush raised" data-doc="Tabs" data-doc-group="Navigation" data-doc-height="64">
+        <div class="sg-tabs" role="tablist" id="tabs">
+          <button class="sg-tab" role="tab" type="button" aria-selected="true">today</button>
+          <button class="sg-tab" role="tab" type="button" aria-selected="false">projects</button>
+          <button class="sg-tab" role="tab" type="button" aria-selected="false">tasks <span class="sg-tab__count">3</span></button>
+        </div>
+      </div>
+    </section>
+    <section class="specimen wide">
+      <header><b>table</b><span>.sg-table · __num · __mono · tr[aria-selected]</span></header>
+      <div class="stage flush" data-doc="Table" data-doc-group="Cards" data-doc-height="160" data-doc-width="960">
+        <table class="sg-table">
+          <thead><tr><th scope="col">machine</th><th scope="col">address</th><th scope="col" class="sg-table__num">agents</th><th scope="col" class="sg-table__num">latency</th></tr></thead>
+          <tbody>
+            <tr><td>laptop</td><td class="sg-table__mono">local</td><td class="sg-table__num">5</td><td class="sg-table__num">0 ms</td></tr>
+            <tr aria-selected="true"><td>workstation</td><td class="sg-table__mono">dev@workstation.local</td><td class="sg-table__num">2</td><td class="sg-table__num">14 ms</td></tr>
+            <tr><td>build-01</td><td class="sg-table__mono">ci@build-01.local</td><td class="sg-table__num">0</td><td class="sg-table__num">31 ms</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+    <section class="specimen">
+      <header><b>disclosure, skeleton</b><span>.sg-disclosure · __body · [open] · .sg-skeleton · --block · .sg-visually-hidden</span></header>
+      <div class="stage col">
+        <div data-doc="Disclosure" data-doc-group="Navigation" data-doc-height="160" data-doc-stage="col">
+          <details class="sg-disclosure" open>
+            <summary>Why is this session asleep?</summary>
+            <div class="sg-disclosure__body">Nothing has written to its terminal for an hour. Resume it to wake the agent.</div>
+          </details>
+          <details class="sg-disclosure">
+            <summary>What leaves this machine?</summary>
+            <div class="sg-disclosure__body">Only redacted summaries, sent to the endpoint you set.</div>
+          </details>
+        </div>
+        <div aria-busy="true" data-doc="Skeleton" data-doc-group="Status" data-doc-height="104" data-doc-stage="col">
+          <span class="sg-visually-hidden" role="status">Loading sessions</span>
+          <span class="sg-skeleton" style="--sg-skeleton-w: 60%" aria-hidden="true"></span>
+          <span class="sg-skeleton" style="--sg-skeleton-w: 85%" aria-hidden="true"></span>
+          <span class="sg-skeleton sg-skeleton--block" aria-hidden="true"></span>
+        </div>
+      </div>
+    </section>
+    </div>
+  </section>
 
+  <section class="group" id="status" aria-labelledby="status-title">
+    <h2 id="status-title">Status</h2>
+    <p class="group-lead">Five glyphs, always beside their word. Running is the faintest; waiting is the only loud one.</p>
+    <div class="specimens">
+    <section class="specimen">
+      <header><b>status glyphs</b><span>.sg-icon · .sg-tone-*</span></header>
+      <div class="stage">
+        <div class="glyphs" data-doc="StatusIcons" data-doc-group="Status" data-doc-height="180">
+          <svg class="sg-icon sg-tone-wait" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1 11 6 6 11 1 6Z" fill="currentColor"/></svg><b>needs you</b><span>diamond · status.wait</span>
+          <svg class="sg-icon sg-tone-run" viewBox="0 0 12 12" aria-hidden="true"><g fill="currentColor"><circle cx="4" cy="2.5" r="1"/><circle cx="8" cy="2.5" r="1"/><circle cx="4" cy="6" r="1"/><circle cx="8" cy="6" r="1"/><circle cx="4" cy="9.5" r="1"/><circle cx="8" cy="9.5" r="1"/></g></svg><b>running</b><span>braille dots · status.run</span>
+          <svg class="sg-icon sg-tone-done" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.2 6.4 4.8 9 9.8 3" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><b>done</b><span>check · status.done</span>
+          <svg class="sg-icon sg-tone-err" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 3l6 6M9 3 3 9" stroke="currentColor" stroke-width="1.5"/></svg><b>failed</b><span>cross · status.err</span>
+          <svg class="sg-icon sg-tone-idle" viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="6" r="3.6" fill="none" stroke="currentColor" stroke-width="1.2"/></svg><b>asleep</b><span>ring · status.idle</span>
+          <svg class="sg-icon sg-tone-you" viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="6" r="2.5" fill="currentColor"/></svg><b>you</b><span>any mark · accent</span>
+        </div>
+      </div>
+    </section>
+    <section class="specimen wide">
+      <header><b>status bar</b><span>.sg-statusbar · .sg-status-item · --idle · __spacer · __keys · .sg-status-host</span></header>
+      <div class="stage flush col" data-doc="StatusBarItem" data-doc-group="Status" data-doc-height="64" data-doc-width="960">
+        <footer class="sg-statusbar" style="border-top: 0">
+          <button class="sg-status-item sg-status-item--brand" type="button">signal</button>
+          <button class="sg-status-item sg-status-item--wait" type="button"><svg class="sg-icon" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1 11 6 6 11 1 6Z" fill="currentColor"/></svg>2 waiting</button>
+          <button class="sg-status-item" type="button" aria-expanded="true"><svg class="sg-icon sg-tone-run" viewBox="0 0 12 12" aria-hidden="true"><g fill="currentColor"><circle cx="4" cy="2.5" r="1"/><circle cx="8" cy="2.5" r="1"/><circle cx="4" cy="6" r="1"/><circle cx="8" cy="6" r="1"/><circle cx="4" cy="9.5" r="1"/><circle cx="8" cy="9.5" r="1"/></g></svg>4 running</button>
+          <button class="sg-status-item sg-status-item--done" type="button"><svg class="sg-icon" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.2 6.4 4.8 9 9.8 3" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>2 done</button>
+          <button class="sg-status-item sg-status-item--err" type="button"><svg class="sg-icon" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 3l6 6M9 3 3 9" stroke="currentColor" stroke-width="1.5"/></svg>1 failed</button>
+          <span class="sg-statusbar__spacer"></span>
+          <button class="sg-status-item sg-status-host" type="button">laptop</button>
+          <button class="sg-status-item sg-status-host" type="button">workstation 14 ms</button>
+        </footer>
+        <footer class="sg-statusbar">
+          <button class="sg-status-item sg-status-item--brand" type="button">signal</button>
+          <button class="sg-status-item sg-status-item--idle" type="button"><svg class="sg-icon" viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="6" r="3.6" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>1 asleep</button>
+          <span class="sg-statusbar__keys">tab next waiting · enter open · t theme</span>
+          <button class="sg-status-item sg-status-host" type="button">laptop</button>
+        </footer>
+      </div>
+    </section>
+    <section class="specimen">
+      <header><b>tooltip</b><span>.sg-tooltip · __kicker</span></header>
+      <div class="stage">
+        <div class="sg-tooltip" data-doc="Tooltip" data-doc-group="Overlays" data-doc-height="140">
+          <div class="sg-tooltip__kicker">atlas</div>
+          <div class="sg-tooltip__title">Fix sync conflict on reconnect</div>
+          <div class="sg-tooltip__meta"><svg class="sg-icon sg-tone-wait" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1 11 6 6 11 1 6Z" fill="currentColor"/></svg>needs you · 18m · assistant on laptop</div>
+          <div class="sg-tooltip__code">$ pnpm db:migrate</div>
+        </div>
+      </div>
+    </section>
+    <section class="specimen">
+      <header><b>toast</b><span>.sg-toast · .is-hidden</span></header>
+      <div class="stage col">
+        <div class="toast-row">
+          <div class="sg-toast" id="toast" role="status" aria-live="polite" data-doc="Toast" data-doc-group="Overlays" data-doc-height="96">billing · builder finished keyboard map</div>
+        </div>
+        <div class="toast-row"><div class="sg-toast is-hidden" aria-hidden="true">atlas · assistant needs you</div><p class="note">.is-hidden: gone, but still laid out</p></div>
+        <div class="toast-row"><button class="sg-btn" id="toast-btn" type="button"><kbd>n</kbd>replay toast</button><p class="note">220ms in and out · stays 3200ms</p></div>
+      </div>
+    </section>
+    </div>
+  </section>
+
+  <section class="group" id="overlays" aria-labelledby="overlays-title">
+    <h2 id="overlays-title">Overlays</h2>
+    <p class="group-lead">The only things that cast a shadow. They fade in over 140ms and leave at once.</p>
+    <div class="specimens">
     <section class="specimen">
       <header><b>popover, card, key-value</b><span>.sg-popover · .sg-card · .sg-kv</span></header>
       <div class="stage raised">
@@ -391,7 +675,6 @@ h2 + p { margin: var(--sg-space-2) var(--sg-space-4) 0; font: var(--sg-type-meta
         </div>
       </div>
     </section>
-
     <section class="specimen">
       <header><b>menu</b><span>.sg-popover · .sg-menu · __item · --danger · :disabled</span></header>
       <div class="stage raised">
@@ -404,7 +687,6 @@ h2 + p { margin: var(--sg-space-2) var(--sg-space-4) 0; font: var(--sg-type-meta
         </div>
       </div>
     </section>
-
     <section class="specimen">
       <header><b>dialog</b><span>.sg-dialog · __title · .sg-lead</span></header>
       <div class="stage raised">
@@ -415,7 +697,6 @@ h2 + p { margin: var(--sg-space-2) var(--sg-space-4) 0; font: var(--sg-type-meta
         </div>
       </div>
     </section>
-
     <section class="specimen wide">
       <header><b>dialog, centred</b><span>.sg-backdrop · .sg-dialog--center · __actions</span></header>
       <div class="stage flush frame" data-doc="Dialog" data-doc-group="Overlays" data-doc-height="200">
@@ -427,213 +708,39 @@ h2 + p { margin: var(--sg-space-2) var(--sg-space-4) 0; font: var(--sg-type-meta
         </div>
       </div>
     </section>
-
-    <section class="specimen">
-      <header><b>form field</b><span>.sg-form · .sg-field · __label · __help · __error · .sg-select · .sg-textarea · [aria-invalid]</span></header>
-      <div class="stage col">
-        <form class="sg-form" action="#" onsubmit="return false" data-doc="FormField" data-doc-group="Inputs" data-doc-height="460" data-doc-stage="col">
-        <div class="sg-field">
-          <label class="sg-field__label" for="f-host">host</label>
-          <input class="sg-input" id="f-host" type="text" value="workstation" aria-describedby="f-host-help">
-          <span class="sg-field__help" id="f-host-help">The name in ~/.ssh/config.</span>
-        </div>
-        <div class="sg-field">
-          <label class="sg-field__label" for="f-port">port</label>
-          <input class="sg-input" id="f-port" type="text" value="22x" aria-invalid="true" aria-describedby="f-port-error">
-          <span class="sg-field__error" id="f-port-error"><svg class="sg-icon" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 3l6 6M9 3 3 9" stroke="currentColor" stroke-width="1.5"/></svg>A port is a number from 1 to 65535.</span>
-        </div>
-        <div class="sg-field">
-          <span class="sg-field__label" id="f-agent-label">agent</span>
-          <div class="listbox-anchor">
-            <span class="sg-select"><button type="button" role="combobox" id="f-agent" aria-labelledby="f-agent-label" aria-haspopup="listbox" aria-expanded="false" aria-controls="f-agent-list">assistant</button></span>
-            <div class="sg-popover sg-listbox" id="f-agent-list" role="listbox" aria-labelledby="f-agent-label" hidden>
-              <div class="sg-listbox__option" id="f-agent-1" role="option" aria-selected="true">assistant</div>
-              <div class="sg-listbox__option" id="f-agent-2" role="option" aria-selected="false">builder</div>
-              <div class="sg-listbox__option" id="f-agent-3" role="option" aria-selected="false">reviewer</div>
-            </div>
-          </div>
-        </div>
-        <div class="sg-field">
-          <label class="sg-field__label" for="f-note">note</label>
-          <textarea class="sg-textarea" data-doc="Textarea" data-doc-group="Inputs" data-doc-height="104" data-doc-stage="col" aria-label="Note" id="f-note" placeholder="what this machine is for"></textarea>
-        </div>
-        <div class="sg-field">
-          <label class="sg-field__label" for="f-key">key</label>
-          <input class="sg-input" id="f-key" type="text" value="stored in the keychain" disabled>
-        </div>
-        </form>
-      </div>
-    </section>
-
-    <section class="specimen">
-      <header><b>dropdown</b><span>.sg-select > select · > button[role=combobox] · .sg-listbox · __option · .is-active · [aria-selected]</span></header>
-      <div class="stage col">
-        <div class="sg-field" data-doc="Select" data-doc-group="Inputs" data-doc-height="96" data-doc-stage="col">
-          <label class="sg-field__label" for="f-native">native select · Signal's list in Chromium 135+</label>
-          <span class="sg-select"><select id="f-native"><option>assistant</option><option>builder</option><option>reviewer</option></select></span>
-        </div>
-      </div>
-      <div class="stage col" data-doc="Listbox" data-doc-group="Inputs" data-doc-height="220">
-        <div class="sg-field">
-          <span class="sg-field__label" id="lb-label">agent</span>
-          <span class="sg-select"><button type="button" role="combobox" aria-labelledby="lb-label" aria-haspopup="listbox" aria-expanded="true" aria-controls="lb-list" aria-activedescendant="lb-2">builder</button></span>
-          <div class="sg-popover sg-listbox" id="lb-list" role="listbox" aria-labelledby="lb-label">
-            <div class="sg-listbox__option" id="lb-1" role="option" aria-selected="false">assistant</div>
-            <div class="sg-listbox__option is-active" id="lb-2" role="option" aria-selected="true">builder</div>
-            <div class="sg-listbox__option" id="lb-3" role="option" aria-selected="false">reviewer</div>
-            <div class="sg-listbox__option" id="lb-4" role="option" aria-selected="false" aria-disabled="true">auditor · offline</div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="specimen">
-      <header><b>radio, banner, progress</b><span>.sg-choices · .sg-choice · .sg-radio · .sg-banner · --wait/--err/--done · .sg-progress</span></header>
-      <div class="stage col">
-        <fieldset class="sg-choices" data-doc="Radio" data-doc-group="Inputs" data-doc-height="140">
-          <legend>summaries</legend>
-          <label class="sg-choice"><input class="sg-radio" type="radio" name="sum" checked>after every turn</label>
-          <label class="sg-choice"><input class="sg-radio" type="radio" name="sum">when I ask</label>
-          <label class="sg-choice"><input class="sg-radio" type="radio" name="sum" disabled>on a schedule</label>
-        </fieldset>
-        <div class="sg-banner" role="status" data-doc="Banner" data-doc-group="Status" data-doc-height="240" data-doc-stage="col"><svg class="sg-icon" viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="6" r="3.6" fill="none" stroke="currentColor" stroke-width="1.2"/></svg><span class="sg-banner__text">laptop is offline. Sessions there resume when it is back.</span></div>
-        <div class="sg-banner sg-banner--wait" role="status" data-doc="Banner"><svg class="sg-icon" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1 11 6 6 11 1 6Z" fill="currentColor"/></svg><span class="sg-banner__text">2 agents need you.</span><span class="sg-banner__actions"><button class="sg-btn" type="button"><kbd>Tab</kbd>next</button></span></div>
-        <div class="sg-banner sg-banner--err" role="alert" data-doc="Banner"><svg class="sg-icon" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 3l6 6M9 3 3 9" stroke="currentColor" stroke-width="1.5"/></svg><span class="sg-banner__text">Summaries failed: the endpoint refused the key.</span><span class="sg-banner__actions"><button class="sg-btn" type="button">retry</button></span></div>
-        <div class="sg-banner sg-banner--done" role="status" data-doc="Banner"><svg class="sg-icon" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.2 6.4 4.8 9 9.8 3" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><span class="sg-banner__text">workstation is connected.</span></div>
-        <div class="sg-field" data-doc="Progress" data-doc-group="Status" data-doc-height="120" data-doc-stage="col">
-          <span class="sg-field__label" id="p-index">indexing · 4 of 7</span>
-          <progress class="sg-progress" max="7" value="4" aria-labelledby="p-index"></progress>
-        </div>
-        <div class="sg-field" data-doc="Progress">
-          <span class="sg-field__label" id="p-wait">connecting</span>
-          <progress class="sg-progress" aria-labelledby="p-wait"></progress>
-        </div>
-      </div>
-    </section>
-
-    <section class="specimen">
-      <header><b>disclosure, skeleton</b><span>.sg-disclosure · __body · [open] · .sg-skeleton · --block · .sg-visually-hidden</span></header>
-      <div class="stage col">
-        <div data-doc="Disclosure" data-doc-group="Navigation" data-doc-height="160" data-doc-stage="col">
-          <details class="sg-disclosure" open>
-            <summary>Why is this session asleep?</summary>
-            <div class="sg-disclosure__body">Nothing has written to its terminal for an hour. Resume it to wake the agent.</div>
-          </details>
-          <details class="sg-disclosure">
-            <summary>What leaves this machine?</summary>
-            <div class="sg-disclosure__body">Only redacted summaries, sent to the endpoint you set.</div>
-          </details>
-        </div>
-        <div aria-busy="true" data-doc="Skeleton" data-doc-group="Status" data-doc-height="104" data-doc-stage="col">
-          <span class="sg-visually-hidden" role="status">Loading sessions</span>
-          <span class="sg-skeleton" style="--sg-skeleton-w: 60%" aria-hidden="true"></span>
-          <span class="sg-skeleton" style="--sg-skeleton-w: 85%" aria-hidden="true"></span>
-          <span class="sg-skeleton sg-skeleton--block" aria-hidden="true"></span>
-        </div>
-      </div>
-    </section>
-
-    <section class="specimen wide">
-      <header><b>table</b><span>.sg-table · __num · __mono · tr[aria-selected]</span></header>
-      <div class="stage flush" data-doc="Table" data-doc-group="Cards" data-doc-height="160" data-doc-width="960">
-        <table class="sg-table">
-          <thead><tr><th scope="col">machine</th><th scope="col">address</th><th scope="col" class="sg-table__num">agents</th><th scope="col" class="sg-table__num">latency</th></tr></thead>
-          <tbody>
-            <tr><td>laptop</td><td class="sg-table__mono">local</td><td class="sg-table__num">5</td><td class="sg-table__num">0 ms</td></tr>
-            <tr aria-selected="true"><td>workstation</td><td class="sg-table__mono">dev@workstation.local</td><td class="sg-table__num">2</td><td class="sg-table__num">14 ms</td></tr>
-            <tr><td>build-01</td><td class="sg-table__mono">ci@build-01.local</td><td class="sg-table__num">0</td><td class="sg-table__num">31 ms</td></tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
-
-    <div class="specimen-col" style="display: grid; gap: var(--sg-space-16); min-width: 0">
-      <section class="specimen">
-        <header><b>status glyphs</b><span>.sg-icon · .sg-tone-*</span></header>
-        <div class="stage">
-          <div class="glyphs" data-doc="StatusIcons" data-doc-group="Status" data-doc-height="180">
-            <svg class="sg-icon sg-tone-wait" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1 11 6 6 11 1 6Z" fill="currentColor"/></svg><b>needs you</b><span>diamond · status.wait</span>
-            <svg class="sg-icon sg-tone-run" viewBox="0 0 12 12" aria-hidden="true"><g fill="currentColor"><circle cx="4" cy="2.5" r="1"/><circle cx="8" cy="2.5" r="1"/><circle cx="4" cy="6" r="1"/><circle cx="8" cy="6" r="1"/><circle cx="4" cy="9.5" r="1"/><circle cx="8" cy="9.5" r="1"/></g></svg><b>running</b><span>braille dots · status.run</span>
-            <svg class="sg-icon sg-tone-done" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.2 6.4 4.8 9 9.8 3" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><b>done</b><span>check · status.done</span>
-            <svg class="sg-icon sg-tone-err" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 3l6 6M9 3 3 9" stroke="currentColor" stroke-width="1.5"/></svg><b>failed</b><span>cross · status.err</span>
-            <svg class="sg-icon sg-tone-idle" viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="6" r="3.6" fill="none" stroke="currentColor" stroke-width="1.2"/></svg><b>asleep</b><span>ring · status.idle</span>
-            <svg class="sg-icon sg-tone-you" viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="6" r="2.5" fill="currentColor"/></svg><b>you</b><span>any mark · accent</span>
-          </div>
-        </div>
-      </section>
-
-      <section class="specimen">
-        <header><b>tooltip</b><span>.sg-tooltip · __kicker</span></header>
-        <div class="stage">
-          <div class="sg-tooltip" data-doc="Tooltip" data-doc-group="Overlays" data-doc-height="140">
-            <div class="sg-tooltip__kicker">atlas</div>
-            <div class="sg-tooltip__title">Fix sync conflict on reconnect</div>
-            <div class="sg-tooltip__meta"><svg class="sg-icon sg-tone-wait" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1 11 6 6 11 1 6Z" fill="currentColor"/></svg>needs you · 18m · assistant on laptop</div>
-            <div class="sg-tooltip__code">$ pnpm db:migrate</div>
-          </div>
-        </div>
-      </section>
-
-      <section class="specimen">
-        <header><b>toast</b><span>.sg-toast · .is-hidden</span></header>
-        <div class="stage col">
-          <div class="toast-row">
-            <div class="sg-toast" id="toast" role="status" aria-live="polite" data-doc="Toast" data-doc-group="Overlays" data-doc-height="96">billing · builder finished keyboard map</div>
-          </div>
-          <div class="toast-row"><div class="sg-toast is-hidden" aria-hidden="true">atlas · assistant needs you</div><p class="note">.is-hidden: gone, but still laid out</p></div>
-          <div class="toast-row"><button class="sg-btn" id="toast-btn" type="button"><kbd>n</kbd>replay toast</button><p class="note">220ms in and out · stays 3200ms</p></div>
-        </div>
-      </section>
-
-      <section class="specimen">
-        <header><b>map label and callout</b><span>.sg-map-label · __name · .is-dragging · .sg-callout · --run · --done · --err</span></header>
-        <div class="stage ground">
-          <div class="map-demo">
-            <span class="sg-map-label sg-map-label--machine" data-doc="MapLabel" data-doc-group="Map" data-doc-height="160" data-doc-stage="ground col"><b>laptop</b>local · 5 agents <span class="sg-badge">1</span></span>
-            <span class="sg-callout sg-callout--pointer" data-doc="Callout" data-doc-group="Map" data-doc-height="200" data-doc-stage="ground col">run pnpm db:migrate?</span>
-            <span class="sg-callout sg-callout--err" data-doc="Callout">exit 1 · 3 failing</span>
-            <span class="sg-callout sg-callout--run" data-doc="Callout">4 of 7 moved</span>
-            <span class="sg-callout sg-callout--done" data-doc="Callout">ready to review</span>
-            <span class="sg-map-label sg-map-label--plot" data-doc="MapLabel"><b>atlas</b>02·08</span>
-            <span class="sg-map-label sg-map-label--plot is-dragging" data-doc="MapLabel"><span class="sg-map-label__name">website</span>03·−02</span>
-          </div>
-        </div>
-      </section>
-
-      <section class="specimen">
-        <header><b>Overview HUD</b><span>.sg-minimap · .sg-edge-marker · dark only</span></header>
-        <div class="stage ground" data-theme="signal" data-doc="OverviewHUD" data-doc-group="Map" data-doc-height="300">
-          <div class="sg-minimap"><div class="sg-minimap__head"><span>minimap</span><span>5 machines</span></div><canvas width="352" height="216"></canvas></div>
-          <span class="sg-edge-marker" style="position: static; transform: none"><span>2 waiting</span></span>
-          <span class="sg-edge-marker sg-edge-marker--err" style="position: static; transform: none"><span>1 failed</span></span>
-        </div>
-      </section>
     </div>
+  </section>
 
-    <section class="specimen wide">
-      <header><b>status bar</b><span>.sg-statusbar · .sg-status-item · --idle · __spacer · __keys · .sg-status-host</span></header>
-      <div class="stage flush col" data-doc="StatusBarItem" data-doc-group="Status" data-doc-height="64" data-doc-width="960">
-        <footer class="sg-statusbar" style="border-top: 0">
-          <button class="sg-status-item sg-status-item--brand" type="button">signal</button>
-          <button class="sg-status-item sg-status-item--wait" type="button"><svg class="sg-icon" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1 11 6 6 11 1 6Z" fill="currentColor"/></svg>2 waiting</button>
-          <button class="sg-status-item" type="button" aria-expanded="true"><svg class="sg-icon sg-tone-run" viewBox="0 0 12 12" aria-hidden="true"><g fill="currentColor"><circle cx="4" cy="2.5" r="1"/><circle cx="8" cy="2.5" r="1"/><circle cx="4" cy="6" r="1"/><circle cx="8" cy="6" r="1"/><circle cx="4" cy="9.5" r="1"/><circle cx="8" cy="9.5" r="1"/></g></svg>4 running</button>
-          <button class="sg-status-item sg-status-item--done" type="button"><svg class="sg-icon" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.2 6.4 4.8 9 9.8 3" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>2 done</button>
-          <button class="sg-status-item sg-status-item--err" type="button"><svg class="sg-icon" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 3l6 6M9 3 3 9" stroke="currentColor" stroke-width="1.5"/></svg>1 failed</button>
-          <span class="sg-statusbar__spacer"></span>
-          <button class="sg-status-item sg-status-host" type="button">laptop</button>
-          <button class="sg-status-item sg-status-host" type="button">workstation 14 ms</button>
-        </footer>
-        <footer class="sg-statusbar">
-          <button class="sg-status-item sg-status-item--brand" type="button">signal</button>
-          <button class="sg-status-item sg-status-item--idle" type="button"><svg class="sg-icon" viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="6" r="3.6" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>1 asleep</button>
-          <span class="sg-statusbar__keys">tab next waiting · enter open · t theme</span>
-          <button class="sg-status-item sg-status-host" type="button">laptop</button>
-        </footer>
+  <section class="group" id="map" aria-labelledby="map-title">
+    <h2 id="map-title">Map</h2>
+    <p class="group-lead">Overview’s extension: labels and callouts drawn over a canvas. Dark only.</p>
+    <div class="specimens">
+    <section class="specimen">
+      <header><b>map label and callout</b><span>.sg-map-label · __name · .is-dragging · .sg-callout · --run · --done · --err</span></header>
+      <div class="stage ground">
+        <div class="map-demo">
+          <span class="sg-map-label sg-map-label--machine" data-doc="MapLabel" data-doc-group="Map" data-doc-height="160" data-doc-stage="ground col"><b>laptop</b>local · 5 agents <span class="sg-badge">1</span></span>
+          <span class="sg-callout sg-callout--pointer" data-doc="Callout" data-doc-group="Map" data-doc-height="200" data-doc-stage="ground col">run pnpm db:migrate?</span>
+          <span class="sg-callout sg-callout--err" data-doc="Callout">exit 1 · 3 failing</span>
+          <span class="sg-callout sg-callout--run" data-doc="Callout">4 of 7 moved</span>
+          <span class="sg-callout sg-callout--done" data-doc="Callout">ready to review</span>
+          <span class="sg-map-label sg-map-label--plot" data-doc="MapLabel"><b>atlas</b>02·08</span>
+          <span class="sg-map-label sg-map-label--plot is-dragging" data-doc="MapLabel"><span class="sg-map-label__name">website</span>03·−02</span>
+        </div>
       </div>
     </section>
-  </div>
+    <section class="specimen">
+      <header><b>Overview HUD</b><span>.sg-minimap · .sg-edge-marker · dark only</span></header>
+      <div class="stage ground" data-theme="signal" data-doc="OverviewHUD" data-doc-group="Map" data-doc-height="300">
+        <div class="sg-minimap"><div class="sg-minimap__head"><span>minimap</span><span>5 machines</span></div><canvas width="352" height="216"></canvas></div>
+        <span class="sg-edge-marker" style="position: static; transform: none"><span>2 waiting</span></span>
+        <span class="sg-edge-marker sg-edge-marker--err" style="position: static; transform: none"><span>1 failed</span></span>
+      </div>
+    </section>
+    </div>
+  </section>
 
-  <h2>Colour</h2>
+  <h2 id="tokens">Colour</h2>
   <p>grey first · hue only for status and for you · <span id="color-count"></span></p>
   <div id="colors"></div>
 
@@ -886,6 +993,7 @@ h2 + p { margin: var(--sg-space-2) var(--sg-space-4) 0; font: var(--sg-type-meta
     if (e.key === 'n') replay();
   });
 
+  document.getElementById('fact-components').textContent = new Set(Array.prototype.map.call(document.querySelectorAll('[data-doc]'), function (e) { return e.getAttribute('data-doc'); })).size;
   renderType();
   renderScales();
   setTheme(initial === 'fog' ? 'fog' : 'signal');
