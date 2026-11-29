@@ -10,9 +10,11 @@ A floating panel for legends, lists and keys. Menus are popovers too.
 
 - `<div class="sg-popover">` with an optional `__title`, content, `__rule` separators, `__legend` and `__keys`. Positioning, opening and closing are the app's job.
 
+- `--panel` for a whole side task (a summary, a journey, a list): a tall popover pinned to a pane's edge, scrolling inside. Its content is `__section`s, padded and divided by edge-to-edge hairlines.
+
 ## Anatomy
 
-- Width between `sg-size-popover-min-w` and `sg-size-popover-max-w`, `sg-surface-overlay`, `sg-radius-lg`.
+- Width between `sg-size-popover-min-w` and `sg-size-popover-max-w`, `sg-surface-overlay`, `sg-radius-lg`. A panel is `sg-size-panel-w` wide (less a margin on narrow panes), with no padding of its own.
 - It floats, so it casts `sg-shadow-popover` and sits on `sg-z-popover`.
 
 ## Do and don't

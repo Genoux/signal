@@ -301,6 +301,7 @@
   --sg-size-popover-max-w: 320px;
   --sg-size-toast-w: 360px;
   --sg-size-palette-w: 640px;
+  --sg-size-panel-w: 400px;
   --sg-size-dialog-sm: 400px;
   --sg-size-dialog-md: 560px;
   --sg-size-dialog-lg: 720px;
@@ -2058,6 +2059,21 @@ kbd, .sg-kbd {
   color: var(--sg-text-secondary);
 }
 .sg-popover__rule { height: var(--sg-border-width-hairline); margin: var(--sg-space-8) 0; background: var(--sg-border-subtle); }
+/* A panel: a tall popover pinned to a pane's edge for a whole side task (a summary, a journey, a list), wider than a
+   menu and scrolling inside. The app pins it and closes it on Escape or a click outside. */
+.sg-popover--panel {
+  display: flex;
+  flex-direction: column;
+  width: min(var(--sg-size-panel-w), calc(100% - 2 * var(--sg-space-10)));
+  min-width: 0;
+  max-width: none;
+  padding: 0;
+  overflow-y: auto;
+}
+/* A panel's content is a stack of sections, divided by hairlines that run edge to edge. */
+.sg-popover__section { padding: var(--sg-space-12) var(--sg-space-16); }
+.sg-popover__section + .sg-popover__section { border-top: var(--sg-border-width-hairline) solid var(--sg-border-subtle); }
+.sg-popover__section > .sg-popover__title { margin: 0 0 var(--sg-space-8); }
 
 /* ------------------------------------------------------------------ menu
    A popover of actions (right-click, ⋯): an icon and a verb per row, no title, no description. Groups are split by

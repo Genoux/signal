@@ -96,5 +96,8 @@ Read `PRODUCT.md` first.
 - 2026-11-29: `.sg-tabstrip`, closable tabs for open documents, absorbs Overview's app-local project tabs. A tab is
   an open button beside a close button: a close button inside `role="tab"` failed axe's nested-interactive rule, and a
   tablist may not hold buttons, so the strip is navigation with `aria-current`, and Tabs keeps the tablist.
+- 2026-11-29: `.sg-popover--panel`, its `__section`s and `size.panelW` (400px) absorb Overview's floating tasks panel (its own
+  shadow, raw px). A popover stops at `size.popoverMaxW` (320px), too narrow for a summary and a journey, and widening
+  it from the app would override Signal.
 
 Every agent follows the shared rules in `.toolkit/RULES.md` (managed by jb-toolkit); deliberate exceptions are in `.jb-exceptions`.
