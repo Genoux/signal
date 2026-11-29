@@ -994,8 +994,8 @@ kbd, .sg-kbd {
 /* ------------------------------------------------------------------ tab strip
    Open documents as tabs, left to right, each closable: an editor's or a terminal's tabs, where .sg-tabs switches
    between a few fixed views. A tab is a button that opens its document (aria-current on the open one) beside the
-   button that closes it, so neither nests in the other. The open tab is ink with a 2px underline kept clear of its
-   edges; __end holds what the bar says about the whole strip. */
+   button that closes it, so neither nests in the other. The open tab is ink on a faint wash, its 2px underline
+   across its full width on the strip's hairline; __end holds what the bar says about the whole strip. */
 .sg-tabstrip {
   display: flex;
   align-items: stretch;
@@ -1021,16 +1021,16 @@ kbd, .sg-kbd {
 }
 .sg-tabstrip__tab:hover { color: var(--sg-text-primary); background: var(--sg-state-hover); }
 .sg-tabstrip__tab:has(> .sg-tabstrip__open[aria-current]:not([aria-current="false"])), .sg-tabstrip__tab.is-unread { color: var(--sg-text-primary); }
+.sg-tabstrip__tab:has(> .sg-tabstrip__open[aria-current]:not([aria-current="false"])) { background: var(--sg-state-hover); }
 .sg-tabstrip__tab.is-unread .sg-tabstrip__label { font-weight: var(--sg-font-weight-medium); }
 .sg-tabstrip__tab::after {
   content: "";
   position: absolute;
-  left: var(--sg-space-8);
-  right: var(--sg-space-8);
+  left: 0;
+  right: 0;
   bottom: calc(-1 * var(--sg-border-width-hairline));
   height: var(--sg-border-width-thick);
   background: var(--sg-text-primary);
-  border-radius: var(--sg-radius-hair);
   opacity: 0;
   transform: scaleX(0);
   transition: opacity var(--sg-duration-base) var(--sg-easing-standard), transform var(--sg-duration-base) var(--sg-easing-standard);
