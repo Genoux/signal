@@ -983,6 +983,97 @@ kbd, .sg-kbd {
 }
 .sg-tab[aria-selected="true"]::after { opacity: 1; transform: none; }
 
+/* ------------------------------------------------------------------ tab strip
+   Open documents as tabs, left to right, each closable: an editor's or a terminal's tabs, where .sg-tabs switches
+   between a few fixed views. A tab is a button that opens its document (aria-current on the open one) beside the
+   button that closes it, so neither nests in the other. The open tab is ink with a 2px underline kept clear of its
+   edges; __end holds what the bar says about the whole strip. */
+.sg-tabstrip {
+  display: flex;
+  align-items: stretch;
+  gap: var(--sg-space-2);
+  height: var(--sg-size-tab-bar);
+  margin: 0;
+  padding: 0 var(--sg-space-8) 0 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+  list-style: none;
+  background: var(--sg-surface-base);
+  border-bottom: var(--sg-border-width-hairline) solid var(--sg-border-subtle);
+}
+.sg-tabstrip__tab {
+  position: relative;
+  display: flex;
+  flex: none;
+  align-items: center;
+  max-width: calc(10 * var(--sg-space-24));
+  color: var(--sg-text-subtle);
+  border-radius: var(--sg-radius-sm) var(--sg-radius-sm) 0 0;
+  transition: background-color var(--sg-duration-fast) var(--sg-easing-standard), color var(--sg-duration-fast) var(--sg-easing-standard);
+}
+.sg-tabstrip__tab:hover { color: var(--sg-text-primary); background: var(--sg-state-hover); }
+.sg-tabstrip__tab:has(> .sg-tabstrip__open[aria-current]:not([aria-current="false"])), .sg-tabstrip__tab.is-unread { color: var(--sg-text-primary); }
+.sg-tabstrip__tab.is-unread .sg-tabstrip__label { font-weight: var(--sg-font-weight-medium); }
+.sg-tabstrip__tab::after {
+  content: "";
+  position: absolute;
+  left: var(--sg-space-8);
+  right: var(--sg-space-8);
+  bottom: calc(-1 * var(--sg-border-width-hairline));
+  height: var(--sg-border-width-thick);
+  background: var(--sg-text-primary);
+  border-radius: var(--sg-radius-hair);
+  opacity: 0;
+  transform: scaleX(0);
+  transition: opacity var(--sg-duration-base) var(--sg-easing-standard), transform var(--sg-duration-base) var(--sg-easing-standard);
+}
+.sg-tabstrip__tab:has(> .sg-tabstrip__open[aria-current]:not([aria-current="false"]))::after { opacity: 1; transform: none; }
+.sg-tabstrip__open {
+  appearance: none;
+  display: flex;
+  align-items: center;
+  gap: var(--sg-space-6);
+  min-width: 0;
+  height: 100%;
+  margin: 0;
+  padding: 0 var(--sg-space-12);
+  font: var(--sg-type-control);
+  color: inherit;
+  white-space: nowrap;
+  background: none;
+  border: 0;
+  border-radius: inherit;
+  cursor: pointer;
+}
+.sg-tabstrip__open:focus-visible { outline: var(--sg-border-width-thick) solid var(--sg-border-focus); outline-offset: calc(-1 * var(--sg-border-width-thick)); }
+.sg-tabstrip__open > .sg-icon { flex: none; }
+.sg-tabstrip__label { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+/* With a close button, the tab's end inset equals the button's own inset from the bar's top and bottom. */
+.sg-tabstrip__tab:has(> .sg-tabstrip__close) { padding-inline-end: calc((var(--sg-size-tab-bar) - var(--sg-size-control-sm)) / 2); }
+.sg-tabstrip__tab:has(> .sg-tabstrip__close) > .sg-tabstrip__open { padding-inline-end: var(--sg-space-6); }
+.sg-tabstrip__close {
+  appearance: none;
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: var(--sg-size-control-sm);
+  height: var(--sg-size-control-sm);
+  margin: 0;
+  padding: 0;
+  color: var(--sg-text-subtle);
+  background: none;
+  border: 0;
+  border-radius: var(--sg-radius-sm);
+  cursor: pointer;
+}
+.sg-tabstrip__close > svg { width: var(--sg-size-icon-xs); height: var(--sg-size-icon-xs); }
+.sg-tabstrip__close:hover { color: var(--sg-text-primary); background: var(--sg-state-pressed); }
+.sg-tabstrip__tab:not(:hover, :focus-within, :has(> .sg-tabstrip__open[aria-current]:not([aria-current="false"]))) > .sg-tabstrip__close { visibility: hidden; }
+.sg-tabstrip > .sg-icon-btn { align-self: center; }
+.sg-tabstrip__end { display: flex; flex: 1 0 auto; align-items: center; justify-content: flex-end; gap: var(--sg-space-8); min-width: 0; padding-inline-start: var(--sg-space-12); }
+.sg-tabstrip__meta { min-width: 0; overflow: hidden; font: var(--sg-type-meta); color: var(--sg-text-subtle); white-space: nowrap; text-overflow: ellipsis; }
+.sg-tabstrip__count { font: var(--sg-type-meta); font-variant-numeric: tabular-nums; color: var(--sg-text-subtle); }
+
 /* ------------------------------------------------------------------ section head
    Uppercase mono 11px, always with the list's count ("needs you · 2"). --wait, --err and --done tint
    the label; the count stays ink. */
