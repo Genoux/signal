@@ -104,5 +104,9 @@ Read `PRODUCT.md` first.
   unrelated things together.
 - 2026-11-29: `.sg-input--mono` for machine text in a field (Overview's model id and endpoint), in the palette field's
   `terminal` type; Overview had restyled `.sg-input` from its own CSS to get it.
+- 2026-11-29: screenshots also compare colour with zero tolerance (`threshold: 0`). Playwright's default 0.2 hid
+  any pixel whose colour moved less than that, which is every Signal wash: a nav list's current row moved 20px and the
+  suite passed. Eight baselines carried single-pixel drift from earlier changes and were re-recorded; three runs in a
+  row then passed.
 
 Every agent follows the shared rules in `.toolkit/RULES.md` (managed by jb-toolkit); deliberate exceptions are in `.jb-exceptions`.
