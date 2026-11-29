@@ -390,11 +390,13 @@
    between a few fixed views. A tab is a button that opens its document (aria-current on the open one) beside the
    button that closes it, so neither nests in the other. The open tab is ink on a faint wash, its 2px underline
    across its full width on the strip's hairline; __end holds what the bar says about the whole strip. */
+/* The hairline sits below the bar's own height, so the controls centre in an even space and their gaps above and
+   below come out whole at 1x (the tasks button was 11px above and 12px below). */
 .sg-tabstrip {
   display: flex;
   align-items: stretch;
   gap: var(--sg-space-2);
-  height: var(--sg-size-tab-bar);
+  height: calc(var(--sg-size-tab-bar) + var(--sg-border-width-hairline));
   margin: 0;
   padding: 0 var(--sg-space-8) 0 0;
   overflow-x: auto;
@@ -461,15 +463,18 @@
   width: var(--sg-size-control-sm);
   height: var(--sg-size-control-sm);
   margin: 0;
-  padding: 0;
+  /* A 24px target (WCAG 2.2 target size) whose hover wash is drawn 2px inside it: 7px clear of the tab's top and bottom
+     at 1x. Its hover sets background-color only, since the background shorthand would reset the clip. */
+  padding: var(--sg-space-2);
   color: var(--sg-text-subtle);
   background: none;
+  background-clip: content-box;
   border: 0;
-  border-radius: var(--sg-radius-sm);
+  border-radius: var(--sg-radius-md);
   cursor: pointer;
 }
 .sg-tabstrip__close > svg { width: var(--sg-size-icon-xs); height: var(--sg-size-icon-xs); }
-.sg-tabstrip__close:hover { color: var(--sg-text-primary); background: var(--sg-state-pressed); }
+.sg-tabstrip__close:hover { color: var(--sg-text-primary); background-color: var(--sg-state-pressed); }
 .sg-tabstrip__tab:not(:hover, :focus-within, :has(> .sg-tabstrip__open[aria-current]:not([aria-current="false"]))) > .sg-tabstrip__close { visibility: hidden; }
 .sg-tabstrip > .sg-icon-btn { align-self: center; }
 .sg-tabstrip__end { display: flex; flex: 1 0 auto; align-items: center; justify-content: flex-end; gap: var(--sg-space-8); min-width: 0; padding-inline-start: var(--sg-space-12); }

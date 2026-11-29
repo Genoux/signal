@@ -117,5 +117,9 @@ Read `PRODUCT.md` first.
   sidebar reads as its own section, and the fold takes the icon button's hover (the owner's call from Overview).
   Children step back in like a folder tree, glyph under the parent's label: flush, they read as one line down the
   left (the owner's call, reversing #22's flush children).
+- 2026-11-29: a tab strip is `sg-size-tab-bar` tall above its hairline, so its controls centre in an even space: the
+  owner saw Overview's tasks button sit 11px from the top and 12px from the hairline at 1x; now 12 and 12. Its close
+  button keeps its 24px target but draws a 20px hover wash, 7px clear of the tab's top and bottom (was 4.5 and 3.5).
+  On the open tab the underline takes the bottom row, which leaves an odd 13px, so it reads 7 and 6 there.
 
 Every agent follows the shared rules in `.toolkit/RULES.md` (managed by jb-toolkit); deliberate exceptions are in `.jb-exceptions`.

@@ -19,12 +19,14 @@ Open documents as tabs, left to right, each closable, with what the bar says abo
 
 ## Anatomy
 
-- Bar `sg-size-tab-bar` tall on `sg-surface-base` with a `sg-border-subtle` bottom hairline; tabs 2px apart, scrolling
+- Bar `sg-size-tab-bar` tall above its `sg-border-subtle` bottom hairline, on `sg-surface-base`, so controls centre in
+  an even space; tabs 2px apart, scrolling
   sideways without a scrollbar when they overflow.
 - Tabs in `control` type, `sg-text-subtle`, at most 240px wide with the label ellipsised; hover is `sg-state-hover`.
 - The open tab is ink on a `sg-state-hover` wash, its `sg-border-width-thick` underline across its full width, on the strip's hairline.
-- The close button is a 24px target with a small cross, as far from the tab's end as from its top and bottom; it shows
-  on hover, on focus within, and on the selected tab.
+- The close button is a 24px target with a small cross, as far from the tab's end as from its top and bottom; its hover
+  wash is drawn 2px inside, 7px clear of the tab's top and bottom. It shows on hover, on focus within, and on the open
+  tab.
 
 ## Do and don't
 
