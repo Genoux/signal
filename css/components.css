@@ -251,6 +251,86 @@
   border-radius: var(--sg-radius-hair);
 }
 
+/* ------------------------------------------------------------------ nav list
+   A sidebar's navigation: rows with a glyph, a label, then a meta and a count; a row can fold its children under it.
+   The current row is the selected surface; an unread row is set in ink with an accent dot in the fold column. Row
+   actions (.sg-icon-btn in __actions) show on hover, on focus within, and on the current row. */
+.sg-nav { display: grid; align-content: start; gap: var(--sg-space-2); min-width: 0; }
+.sg-nav__item {
+  appearance: none;
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--sg-space-8);
+  width: 100%;
+  min-width: 0;
+  height: var(--sg-size-control-lg);
+  margin: 0;
+  padding: 0 var(--sg-space-8);
+  font: var(--sg-type-body);
+  text-align: left;
+  text-decoration: none;
+  color: var(--sg-text-secondary);
+  background: none;
+  border: 0;
+  border-radius: var(--sg-radius-md);
+  cursor: pointer;
+  transition: background-color var(--sg-duration-fast) var(--sg-easing-standard), color var(--sg-duration-fast) var(--sg-easing-standard);
+}
+.sg-nav__item:hover { color: var(--sg-text-primary); background: var(--sg-state-hover); }
+.sg-nav__item[aria-current]:not([aria-current="false"]) { color: var(--sg-text-primary); background: var(--sg-surface-selected); }
+.sg-nav__item:focus-visible { outline: var(--sg-border-width-thick) solid var(--sg-border-focus); outline-offset: calc(-1 * var(--sg-border-width-thick)); }
+.sg-nav__item > .sg-icon { flex: none; width: var(--sg-size-icon-md); height: var(--sg-size-icon-md); }
+.sg-nav__label { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sg-nav__meta, .sg-nav__count { flex: none; font: var(--sg-type-meta); white-space: nowrap; color: var(--sg-text-subtle); }
+.sg-nav__count--wait { color: var(--sg-status-wait-fg); }
+.sg-nav__actions { display: flex; flex: none; align-items: center; gap: var(--sg-space-2); margin-inline-end: calc(-1 * var(--sg-space-4)); }
+.sg-nav__item:not(:hover, :focus-within, [aria-current]:not([aria-current="false"])) > .sg-nav__actions { visibility: hidden; }
+.sg-nav__actions > .sg-icon-btn { width: var(--sg-size-control-xs); height: var(--sg-size-control-xs); }
+
+/* A parent row starts with its fold button; its children line up under its label. */
+/* The fold is a 24px target (WCAG 2.2 target size) at the row's start; the chevron in it stays small. */
+.sg-nav__item:has(> .sg-nav__fold:first-child) { padding-inline-start: 0; gap: var(--sg-space-4); }
+.sg-nav__item:has(> .sg-nav__fold:first-child) > .sg-nav__label { font-weight: var(--sg-font-weight-medium); color: var(--sg-text-primary); }
+.sg-nav__fold {
+  appearance: none;
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: var(--sg-size-control-sm);
+  height: var(--sg-size-control-sm);
+  margin: 0;
+  padding: 0;
+  color: var(--sg-text-subtle);
+  background: none;
+  border: 0;
+  border-radius: var(--sg-radius-sm);
+  cursor: pointer;
+}
+.sg-nav__fold:disabled { visibility: hidden; }
+.sg-nav__fold > svg { width: var(--sg-size-icon-xs); height: var(--sg-size-icon-xs); transition: transform var(--sg-duration-disclosure) var(--sg-easing-standard); }
+.sg-nav__fold[aria-expanded="false"] > svg { transform: rotate(-90deg); }
+.sg-nav__children { display: grid; gap: var(--sg-border-width-hairline); margin: var(--sg-border-width-hairline) 0 var(--sg-space-4); }
+.sg-nav__children > .sg-nav__item {
+  height: var(--sg-size-control-md);
+  padding-inline-start: calc(var(--sg-size-control-sm) + var(--sg-space-4));
+  font: var(--sg-type-body-small);
+}
+.sg-nav__item.is-ended { color: var(--sg-text-subtle); }
+.sg-nav__item.is-unread { color: var(--sg-text-primary); }
+.sg-nav__item.is-unread > .sg-nav__label { font-weight: var(--sg-font-weight-medium); }
+.sg-nav__item.is-unread::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: calc((var(--sg-size-control-sm) - var(--sg-size-dot)) / 2);
+  width: var(--sg-size-dot);
+  height: var(--sg-size-dot);
+  margin-top: calc(var(--sg-size-dot) / -2);
+  background: var(--sg-accent-solid);
+  border-radius: var(--sg-radius-full);
+}
+
 /* ------------------------------------------------------------------ tabs (underline)
    Equal cells across the bar. Mono 12px, subtle; hover and selected go to ink; selected gets a 2px ink
    underline on the divider. */

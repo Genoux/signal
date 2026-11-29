@@ -544,6 +544,23 @@ h2 + p { margin: var(--sg-space-6) var(--sg-space-4) 0; max-width: 60ch; font: v
       </div>
     </section>
     <section class="specimen">
+      <header><b>nav list</b><span>.sg-nav · __item · __label · __meta · __count · __actions · __fold · __children · .is-unread · .is-ended</span></header>
+      <div class="stage col">
+        <nav class="sg-nav" aria-label="Workspace" data-doc="NavList" data-doc-group="Navigation" data-doc-height="380">
+          <a class="sg-nav__item" href="#lists" aria-current="page"><svg class="sg-icon" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1 11 3.5 6 6 1 3.5Z" fill="none" stroke="currentColor"/></svg><span class="sg-nav__label">Overview</span><span class="sg-nav__count sg-nav__count--wait">1 needs you</span></a>
+          <a class="sg-nav__item" href="#lists"><svg class="sg-icon" viewBox="0 0 12 12" aria-hidden="true"><rect x="1.5" y="1.5" width="9" height="9" rx="2" fill="none" stroke="currentColor" stroke-width="1.1"/><path d="M3.8 6.1 5.3 7.6 8.2 4.6" fill="none" stroke="currentColor" stroke-width="1.1"/></svg><span class="sg-nav__label">Tasks</span><span class="sg-nav__count">3</span></a>
+          <div class="sg-section-head"><span>projects</span><span class="sg-section-head__count">2</span></div>
+          <div class="sg-nav__item" role="link" tabindex="0"><button class="sg-nav__fold" type="button" aria-expanded="true" aria-label="Hide its sessions"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></button><span class="sg-nav__label">atlas</span><svg class="sg-icon sg-tone-wait" viewBox="0 0 12 12" role="img" aria-label="needs you"><path d="M6 1 11 6 6 11 1 6Z" fill="currentColor"/></svg><span class="sg-nav__actions"><button class="sg-icon-btn" type="button" aria-label="Project menu"><svg class="sg-icon" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6h.01M6 6h.01M9.5 6h.01" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button><button class="sg-icon-btn" type="button" aria-label="New terminal or agent"><svg class="sg-icon" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6h7M6 2.5v7" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></button></span></div>
+          <div class="sg-nav__children">
+            <div class="sg-nav__item is-unread" role="link" tabindex="0"><svg class="sg-icon" viewBox="0 0 12 12" aria-hidden="true"><g stroke="currentColor" stroke-width="1.2" stroke-linecap="round"><path d="M6 1.5v9M1.5 6h9M2.8 2.8l6.4 6.4M9.2 2.8 2.8 9.2"/></g></svg><span class="sg-nav__label">Approve the migration</span><span class="sg-nav__meta">4m</span><svg class="sg-icon sg-tone-wait" viewBox="0 0 12 12" role="img" aria-label="needs you"><path d="M6 1 11 6 6 11 1 6Z" fill="currentColor"/></svg></div>
+            <div class="sg-nav__item" role="link" tabindex="0" aria-current="page"><svg class="sg-icon" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 3.5 4.5 6 2 8.5M6 9h4" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sg-nav__label">terminal</span><span class="sg-nav__meta">now</span></div>
+            <div class="sg-nav__item is-ended" role="link" tabindex="0"><svg class="sg-icon" viewBox="0 0 12 12" aria-hidden="true"><g stroke="currentColor" stroke-width="1.2" stroke-linecap="round"><path d="M6 1.5v9M1.5 6h9M2.8 2.8l6.4 6.4M9.2 2.8 2.8 9.2"/></g></svg><span class="sg-nav__label">Rewrite suggestion ranking</span><span class="sg-nav__meta">ended</span><svg class="sg-icon sg-tone-idle" viewBox="0 0 12 12" role="img" aria-label="ended"><circle cx="6" cy="6" r="3.6" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></div>
+          </div>
+          <div class="sg-nav__item" role="link" tabindex="0"><button class="sg-nav__fold" type="button" aria-expanded="false" aria-label="Show its sessions"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></button><span class="sg-nav__label">website</span><span class="sg-nav__meta">workstation</span><span class="sg-nav__actions"><button class="sg-icon-btn" type="button" aria-label="Project menu"><svg class="sg-icon" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6h.01M6 6h.01M9.5 6h.01" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></span></div>
+        </nav>
+      </div>
+    </section>
+    <section class="specimen">
       <header><b>tabs</b><span>.sg-tabs · .sg-tab · __count</span></header>
       <div class="stage flush raised" data-doc="Tabs" data-doc-group="Navigation" data-doc-height="64">
         <div class="sg-tabs" role="tablist" id="tabs">
