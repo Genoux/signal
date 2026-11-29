@@ -121,5 +121,7 @@ Read `PRODUCT.md` first.
   owner saw Overview's tasks button sit 11px from the top and 12px from the hairline at 1x; now 12 and 12. Its close
   button keeps its 24px target but draws a 20px hover wash, 7px clear of the tab's top and bottom (was 4.5 and 3.5).
   On the open tab the underline takes the bottom row, which leaves an odd 13px, so it reads 7 and 6 there.
+- 2026-11-29: a nav row with no children keeps its fold, closed and still, instead of hiding it: hidden, that row's
+  label looked out of line with its neighbours (the owner's call).
 
 Every agent follows the shared rules in `.toolkit/RULES.md` (managed by jb-toolkit); deliberate exceptions are in `.jb-exceptions`.
