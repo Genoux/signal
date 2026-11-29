@@ -330,10 +330,11 @@ h2 + p { margin: var(--sg-space-6) var(--sg-space-4) 0; max-width: 60ch; font: v
       </div>
     </section>
     <section class="specimen">
-      <header><b>input, link, empty state</b><span>.sg-input · --edit · .sg-link · --subtle · .sg-empty · --fill</span></header>
+      <header><b>input, link, empty state</b><span>.sg-input · --edit · --mono · .sg-link · --subtle · .sg-empty · --fill</span></header>
       <div class="stage col">
         <input class="sg-input" type="text" placeholder="add a task" aria-label="Add a task" data-doc="Input" data-doc-group="Inputs" data-doc-height="120" data-doc-stage="col">
         <input class="sg-input sg-input--edit" type="text" value="workstation" aria-label="Rename" data-doc="Input">
+        <input class="sg-input sg-input--mono" type="text" value="https://openrouter.ai/api/v1" aria-label="Endpoint" data-doc="Input">
         <p class="note" data-doc="Link" data-doc-group="Actions" data-doc-height="64"><button class="sg-link sg-link--underlined" type="button">show archived</button> · <button class="sg-link" type="button">open folder</button> · <button class="sg-link is-armed" type="button">clear all</button> · <button class="sg-link sg-link--subtle" type="button">hide</button></p>
         <div class="sg-empty" data-doc="EmptyState" data-doc-group="Status" data-doc-height="280" data-doc-stage="col">nothing needs you.<br>agents that ask for a decision land here.</div>
         <div class="fill-box" data-doc="EmptyState"><div class="sg-empty sg-empty--fill">no tasks yet.</div></div>

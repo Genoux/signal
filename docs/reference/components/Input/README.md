@@ -10,6 +10,7 @@ A single-line text field.
 ## What you provide
 
 - `<input class="sg-input" type="text">` with a `<label>` or an `aria-label`. Set `aria-invalid="true"` when its value is wrong.
+- `--mono` when the value is machine text: a path, a model id, a URL, a host. It takes the `terminal` type, as the palette's field does.
 
 ## Anatomy
 

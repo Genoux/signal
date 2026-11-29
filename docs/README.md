@@ -25,7 +25,7 @@ The principles, voice, tokens, naming and how to use Signal in an app are in
 | `.sg-switch` | Track and knob, driven by `aria-pressed` or `aria-checked` on its parent, or `.is-on`. |
 | `.sg-checkbox` | 16px box; `.is-checked`, `aria-checked`, or inside `.is-done`. |
 | `.sg-chip` | 26px filter toggle with a count; `aria-pressed`, `.is-zero`. |
-| `.sg-input`, `--edit` | 30px field; `--edit` is the 28px inline rename. |
+| `.sg-input`, `--edit`, `--mono` | 30px field; `--edit` is the 28px inline rename, `--mono` holds machine text. |
 | `.sg-link`, `--subtle`, `--underlined`, `.is-armed` | Inline link button. |
 | `.sg-dot`, `--done`, `--err`, `--pulse` | 8px connection dot. |
 | `kbd`, `.sg-kbd` | Keycap (in `signal.css`). |
