@@ -16,7 +16,8 @@ A sidebar's navigation: rows with a glyph and a label, then a meta and a count. 
   (`--wait` when it counts what waits on the owner), a status glyph, and `__actions` with `.sg-icon-btn`s.
 - The current row takes `aria-current="page"`.
 - A parent row starts with a `<button class="sg-nav__fold" aria-expanded>` holding a chevron; its children follow it in
-  `.sg-nav__children`. Set `disabled` on the fold of a row with no children.
+  `.sg-nav__children`. Set `disabled` and `aria-expanded="false"` on the fold of a row with no children: it stays, closed and
+  still (no hover), so every label starts at the same place.
 - `.is-unread` on a row that stopped on something the owner has not seen; `.is-ended` on one that is over.
 - `.sg-nav__group` around a parent row and its children makes them one section: a faint raised panel with a small
   inset and rounded corners, so each folder reads as its own block.
