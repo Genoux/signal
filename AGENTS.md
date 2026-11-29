@@ -93,5 +93,8 @@ Read `PRODUCT.md` first.
 - 2026-11-29: `.sg-nav`, the sidebar's navigation, absorbs Overview's app-local sidebar and settings section list
   (raw px rows, its own unread dot). The fold is a 24px target: axe's target-size rule failed the 16px one. The current
   row is `aria-current` only, so the coverage test has no second, unused way to say it.
+- 2026-11-29: `.sg-tabstrip`, closable tabs for open documents, absorbs Overview's app-local project tabs. A tab is
+  an open button beside a close button: a close button inside `role="tab"` failed axe's nested-interactive rule, and a
+  tablist may not hold buttons, so the strip is navigation with `aria-current`, and Tabs keeps the tablist.
 
 Every agent follows the shared rules in `.toolkit/RULES.md` (managed by jb-toolkit); deliberate exceptions are in `.jb-exceptions`.
