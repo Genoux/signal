@@ -43,7 +43,7 @@ The principles, voice, tokens, naming and how to use Signal in an app are in
 | `.sg-detail`, `__label`; `.sg-kv`, `__label`, `__value` | Label/value lines. |
 | `.sg-card`, `__index`, `__title`, `__body`, `__label`, `__actions` | Quiet bordered block with a lead column. |
 | `.sg-empty`, `--fill`; `.sg-lead` | Empty-state frame; intro sentence. |
-| `.sg-popover`, `__title`, `__legend`, `__keys`, `__rule` | Menu and legend panel. |
+| `.sg-popover`, `--panel`, `__section`, `__title`, `__legend`, `__keys`, `__rule` | Menu and legend panel; `--panel` is a tall one pinned to a pane's edge. |
 | `.sg-dialog`, `--center`, `__title`, `__actions`; `.sg-backdrop` | Dialog and its scrim. `__actions` holds the answers, cancel first. |
 | `.sg-menu`, `__item`, `--danger` (on `.sg-popover`) | Action menu: an icon and a verb per row. |
 | `.sg-palette`, `__search`, `__input`, `__list`, `__group`, `__item`, `__title`, `__meta`, `__empty`, `__footer` | Command palette: search, then act (Ctrl+K). |
