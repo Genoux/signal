@@ -108,5 +108,8 @@ Read `PRODUCT.md` first.
   any pixel whose colour moved less than that, which is every Signal wash: a nav list's current row moved 20px and the
   suite passed. Eight baselines carried single-pixel drift from earlier changes and were re-recorded; three runs in a
   row then passed.
+- 2026-11-29: a nav list's children are no longer indented: their glyph sits under the parent's fold, the unread dot
+  moves to the row's start gutter (the owner's call: the indent read as stray space), and a pressed row takes
+  `sg-state-pressed`.
 
 Every agent follows the shared rules in `.toolkit/RULES.md` (managed by jb-toolkit); deliberate exceptions are in `.jb-exceptions`.

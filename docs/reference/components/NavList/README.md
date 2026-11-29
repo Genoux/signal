@@ -22,11 +22,12 @@ A sidebar's navigation: rows with a glyph and a label, then a meta and a count. 
 ## Anatomy
 
 - Rows are `sg-size-control-lg` tall in `body` type, `sg-text-secondary`, `sg-radius-md`, 2px apart; children are
-  `sg-size-control-md` in `body-small`, their glyph under the parent's label.
+  `sg-size-control-md` in `body-small`, not indented: their glyph sits under the parent's fold.
 - Hover is `sg-state-hover`; the current row is `sg-surface-selected` in `sg-text-primary`. Selection is surface, not
   accent.
 - A parent's label is medium weight. The fold's chevron turns over `sg-duration-disclosure`.
-- Unread: label medium in ink, and a `sg-size-dot` accent dot in the fold column: the owner's attention, not a status.
+- Unread: label medium in ink, and a `sg-size-dot` accent dot in the row's start gutter: the owner's attention, not a
+  status.
 - Actions show on hover, on focus within the row, and on the current row.
 
 ## Do and don't
