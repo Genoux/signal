@@ -111,5 +111,7 @@ Read `PRODUCT.md` first.
 - 2026-11-29: a nav list's children are no longer indented: their glyph sits under the parent's fold, the unread dot
   moves to the row's start gutter (the owner's call: the indent read as stray space), and a pressed row takes
   `sg-state-pressed`.
+- 2026-11-29: the open tab in a tab strip takes a `sg-state-hover` wash and an underline across its full width, so
+  it reads as active at a glance (the owner's call); the strip keeps its full-width hairline.
 
 Every agent follows the shared rules in `.toolkit/RULES.md` (managed by jb-toolkit); deliberate exceptions are in `.jb-exceptions`.
