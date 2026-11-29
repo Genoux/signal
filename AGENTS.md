@@ -87,5 +87,8 @@ Read `PRODUCT.md` first.
   such as Overview's xterm.js take every colour from Signal. Its Fog white and bright white
   were light and measured 1.16:1 on Fog's surface; they are now the secondary text grey and ink,
   as light terminal themes do, and every sample colour clears 4.5:1 in both themes.
+- 2026-11-29: a menu row can end in its keycap, as Overview's "+" menu does with 1 to 9. It stretches like the
+  button's, 3px from the row's top, bottom and end. Menu rows joined `tests/inset.spec.mjs`, which moved the leading
+  glyph from 8px to 7px from the start: it was 7px from the top and bottom.
 
 Every agent follows the shared rules in `.toolkit/RULES.md` (managed by jb-toolkit); deliberate exceptions are in `.jb-exceptions`.

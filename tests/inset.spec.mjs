@@ -3,7 +3,7 @@ import { openReference, themes } from './support/page.mjs';
 
 // A box at a control's start or end (glyph, keycap, badge, switch) sits as far from that edge as from the control's
 // top and bottom. Unequal insets read as misaligned even when each value is on the scale.
-const controls = '.sg-btn, .sg-chip, .sg-status-item, .sg-map-label, .sg-tag--button, .sg-icon-btn, .sg-segmented > button';
+const controls = '.sg-btn, .sg-chip, .sg-status-item, .sg-map-label, .sg-tag--button, .sg-icon-btn, .sg-segmented > button, .sg-menu__item';
 const edgeBoxes = 'svg, kbd, .sg-kbd, .sg-badge, .sg-switch';
 const tolerance = 0.5;
 
