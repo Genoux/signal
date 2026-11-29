@@ -681,11 +681,11 @@ h2 + p { margin: var(--sg-space-6) var(--sg-space-4) 0; max-width: 60ch; font: v
       </div>
     </section>
     <section class="specimen">
-      <header><b>menu</b><span>.sg-popover · .sg-menu · __item · --danger · :disabled</span></header>
+      <header><b>menu</b><span>.sg-popover · .sg-menu · __item · --danger · :disabled · kbd</span></header>
       <div class="stage raised">
         <div class="sg-popover sg-menu" role="menu" aria-label="Project" data-doc="Menu" data-doc-group="Overlays" data-doc-height="200" data-doc-stage="raised">
-          <button class="sg-menu__item" role="menuitem" type="button"><svg class="sg-icon" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6h7M6 2.5v7" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>new terminal</button>
-          <button class="sg-menu__item" role="menuitem" type="button"><svg class="sg-icon" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 9.5 3 7.5 8 2.5 9.5 4 4.5 9Z" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>rename</button>
+          <button class="sg-menu__item" role="menuitem" type="button" aria-keyshortcuts="1"><svg class="sg-icon" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6h7M6 2.5v7" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>new terminal<kbd>1</kbd></button>
+          <button class="sg-menu__item" role="menuitem" type="button" aria-keyshortcuts="2"><svg class="sg-icon" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 9.5 3 7.5 8 2.5 9.5 4 4.5 9Z" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>rename<kbd>2</kbd></button>
           <button class="sg-menu__item" role="menuitem" type="button" disabled><svg class="sg-icon" viewBox="0 0 12 12" aria-hidden="true"><path d="M1.5 3h3.5l1 1.2h4.5v5.3h-9Z" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>show folder</button>
           <div class="sg-popover__rule" role="separator"></div>
           <button class="sg-menu__item sg-menu__item--danger" role="menuitem" type="button"><svg class="sg-icon" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 3l6 6M9 3 3 9" stroke="currentColor" stroke-width="1.3"/></svg>remove</button>

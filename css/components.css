@@ -1302,6 +1302,20 @@
   transition: background-color var(--sg-duration-fast) var(--sg-easing-standard), color var(--sg-duration-fast) var(--sg-easing-standard);
 }
 .sg-menu__item > .sg-icon { flex: none; width: var(--sg-size-icon-md); height: var(--sg-size-icon-md); color: var(--sg-text-secondary); }
+/* A leading glyph sits as far from the row's start as from its top and bottom. */
+.sg-menu__item:has(> .sg-icon:first-child) { padding-inline-start: calc((var(--sg-size-control-md) - var(--sg-size-icon-md)) / 2); }
+/* A trailing keycap names the row's key; like the button's, it stretches to the row minus a 3px inset on every side. */
+.sg-menu__item:has(> :is(kbd, .sg-kbd):last-child) { --sg-menu-inset: calc(var(--sg-space-2) + var(--sg-border-width-hairline)); padding-inline-end: var(--sg-menu-inset); }
+.sg-menu__item > :is(kbd, .sg-kbd) {
+  display: inline-grid;
+  place-items: center;
+  align-self: stretch;
+  margin: var(--sg-menu-inset) 0 var(--sg-menu-inset) auto;
+  /* The keycap's thick bottom edge pushes its centred letter half a pixel above the label's baseline. */
+  padding-top: var(--sg-border-width-hairline);
+  line-height: 1;
+}
+.sg-menu__item:disabled > :is(kbd, .sg-kbd) { color: inherit; }
 .sg-menu__item:hover:not(:disabled), .sg-menu__item:focus-visible { background: var(--sg-state-hover-control); outline: none; }
 .sg-menu__item:disabled { color: var(--sg-text-disabled); cursor: default; }
 .sg-menu__item:disabled > .sg-icon { color: inherit; }
