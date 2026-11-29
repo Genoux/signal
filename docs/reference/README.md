@@ -103,6 +103,7 @@ Plain classes, no framework. Every value is a `--sg-*` custom property. Classes 
 | Tag | `.sg-tag` | Quiet hairline mono chip (`sample data`) |
 | Badge | `.sg-badge` | Yellow waiting count |
 | Tabs | `.sg-tabs`, `.sg-tab[aria-selected]` | Underline tabs |
+| NavList | `.sg-nav`, `__item`, `__fold`, `__children` | A sidebar's places, folding their children |
 | SectionHead | `.sg-section-head` | Uppercase list head with its count |
 | AttentionCard | `.sg-attn`, `.sg-prompt` | The yellow needs-you card |
 | ListRow | `.sg-row` | Glyph, title, age, meta line |
