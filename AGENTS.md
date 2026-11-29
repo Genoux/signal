@@ -99,5 +99,8 @@ Read `PRODUCT.md` first.
 - 2026-11-29: `.sg-popover--panel`, its `__section`s and `size.panelW` (400px) absorb Overview's floating tasks panel (its own
   shadow, raw px). A popover stops at `size.popoverMaxW` (320px), too narrow for a summary and a journey, and widening
   it from the app would override Signal.
+- 2026-11-29: eight Overview layout widths join the extension (`layout.searchW` … `layout.renameW`), so the app's own
+  layout reads tokens only; core has no such sizes, and borrowing one (a dialog width for the search button) would tie
+  unrelated things together.
 
 Every agent follows the shared rules in `.toolkit/RULES.md` (managed by jb-toolkit); deliberate exceptions are in `.jb-exceptions`.

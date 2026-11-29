@@ -1501,6 +1501,62 @@
           "unit": "px"
         },
         "$description": "Rail drops under a 64vh stage at or below this width."
+      },
+      "searchW": {
+        "$value": {
+          "value": 420,
+          "unit": "px"
+        },
+        "$description": "Title-bar search button."
+      },
+      "messageW": {
+        "$value": {
+          "value": 440,
+          "unit": "px"
+        },
+        "$description": "A centred message: the first run, a closed terminal, a project with nothing started."
+      },
+      "logoLg": {
+        "$value": {
+          "value": 56,
+          "unit": "px"
+        },
+        "$description": "The mark on the first run's screen."
+      },
+      "startTileMinW": {
+        "$value": {
+          "value": 150,
+          "unit": "px"
+        },
+        "$description": "Smallest agent button in the grid a new project starts from."
+      },
+      "settingsNavW": {
+        "$value": {
+          "value": 220,
+          "unit": "px"
+        },
+        "$description": "Settings' section list."
+      },
+      "settingsMainW": {
+        "$value": {
+          "value": 760,
+          "unit": "px"
+        },
+        "$description": "Settings' widest content column."
+      },
+      "settingsControlW": {
+        "$value": {
+          "value": 300,
+          "unit": "px"
+        },
+        "$description": "Widest control in a settings row (label and why left, control right)."
+      },
+      "renameW": {
+        "$value": {
+          "value": 260,
+          "unit": "px"
+        },
+        "$description": "Widest inline rename field."
       }
     },
     "motion": {
