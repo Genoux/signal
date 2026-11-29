@@ -1629,6 +1629,8 @@ kbd, .sg-kbd {
   font: var(--sg-type-body);
   transition: border-color var(--sg-duration-fast) var(--sg-easing-standard), background-color var(--sg-duration-fast) var(--sg-easing-standard);
 }
+/* Machine text (a path, a model id, a URL) is mono, as in the palette's field. */
+.sg-input--mono { font: var(--sg-type-terminal); }
 .sg-input::placeholder { color: var(--sg-text-subtle); }
 .sg-input:focus { outline: none; border-color: var(--sg-accent-border); }
 .sg-input--edit {

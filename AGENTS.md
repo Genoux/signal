@@ -102,5 +102,7 @@ Read `PRODUCT.md` first.
 - 2026-11-29: eight Overview layout widths join the extension (`layout.searchW` … `layout.renameW`), so the app's own
   layout reads tokens only; core has no such sizes, and borrowing one (a dialog width for the search button) would tie
   unrelated things together.
+- 2026-11-29: `.sg-input--mono` for machine text in a field (Overview's model id and endpoint), in the palette field's
+  `terminal` type; Overview had restyled `.sg-input` from its own CSS to get it.
 
 Every agent follows the shared rules in `.toolkit/RULES.md` (managed by jb-toolkit); deliberate exceptions are in `.jb-exceptions`.
