@@ -113,5 +113,9 @@ Read `PRODUCT.md` first.
   `sg-state-pressed`.
 - 2026-11-29: the open tab in a tab strip takes a `sg-state-hover` wash and an underline across its full width, so
   it reads as active at a glance (the owner's call); the strip keeps its full-width hairline.
+- 2026-11-29: `.sg-nav__group` wraps a parent row and its children in a faint raised panel, so each folder in a
+  sidebar reads as its own section, and the fold takes the icon button's hover (the owner's call from Overview).
+  Children step back in like a folder tree, glyph under the parent's label: flush, they read as one line down the
+  left (the owner's call, reversing #22's flush children).
 
 Every agent follows the shared rules in `.toolkit/RULES.md` (managed by jb-toolkit); deliberate exceptions are in `.jb-exceptions`.

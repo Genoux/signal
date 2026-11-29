@@ -32,7 +32,7 @@ The principles, voice, tokens, naming and how to use Signal in an app are in
 | `.sg-tag`, `--button` | Hairline mono chip (`sample data`). `--button` makes it act (`esc`). |
 | `.sg-badge` | Yellow count badge. |
 | `.sg-tabs` / `.sg-tab[aria-selected]`, `.sg-tab__count` | Underline tabs in equal cells across the bar. |
-| `.sg-nav`, `__item`, `__label`, `__meta`, `__count`, `--wait`, `__actions`, `__fold`, `__children`; `.is-unread`, `.is-ended` | Sidebar navigation: rows that fold their children, `aria-current` for the current one. |
+| `.sg-nav`, `__group`, `__item`, `__label`, `__meta`, `__count`, `--wait`, `__actions`, `__fold`, `__children`; `.is-unread`, `.is-ended` | Sidebar navigation: rows that fold their children, `aria-current` for the current one. |
 | `.sg-tabstrip`, `__tab`, `__open[aria-current]`, `__label`, `__close`, `__end`, `__meta`, `__count`; `.is-unread` | Closable tabs for open documents, left to right, with the bar's own facts at its end. |
 | `.sg-section-head`, `__count`, `--wait/--err/--done` | Uppercase mono list head, always with a count (`needs you` `2`). |
 | `.sg-attn`, `--err` and `__title`, `__meta`, `__status`, `__age`, `__cmd`, `__question`, `__where`, `__actions`; `.sg-prompt` | Attention card: the yellow "needs you" card. Add `.is-selected` for the 2px accent ring. |
