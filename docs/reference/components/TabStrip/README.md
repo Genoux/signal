@@ -9,7 +9,7 @@ Open documents as tabs, left to right, each closable, with what the bar says abo
 
 ## What you provide
 
-- `<nav class="sg-tabstrip" aria-label>` holding the tabs, an optional add button (`.sg-icon-btn`), then `__end`.
+- `<nav class="sg-tabstrip" aria-label>` holding the tabs, an optional add button (`.sg-icon-btn`, 8px from the last tab, or from the start when there are none), then `__end`.
 - Each tab is `<div class="sg-tabstrip__tab">` holding two buttons side by side, so neither nests in the other:
   `<button class="sg-tabstrip__open">` (a glyph, `__label`, a status glyph) and
   `<button class="sg-tabstrip__close" aria-label="Close …">`. `aria-current="page"` on the open tab's `__open`.
