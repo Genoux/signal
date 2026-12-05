@@ -19,8 +19,8 @@ A sidebar's navigation: rows with a glyph and a label, then a meta and a count. 
   `.sg-nav__children`. Set `disabled` and `aria-expanded="false"` on the fold of a row with no children: it stays, closed and
   still (no hover), so every label starts at the same place.
 - `.is-unread` on a row that stopped on something the owner has not seen; `.is-ended` on one that is over.
-- `.sg-nav__group` around a parent row and its children makes them one section: a faint raised panel with a small
-  inset and rounded corners, so each folder reads as its own block.
+- `.sg-nav__group` around a parent row and its children makes them one folder. Folders sit on the sidebar itself;
+  the one holding the current row (any `aria-current` inside) is outlined, so you know which folder you are in.
 
 ## Anatomy
 
@@ -30,8 +30,9 @@ A sidebar's navigation: rows with a glyph and a label, then a meta and a count. 
 - Hover is `sg-state-hover`; the current row is `sg-surface-selected` in `sg-text-primary`. Selection is surface, not
   accent.
 - A parent's label is medium weight. The fold's chevron turns over `sg-duration-disclosure`.
-- A group is `sg-surface-raised`, `sg-space-2` inside, `sg-radius-lg`. The fold answers hover like an icon button
-  (`sg-state-hover-control`).
+- A group is `sg-space-2` inside, `sg-radius-lg`, with a transparent hairline border; the current one is
+  a 40% wash of `sg-surface-sunken` with a `sg-border-subtle` hairline, so nothing shifts when the outline moves. The fold sits
+  `sg-space-6` from its label and answers hover like an icon button (`sg-state-hover-control`).
 - Unread: label medium in ink, and a `sg-size-dot` accent dot under the parent's fold: the owner's attention, not a
   status.
 - Actions show on hover, on focus within the row, and on the current row.
