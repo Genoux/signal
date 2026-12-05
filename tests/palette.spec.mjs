@@ -1,9 +1,9 @@
 import { test, expect } from '@playwright/test';
-import { openReference } from './support/page.mjs';
+import { openStory } from './support/page.mjs';
 
-// The reference page wires the palette the way an app would; these pin the contract its README documents.
+// The Interactive story wires the palette the way an app would; these pin the contract its README documents.
 test('the palette opens, filters, moves, runs and gives focus back', async ({ page }) => {
-  await openReference(page, { theme: 'signal' });
+  await openStory(page, 'components-overlays-commandpalette--interactive', { theme: 'signal' });
   const palette = page.locator('#palette');
   const input = page.locator('#palette-input');
   const opener = page.locator('#palette-open');

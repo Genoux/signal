@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import { openReference, themes } from './support/page.mjs';
+import { acrossStories, themes } from './support/page.mjs';
 import { measureCentring } from './support/alignment.mjs';
 
 // Fixed-height controls that centre a mono label. A new one belongs here and in the centring rule in components.css.
@@ -18,8 +18,10 @@ const tolerance = 0.5;
 
 for (const theme of themes) {
   test(`${theme}: labels, glyphs and keycaps line up in their control`, async ({ page }) => {
-    await openReference(page, { theme });
-    const measurements = await measureCentring(page, monoControls.join(', '));
+    test.setTimeout(180_000);
+    const measurements = await acrossStories(page, theme, (story, id) =>
+      measureCentring(story, monoControls.join(', ')).then((found) => found.map((measurement) => ({ ...measurement, name: `${id}: ${measurement.name}` }))),
+    );
     expect(measurements.length).toBeGreaterThan(monoControls.length);
 
     const offCentre = measurements.flatMap(({ name, label, glyphs, keycapBaselineGap }) => [

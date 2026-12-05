@@ -1,58 +1,27 @@
-import { readFile } from 'node:fs/promises';
-import { createRequire } from 'node:module';
-import { dirname, join } from 'node:path';
-import { pathToFileURL } from 'node:url';
-
-const require = createRequire(import.meta.url);
-const projectRoot = join(dirname(new URL(import.meta.url).pathname), '..', '..');
-
-const fontFaces = [
-  { family: 'Instrument Sans', pkg: '@fontsource/instrument-sans', file: 'instrument-sans-latin', weights: [400, 500, 600] },
-  { family: 'JetBrains Mono', pkg: '@fontsource/jetbrains-mono', file: 'jetbrains-mono-latin', weights: [400, 500, 600] },
-];
-const localFontHost = 'https://fonts.gstatic.com/signal-local/';
-
-const fontFiles = new Map(
-  fontFaces.flatMap(({ pkg, file, weights }) =>
-    weights.map((weight) => {
-      const fileName = `${file}-${weight}-normal.woff2`;
-      return [fileName, join(dirname(require.resolve(`${pkg}/package.json`)), 'files', fileName)];
-    }),
-  ),
-);
-
-const fontFaceCss = fontFaces
-  .flatMap(({ family, file, weights }) =>
-    weights.map(
-      (weight) =>
-        `@font-face{font-family:'${family}';font-style:normal;font-weight:${weight};font-display:block;` +
-        `src:url(${localFontHost}${file}-${weight}-normal.woff2) format('woff2');}`,
-    ),
-  )
-  .join('\n');
-
-// Pages link Google Fonts; serving the same families from @fontsource keeps renders offline and identical run to run.
-export async function routeFonts(page) {
-  await page.route('https://fonts.googleapis.com/**', (route) =>
-    route.fulfill({ contentType: 'text/css', body: fontFaceCss }),
-  );
-  await page.route(`${localFontHost}**`, async (route) => {
-    const fileName = new URL(route.request().url()).pathname.split('/').pop();
-    const filePath = fontFiles.get(fileName);
-    if (!filePath) return route.abort();
-    return route.fulfill({ contentType: 'font/woff2', body: await readFile(filePath) });
-  });
-}
-
-export async function openReference(page, { theme }) {
-  await routeFonts(page);
-  await page.addInitScript(() => {
-    try { localStorage.clear(); } catch {}
-  });
-  await page.goto(`${pathToFileURL(join(projectRoot, 'index.html')).href}?theme=${theme}`);
-  await page.evaluate(() => document.fonts.ready);
-  // Sticky bars would paint over any specimen taller than the viewport once the screenshot scrolls to it.
-  await page.addStyleTag({ content: '.ref-bar, .jump { position: static; }' });
-}
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 
 export const themes = ['signal', 'fog'];
+
+// Every story in the built Storybook, read from the index it writes. Docs pages are left out: they show the same
+// stories inside Storybook's own chrome.
+const index = JSON.parse(readFileSync(join(import.meta.dirname, '..', '..', 'storybook-static', 'index.json'), 'utf8'));
+export const stories = Object.values(index.entries)
+  .filter((entry) => entry.type === 'story')
+  .map(({ id, title, name }) => ({ id, title, name }));
+
+export async function openStory(page, id, { theme }) {
+  await page.goto(`/iframe.html?id=${id}&viewMode=story&globals=theme:${theme}`);
+  await page.locator('#storybook-root > *').first().waitFor();
+  await page.evaluate(() => document.fonts.ready);
+}
+
+// Opens each story in turn and gathers what `measure` returns for it, so a rule can be checked across the whole system.
+export async function acrossStories(page, theme, measure) {
+  const results = [];
+  for (const { id } of stories) {
+    await openStory(page, id, { theme });
+    results.push(...(await measure(page, id)));
+  }
+  return results;
+}

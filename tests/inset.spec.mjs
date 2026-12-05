@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import { openReference, themes } from './support/page.mjs';
+import { acrossStories, themes } from './support/page.mjs';
 
 // A box at a control's start or end (glyph, keycap, badge, switch) sits as far from that edge as from the control's
 // top and bottom. Unequal insets read as misaligned even when each value is on the scale.
@@ -15,9 +15,10 @@ const tolerance = 0.5;
 
 for (const theme of themes) {
   test(`${theme}: boxes at a control's edge have equal insets`, async ({ page }) => {
-    await openReference(page, { theme });
-    const uneven = [];
-    for (const { controls, edgeBoxes } of pairs) uneven.push(...await page.$$eval(
+    test.setTimeout(180_000);
+    const uneven = await acrossStories(page, theme, async (story, id) => {
+      const found = [];
+      for (const { controls, edgeBoxes } of pairs) found.push(...(await story.$$eval(
       controls,
       (elements, [boxes, limit]) =>
         elements
@@ -59,7 +60,9 @@ for (const theme of themes) {
               });
           }),
       [edgeBoxes, tolerance],
-    ));
+    )).map((problem) => `${id}: ${problem}`));
+      return found;
+    });
     expect(uneven).toEqual([]);
   });
 }

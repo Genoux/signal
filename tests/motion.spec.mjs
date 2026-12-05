@@ -1,6 +1,6 @@
 import { readFile } from 'node:fs/promises';
 import { test, expect } from '@playwright/test';
-import { openReference } from './support/page.mjs';
+import { openStory } from './support/page.mjs';
 
 // stylelint keeps raw timings, "all" and keyword curves out of components.css; these check what actually runs.
 test.use({ reducedMotion: 'no-preference' });
@@ -14,6 +14,9 @@ test('every transition names its curve', () => {
   expect(withoutCurve).toEqual([]);
 });
 
+// The build minifies curves ("0.2" becomes ".2"), so compare the numbers in them.
+const numbersIn = (curve) => curve.match(/-?\d*\.?\d+/g).map(Number);
+
 const runningOn = (locator) =>
   locator.evaluate((element) =>
     element.getAnimations().map((animation) => ({
@@ -24,22 +27,24 @@ const runningOn = (locator) =>
   );
 
 test('an opening listbox fades and drops in on the tokens', async ({ page }) => {
-  await openReference(page, { theme: 'signal' });
+  await openStory(page, 'components-inputs-formfield--examples', { theme: 'signal' });
   const tokens = await page.evaluate(() => {
     const style = getComputedStyle(document.documentElement);
-    return { base: parseFloat(style.getPropertyValue('--sg-duration-base')), curve: style.getPropertyValue('--sg-easing-standard').trim() };
+    // The build minifies times ("140ms" becomes ".14s"), so read the unit.
+    const milliseconds = (time) => parseFloat(time) * (/[^m]s$/.test(time.trim()) ? 1000 : 1);
+    return { base: milliseconds(style.getPropertyValue('--sg-duration-base')), curve: style.getPropertyValue('--sg-easing-standard').trim() };
   });
   await page.locator('#f-agent').click();
   const animations = await runningOn(page.locator('#f-agent-list'));
   expect(animations.map(({ property }) => property).sort()).toEqual(['opacity', 'translate']);
   for (const { duration, easing } of animations) {
     expect(duration).toBe(tokens.base);
-    expect(easing.replace(/\s/g, '')).toBe(tokens.curve.replace(/\s/g, ''));
+    expect(numbersIn(easing)).toEqual(numbersIn(tokens.curve));
   }
 });
 
 test('reduced motion opens the listbox at once', async ({ page }) => {
-  await openReference(page, { theme: 'signal' });
+  await openStory(page, 'components-inputs-formfield--examples', { theme: 'signal' });
   await page.evaluate(() => document.documentElement.setAttribute('data-motion', 'reduce'));
   await page.locator('#f-agent').click();
   expect(await runningOn(page.locator('#f-agent-list'))).toEqual([]);
