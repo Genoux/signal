@@ -20,3 +20,4 @@ dist/
 test-results/
 playwright-report/
 .impeccable/hook.cache.json
+storybook-static/
