@@ -779,6 +779,26 @@ h2 + p { margin: var(--sg-space-6) var(--sg-space-4) 0; max-width: 60ch; font: v
         </div>
       </div>
     </section>
+    <section class="specimen">
+      <header><b>hud</b><span>.sg-hud · .sg-hud-slot · --top-start · --top-center · --top-end · --bottom-start · --bottom-end · --bottom-center</span></header>
+      <div class="stage frame" data-doc="Hud" data-doc-group="Overlays" data-doc-height="280">
+        <div class="sg-hud-slot sg-hud-slot--top-start"><button class="sg-btn sg-hud" type="button">back</button></div>
+        <div class="sg-hud-slot sg-hud-slot--top-center"><button class="sg-btn sg-hud" type="button">landing page</button></div>
+        <div class="sg-hud-slot sg-hud-slot--top-end"><button class="sg-btn sg-hud" type="button">fit</button></div>
+        <div class="sg-hud-slot sg-hud-slot--bottom-start"><button class="sg-btn sg-hud" type="button" aria-label="Zoom out">−</button></div>
+        <div class="sg-hud-slot sg-hud-slot--bottom-end"><button class="sg-btn sg-hud" type="button" aria-label="Zoom in">+</button></div>
+        <div class="sg-hud-slot sg-hud-slot--bottom-center">
+          <div class="sg-banner sg-banner--float" role="status"><svg class="sg-icon sg-tone-idle" viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="6" r="3.6" fill="none" stroke="currentColor" stroke-width="1.2"/></svg><span class="sg-banner__text"><span class="sg-banner__title">Not indexed.</span> <span class="sg-banner__note">Run it once.</span></span><span class="sg-banner__actions"><button class="sg-btn" type="button">index</button></span></div>
+        </div>
+      </div>
+    </section>
+    <section class="specimen">
+      <header><b>floating banner</b><span>.sg-banner--float · __title · __note · with and without an action</span></header>
+      <div class="stage col">
+        <div class="sg-banner sg-banner--float sg-banner--err" role="alert" data-doc="Banner"><svg class="sg-icon" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 3l6 6M9 3 3 9" stroke="currentColor" stroke-width="1.5"/></svg><span class="sg-banner__text"><span class="sg-banner__title">Indexing failed.</span> <span class="sg-banner__note" title="The app did not start on mock data: port 3000 is in use.">The app did not start on mock data: port 3000 is in use.</span></span><span class="sg-banner__actions"><button class="sg-btn" type="button">index again</button></span></div>
+        <div class="sg-banner sg-banner--float" role="status" data-doc="Banner"><svg class="sg-icon" viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="6" r="3.6" fill="none" stroke="currentColor" stroke-width="1.2"/></svg><span class="sg-banner__text"><span class="sg-banner__title">Changed since indexed.</span> <span class="sg-banner__note">The next shoot indexes it again.</span></span></div>
+      </div>
+    </section>
     </div>
   </section>
 

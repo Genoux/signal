@@ -3,14 +3,21 @@ import { openReference, themes } from './support/page.mjs';
 
 // A box at a control's start or end (glyph, keycap, badge, switch) sits as far from that edge as from the control's
 // top and bottom. Unequal insets read as misaligned even when each value is on the scale.
-const controls = '.sg-btn, .sg-chip, .sg-status-item, .sg-map-label, .sg-tag--button, .sg-icon-btn, .sg-segmented > button, .sg-menu__item';
-const edgeBoxes = 'svg, kbd, .sg-kbd, .sg-badge, .sg-switch';
+const pairs = [
+  {
+    controls: '.sg-btn, .sg-chip, .sg-status-item, .sg-map-label, .sg-tag--button, .sg-icon-btn, .sg-segmented > button, .sg-menu__item',
+    edgeBoxes: 'svg, kbd, .sg-kbd, .sg-badge, .sg-switch',
+  },
+  { controls: '.sg-banner--float', edgeBoxes: '.sg-banner__actions' },
+  { controls: '.sg-section-head--side', edgeBoxes: '.sg-icon-btn' },
+];
 const tolerance = 0.5;
 
 for (const theme of themes) {
   test(`${theme}: boxes at a control's edge have equal insets`, async ({ page }) => {
     await openReference(page, { theme });
-    const uneven = await page.$$eval(
+    const uneven = [];
+    for (const { controls, edgeBoxes } of pairs) uneven.push(...await page.$$eval(
       controls,
       (elements, [boxes, limit]) =>
         elements
@@ -52,7 +59,7 @@ for (const theme of themes) {
               });
           }),
       [edgeBoxes, tolerance],
-    );
+    ));
     expect(uneven).toEqual([]);
   });
 }
