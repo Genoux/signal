@@ -1,10 +1,10 @@
 import { test, expect } from '@playwright/test';
-import { openReference } from './support/page.mjs';
+import { openStory } from './support/page.mjs';
 
-// The reference page wires the listbox the way an app would (WAI-ARIA APG select-only combobox). These pin the
+// The FormField story wires the listbox the way an app would (WAI-ARIA APG select-only combobox). These pin the
 // contract its README documents.
 test('the listbox opens, moves, chooses and closes from the keyboard and the mouse', async ({ page }) => {
-  await openReference(page, { theme: 'signal' });
+  await openStory(page, 'components-inputs-formfield--examples', { theme: 'signal' });
   const button = page.locator('#f-agent');
   const list = page.locator('#f-agent-list');
 
