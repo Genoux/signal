@@ -1065,6 +1065,21 @@
 .sg-field__help { font: var(--sg-type-body-small); color: var(--sg-text-subtle); }
 .sg-field__error { display: flex; align-items: center; gap: var(--sg-space-6); font: var(--sg-type-body-small); color: var(--sg-status-err-fg); }
 .sg-field__error > .sg-icon { flex: none; }
+/* Rows: the label beside the control, for settings in a panel or dialog. The label is prose here, not a machine word;
+   help and errors sit under the control, clear of the label column. */
+.sg-form--rows { gap: var(--sg-space-4); }
+.sg-form--rows > .sg-field {
+  grid-template-columns: var(--sg-size-form-label) minmax(0, 1fr);
+  align-items: center;
+  gap: var(--sg-space-4) var(--sg-space-8);
+  min-height: var(--sg-size-control-lg);
+}
+.sg-form--rows > .sg-field > .sg-field__label { font: var(--sg-type-body-small); }
+.sg-form--rows > .sg-field > :not(.sg-field__label) { grid-column: 2; }
+.sg-form--rows > .sg-field > .sg-select { display: grid; }
+/* Top-aligned, for a control taller than one line: the label sits on the control's first line. */
+.sg-form--rows > .sg-field--top { align-items: start; }
+.sg-form--rows > .sg-field--top > .sg-field__label { padding-top: calc(var(--sg-space-6) + var(--sg-border-width-hairline)); }
 :is(.sg-input, .sg-textarea, .sg-select > select)[aria-invalid="true"] { border-color: var(--sg-status-err-border); }
 :is(.sg-input, .sg-textarea, .sg-select > select):disabled { color: var(--sg-text-disabled); cursor: default; }
 

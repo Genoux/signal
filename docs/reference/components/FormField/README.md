@@ -4,7 +4,7 @@ A label, a control, then help or an error. `.sg-form` stacks fields.
 
 ## When to use
 
-- Every form control that is not alone on its screen.
+- Every form control that is not alone on its screen. For the label beside the control, see FormRows.
 
 ## What you provide
 
