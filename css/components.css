@@ -302,9 +302,11 @@
 .sg-nav__label { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .sg-nav__meta, .sg-nav__count { flex: none; font: var(--sg-type-meta); white-space: nowrap; color: var(--sg-text-subtle); }
 .sg-nav__count--wait { color: var(--sg-status-wait-fg); }
-.sg-nav__actions { display: flex; flex: none; align-items: center; gap: var(--sg-space-2); margin-inline-end: calc(-1 * var(--sg-space-4)); }
+/* A 24px target: the row around an action is a link, so axe counts no spacing beside it (WCAG 2.5.8). The end margin
+   puts the button as far from the row's end as from its top and bottom. */
+.sg-nav__actions { display: flex; flex: none; align-items: center; gap: var(--sg-space-2); margin-inline-end: calc((var(--sg-size-control-lg) - var(--sg-size-control-sm)) / 2 - var(--sg-space-8)); }
 .sg-nav__item:not(:hover, :focus-within, [aria-current]:not([aria-current="false"])) > .sg-nav__actions { visibility: hidden; }
-.sg-nav__actions > .sg-icon-btn { width: var(--sg-size-control-xs); height: var(--sg-size-control-xs); }
+.sg-nav__actions > .sg-icon-btn { width: var(--sg-size-control-sm); height: var(--sg-size-control-sm); }
 
 /* A parent row starts with its fold button; its children line up under its label. */
 /* The fold is a 24px target (WCAG 2.2 target size); the chevron in it stays small. */

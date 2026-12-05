@@ -10,6 +10,7 @@ const pairs = [
   },
   { controls: '.sg-banner--float', edgeBoxes: '.sg-banner__actions' },
   { controls: '.sg-section-head--side', edgeBoxes: '.sg-icon-btn' },
+  { controls: '.sg-nav__item', edgeBoxes: '.sg-nav__actions > .sg-icon-btn' },
 ];
 const tolerance = 0.5;
 

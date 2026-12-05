@@ -69,3 +69,9 @@ export const Playground = {
 </div>
 `,
 };
+
+export const CurrentRow = {
+  ...Playground,
+  name: 'Current row with actions',
+  args: { ...Playground.args, current: 'project' },
+};
