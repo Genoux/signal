@@ -42,6 +42,13 @@ Read `PRODUCT.md` first.
   functions or `px` in `css/components.css`.
 - `scripts/check` — runs `npm run check`: token drift, lint, tests. CI runs exactly this.
 
+## Releases
+
+Releases follow the global standards: bump `package.json`, merge, then tag `vX.Y.Z`. Apps vendor Signal and detect a release by its tag, so after
+tagging, create an "Update to Signal X.Y.Z" work item in each consuming app's Plane project (projexsnap, Overview)
+with the release link and the changes that concern it (a local rule a new component replaces). Each app pulls the
+update itself (`scripts/sync-signal.sh`), checks its screens and commits.
+
 ## Decisions
 
 - 2026-11-07: adopted jb-toolkit (retired 2026-12-05 for the global standards). `scripts/check` delegates to the existing
@@ -123,4 +130,16 @@ Read `PRODUCT.md` first.
   On the open tab the underline takes the bottom row, which leaves an odd 13px, so it reads 7 and 6 there.
 - 2026-11-29: a nav row with no children keeps its fold, closed and still, instead of hiding it: hidden, that row's
   label looked out of line with its neighbours (the owner's call).
+- 2026-12-05: floats over a canvas share `.sg-hud` (surface) and `.sg-hud-slot` (position), so projexsnap's
+  board and Overview's map can drop their own HUD rules. Two insets: `size.insetHud` (12px) for corners and the top centre, and
+  `size.insetDock` (20px) for the bottom centre, where projexsnap's banner looked crowded at 12px (the owner's call).
+  Centred slots use margins, never translate: WebKitGTK blurs text on a half pixel.
+- 2026-12-05: a banner's tones set `--sg-banner-fill`, `-edge` and `-glyph` instead of the background, so
+  `.sg-banner--float` lays the 6% tint over the overlay surface; a translucent fill let the canvas show through. The
+  inline banners rendered pixel-identical after the change. The end inset equals the start without an action (the
+  owner saw 8px against 16px in projexsnap); `tests/inset.spec.mjs` checks the action's inset on floating banners only,
+  since a wrapped inline banner centres its action in a taller box.
+- 2026-12-05: `.sg-activity` shows long background work (projexsnap's indexing and shoot progress); the owner judged a
+  banner wrong for running work. Flat by default, `.sg-hud` floats it; `__now` is not a live region, so a file path
+  changing every second never floods a screen reader.
 
