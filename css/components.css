@@ -1363,6 +1363,23 @@
 .sg-progress:indeterminate::-webkit-progress-bar { background: transparent; }
 .sg-progress:indeterminate::-moz-progress-bar { background: transparent; }
 
+/* ------------------------------------------------------------------ activity
+   Long work that runs on its own (indexing, a shoot): what it is, how long it has run, what it touches now, and
+   optionally a progress bar and its steps. Quiet enough to ignore, live enough to glance at. Flat, so it fits a sidebar
+   row or a panel; add .sg-hud to float it. It ends done (the check glyph, the clock stopped) or --err, which tints
+   the line under the head and lets it wrap, since that line is now the reason. */
+.sg-activity { display: grid; gap: var(--sg-space-6); min-width: 0; padding: var(--sg-space-10) var(--sg-space-12); }
+.sg-activity__head { display: flex; align-items: center; gap: var(--sg-space-8); min-width: 0; }
+.sg-activity__head > .sg-icon { flex: none; }
+.sg-activity__title { flex: 1; min-width: 0; overflow: hidden; font: var(--sg-type-control); color: var(--sg-text-primary); text-overflow: ellipsis; white-space: nowrap; }
+.sg-activity__meta { flex: none; font: var(--sg-type-meta); color: var(--sg-text-subtle); }
+.sg-activity__now { overflow: hidden; font: var(--sg-type-meta); color: var(--sg-text-secondary); text-overflow: ellipsis; white-space: nowrap; }
+.sg-activity--err .sg-activity__now { color: var(--sg-status-err-fg); white-space: normal; }
+.sg-activity__steps { display: grid; gap: var(--sg-space-2); margin: 0; padding: 0; list-style: none; }
+.sg-activity__steps > li { display: flex; align-items: center; gap: var(--sg-space-6); min-width: 0; font: var(--sg-type-meta); color: var(--sg-text-subtle); }
+.sg-activity__steps > li > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sg-activity__steps > li.is-current { color: var(--sg-text-secondary); }
+
 /* ------------------------------------------------------------------ running glyph
    The six dots light one after another, clockwise, each fading behind the next. Set --sg-run-phase on
    an icon to desynchronise several. Static under reduced motion. */
