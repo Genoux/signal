@@ -296,6 +296,30 @@ h2 + p { margin: var(--sg-space-6) var(--sg-space-4) 0; max-width: 60ch; font: v
       </div>
     </section>
     <section class="specimen">
+      <header><b>form rows</b><span>.sg-form--rows · .sg-field--top · __help under the control</span></header>
+      <div class="stage col">
+        <form class="sg-form sg-form--rows" action="#" onsubmit="return false" data-doc="FormRows" data-doc-group="Inputs" data-doc-height="260" data-doc-stage="col">
+        <div class="sg-field">
+          <label class="sg-field__label" for="r-name">Name</label>
+          <input class="sg-input" id="r-name" type="text" value="landing page">
+        </div>
+        <div class="sg-field">
+          <label class="sg-field__label" for="r-size">Size</label>
+          <span class="sg-select"><select id="r-size"><option>1440 × 900</option><option>390 × 844</option></select></span>
+        </div>
+        <div class="sg-field sg-field--top">
+          <label class="sg-field__label" for="r-brief">Brief</label>
+          <textarea class="sg-textarea" id="r-brief">Hero first, then the pricing table.</textarea>
+        </div>
+        <div class="sg-field">
+          <label class="sg-field__label" for="r-path">Folder</label>
+          <input class="sg-input sg-input--mono" id="r-path" type="text" value="~/code/website" aria-describedby="r-path-help">
+          <span class="sg-field__help" id="r-path-help">Only read, never written to.</span>
+        </div>
+        </form>
+      </div>
+    </section>
+    <section class="specimen">
       <header><b>dropdown</b><span>.sg-select > select · > button[role=combobox] · .sg-listbox · __option · .is-active · [aria-selected]</span></header>
       <div class="stage col">
         <div class="sg-field" data-doc="Select" data-doc-group="Inputs" data-doc-height="96" data-doc-stage="col">
