@@ -302,6 +302,10 @@
   --sg-size-toast-w: 360px;
   --sg-size-palette-w: 640px;
   --sg-size-panel-w: 400px;
+  --sg-size-inset-hud: 12px;
+  --sg-size-inset-dock: 20px;
+  --sg-size-banner-w: 576px;
+  --sg-size-form-label: 80px;
   --sg-size-dialog-sm: 400px;
   --sg-size-dialog-md: 560px;
   --sg-size-dialog-lg: 720px;
@@ -876,8 +880,19 @@ kbd, .sg-kbd {
    The current row is the selected surface; an unread row is set in ink with an accent dot in the fold column. Row
    actions (.sg-icon-btn in __actions) show on hover, on focus within, and on the current row. */
 .sg-nav { display: grid; align-content: start; gap: var(--sg-space-2); min-width: 0; }
-/* A parent row and its children as one section: a faint raised panel, so each folder reads as its own block. */
-.sg-nav__group { display: grid; gap: var(--sg-space-2); padding: var(--sg-space-2); background: var(--sg-surface-raised); border-radius: var(--sg-radius-lg); }
+/* A parent row and its children as one folder. Folders sit on the sidebar itself; the one holding the current page
+   is outlined on the sunken surface, so you know which folder you are in. Every folder keeps the border's width, so
+   nothing shifts when the outline moves. */
+.sg-nav__group {
+  display: grid;
+  gap: var(--sg-space-2);
+  padding: var(--sg-space-2);
+  border: var(--sg-border-width-hairline) solid transparent;
+  border-radius: var(--sg-radius-lg);
+  transition: background-color var(--sg-duration-fast) var(--sg-easing-standard), border-color var(--sg-duration-fast) var(--sg-easing-standard);
+}
+/* A hint of the sunken surface, not all of it: fully sunken reads as a hole in the sidebar. */
+.sg-nav__group:has([aria-current]:not([aria-current="false"])) { background: color-mix(in srgb, var(--sg-surface-sunken) 40%, transparent); border-color: var(--sg-border-subtle); }
 .sg-nav__group > .sg-nav__children { margin-bottom: 0; }
 .sg-nav__item {
   appearance: none;
@@ -915,7 +930,7 @@ kbd, .sg-kbd {
 /* A parent row starts with its fold button; its children line up under its label. */
 /* The fold is a 24px target (WCAG 2.2 target size); the chevron in it stays small. */
 /* The fold keeps an inset from the row's edge, so its hover wash never touches it; a child's glyph stays under it. */
-.sg-nav__item:has(> .sg-nav__fold:first-child) { padding-inline-start: var(--sg-space-4); gap: var(--sg-space-2); }
+.sg-nav__item:has(> .sg-nav__fold:first-child) { padding-inline-start: var(--sg-space-4); gap: var(--sg-space-6); }
 .sg-nav__item:has(> .sg-nav__fold:first-child) > .sg-nav__label { font-weight: var(--sg-font-weight-medium); color: var(--sg-text-primary); }
 .sg-nav__fold {
   appearance: none;
@@ -943,7 +958,7 @@ kbd, .sg-kbd {
 .sg-nav__children { display: grid; gap: var(--sg-border-width-hairline); margin: var(--sg-border-width-hairline) 0 var(--sg-space-4); }
 .sg-nav__children > .sg-nav__item {
   height: var(--sg-size-control-md);
-  padding-inline-start: calc(var(--sg-space-4) + var(--sg-size-control-sm) + var(--sg-space-2));
+  padding-inline-start: calc(var(--sg-space-4) + var(--sg-size-control-sm) + var(--sg-space-6));
   font: var(--sg-type-body-small);
 }
 .sg-nav__item.is-ended { color: var(--sg-text-subtle); }
@@ -1120,6 +1135,10 @@ kbd, .sg-kbd {
 .sg-section-head--wait { color: var(--sg-status-wait-fg); }
 .sg-section-head--err { color: var(--sg-status-err-fg); }
 .sg-section-head--done { color: var(--sg-status-done-fg); }
+/* In a sidebar: one row as tall as a nav row's neighbours, with equal room above and below. */
+.sg-section-head--side { height: var(--sg-size-control-md); margin: 0 0 var(--sg-space-6); padding-inline: var(--sg-space-8) calc((var(--sg-size-control-md) - var(--sg-size-control-xs)) / 2); }
+/* A trailing action ("add project") sits at the far end, as far from it as from the head's top and bottom. */
+.sg-section-head > .sg-icon-btn { width: var(--sg-size-control-xs); height: var(--sg-size-control-xs); margin-inline-start: auto; }
 
 /* ------------------------------------------------------------------ attention card
    Needs-you only: the one tinted container. Title, agent line, yellow status line with diamond
@@ -1671,6 +1690,21 @@ kbd, .sg-kbd {
 .sg-field__help { font: var(--sg-type-body-small); color: var(--sg-text-subtle); }
 .sg-field__error { display: flex; align-items: center; gap: var(--sg-space-6); font: var(--sg-type-body-small); color: var(--sg-status-err-fg); }
 .sg-field__error > .sg-icon { flex: none; }
+/* Rows: the label beside the control, for settings in a panel or dialog. The label is prose here, not a machine word;
+   help and errors sit under the control, clear of the label column. */
+.sg-form--rows { gap: var(--sg-space-4); }
+.sg-form--rows > .sg-field {
+  grid-template-columns: var(--sg-size-form-label) minmax(0, 1fr);
+  align-items: center;
+  gap: var(--sg-space-4) var(--sg-space-8);
+  min-height: var(--sg-size-control-lg);
+}
+.sg-form--rows > .sg-field > .sg-field__label { font: var(--sg-type-body-small); }
+.sg-form--rows > .sg-field > :not(.sg-field__label) { grid-column: 2; }
+.sg-form--rows > .sg-field > .sg-select { display: grid; }
+/* Top-aligned, for a control taller than one line: the label sits on the control's first line. */
+.sg-form--rows > .sg-field--top { align-items: start; }
+.sg-form--rows > .sg-field--top > .sg-field__label { padding-top: calc(var(--sg-space-6) + var(--sg-border-width-hairline)); }
 :is(.sg-input, .sg-textarea, .sg-select > select)[aria-invalid="true"] { border-color: var(--sg-status-err-border); }
 :is(.sg-input, .sg-textarea, .sg-select > select):disabled { color: var(--sg-text-disabled); cursor: default; }
 
@@ -1859,22 +1893,36 @@ kbd, .sg-kbd {
   align-items: center;
   gap: var(--sg-space-8);
   min-height: var(--sg-size-control-lg);
-  padding: var(--sg-space-8) var(--sg-space-8) var(--sg-space-8) var(--sg-space-12);
+  padding: var(--sg-space-8) var(--sg-space-12);
   font: var(--sg-type-body-small);
   color: var(--sg-text-primary);
-  background: var(--sg-surface-raised);
-  border: var(--sg-border-width-hairline) solid var(--sg-border-subtle);
+  background: var(--sg-banner-fill, var(--sg-surface-raised));
+  border: var(--sg-border-width-hairline) solid var(--sg-banner-edge, var(--sg-border-subtle));
   border-radius: var(--sg-radius-md);
 }
-.sg-banner > .sg-icon { flex: none; color: var(--sg-text-secondary); }
+/* An action at the end sits as far from it as from the banner's top and bottom. */
+.sg-banner:has(> .sg-banner__actions) { padding-inline-end: var(--sg-space-8); }
+.sg-banner > .sg-icon { flex: none; color: var(--sg-banner-glyph, var(--sg-text-secondary)); }
 .sg-banner__text { flex: 1; min-width: 0; }
+.sg-banner__title { color: var(--sg-text-primary); }
+.sg-banner__note { color: var(--sg-text-secondary); }
 .sg-banner__actions { display: flex; flex: none; gap: var(--sg-space-6); }
-.sg-banner--wait { background: var(--sg-status-wait-bg); border-color: var(--sg-status-wait-border); }
-.sg-banner--wait > .sg-icon { color: var(--sg-status-wait-fg); }
-.sg-banner--err { background: var(--sg-status-err-bg); border-color: var(--sg-status-err-border); }
-.sg-banner--err > .sg-icon { color: var(--sg-status-err-fg); }
-.sg-banner--done { background: var(--sg-status-done-bg); border-color: var(--sg-status-done-border); }
-.sg-banner--done > .sg-icon { color: var(--sg-status-done-fg); }
+.sg-banner--wait { --sg-banner-fill: var(--sg-status-wait-bg); --sg-banner-edge: var(--sg-status-wait-border); --sg-banner-glyph: var(--sg-status-wait-fg); }
+.sg-banner--err { --sg-banner-fill: var(--sg-status-err-bg); --sg-banner-edge: var(--sg-status-err-border); --sg-banner-glyph: var(--sg-status-err-fg); }
+.sg-banner--done { --sg-banner-fill: var(--sg-status-done-bg); --sg-banner-edge: var(--sg-status-done-border); --sg-banner-glyph: var(--sg-status-done-fg); }
+/* Floating: one line over the page, saying what is wrong and the way forward. It sizes to its words up to
+   size.bannerW, then truncates; the full note belongs in its title attribute. Place it with a bottom-centre HUD slot.
+   A tone's fill is translucent, so it is laid over the overlay surface rather than letting the canvas show through. */
+.sg-banner--float {
+  width: max-content;
+  max-width: min(var(--sg-size-banner-w), 100%);
+  font: var(--sg-type-body);
+  background: linear-gradient(var(--sg-banner-fill, transparent) 0 0), var(--sg-surface-overlay);
+  border-color: var(--sg-banner-edge, var(--sg-border-default));
+  border-radius: var(--sg-radius-lg);
+  box-shadow: var(--sg-shadow-popover);
+}
+.sg-banner--float > .sg-banner__text { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
 /* ------------------------------------------------------------------ disclosure
    A native details element: the summary is the toggle, the chevron turns as the grouped list's does. */
@@ -1954,6 +2002,23 @@ kbd, .sg-kbd {
 .sg-progress:indeterminate { background: linear-gradient(to right, var(--sg-status-run-fg) 33%, var(--sg-state-hover-control) 33%); }
 .sg-progress:indeterminate::-webkit-progress-bar { background: transparent; }
 .sg-progress:indeterminate::-moz-progress-bar { background: transparent; }
+
+/* ------------------------------------------------------------------ activity
+   Long work that runs on its own (indexing, a shoot): what it is, how long it has run, what it touches now, and
+   optionally a progress bar and its steps. Quiet enough to ignore, live enough to glance at. Flat, so it fits a sidebar
+   row or a panel; add .sg-hud to float it. It ends done (the check glyph, the clock stopped) or --err, which tints
+   the line under the head and lets it wrap, since that line is now the reason. */
+.sg-activity { display: grid; gap: var(--sg-space-6); min-width: 0; padding: var(--sg-space-10) var(--sg-space-12); }
+.sg-activity__head { display: flex; align-items: center; gap: var(--sg-space-8); min-width: 0; }
+.sg-activity__head > .sg-icon { flex: none; }
+.sg-activity__title { flex: 1; min-width: 0; overflow: hidden; font: var(--sg-type-control); color: var(--sg-text-primary); text-overflow: ellipsis; white-space: nowrap; }
+.sg-activity__meta { flex: none; font: var(--sg-type-meta); color: var(--sg-text-subtle); }
+.sg-activity__now { overflow: hidden; font: var(--sg-type-meta); color: var(--sg-text-secondary); text-overflow: ellipsis; white-space: nowrap; }
+.sg-activity--err .sg-activity__now { color: var(--sg-status-err-fg); white-space: normal; }
+.sg-activity__steps { display: grid; gap: var(--sg-space-2); margin: 0; padding: 0; list-style: none; }
+.sg-activity__steps > li { display: flex; align-items: center; gap: var(--sg-space-6); min-width: 0; font: var(--sg-type-meta); color: var(--sg-text-subtle); }
+.sg-activity__steps > li > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sg-activity__steps > li.is-current { color: var(--sg-text-secondary); }
 
 /* ------------------------------------------------------------------ running glyph
    The six dots light one after another, clockwise, each fading behind the next. Set --sg-run-phase on
@@ -2149,13 +2214,16 @@ kbd, .sg-kbd {
 /* ------------------------------------------------------------------ dialog and backdrop
    Centred under the title bar. The app mounts .sg-backdrop and .sg-dialog together. */
 .sg-backdrop { position: fixed; inset: 0; background: var(--sg-overlay-scrim); z-index: var(--sg-z-scrim); }
+/* Centred by margins, not by translate(-50%): half of an odd width or height lands on a half pixel, and WebKitGTK then
+   draws the whole overlay, text included, between pixels, so it reads soft (measured 2026-12-01 in projexsnap). Width
+   is capped by the containing block (the window, or a transformed stage), so margins can always centre it. */
 .sg-dialog {
   --sg-dialog-top: calc(var(--sg-size-title-bar) + var(--sg-space-32));
   position: fixed;
   top: var(--sg-dialog-top);
-  left: 50%;
-  transform: translateX(-50%);
-  width: min(var(--sg-size-dialog-md), calc(100vw - 2 * var(--sg-space-16)));
+  inset-inline: 0;
+  margin-inline: auto;
+  width: min(var(--sg-size-dialog-md), calc(100% - 2 * var(--sg-space-16)));
   max-height: calc(100vh - 2 * var(--sg-dialog-top) + var(--sg-space-4));
   overflow-y: auto;
   padding: calc(var(--sg-space-16) + var(--sg-space-2)) var(--sg-space-20) var(--sg-space-20);
@@ -2166,7 +2234,7 @@ kbd, .sg-kbd {
   z-index: var(--sg-z-dialog);
 }
 /* Centred in the window: for a short dialog whose height barely changes. */
-.sg-dialog.sg-dialog--center { top: 50%; transform: translate(-50%, -50%); max-height: calc(100vh - 2 * var(--sg-space-32)); }
+.sg-dialog.sg-dialog--center { inset-block: 0; margin-block: auto; height: fit-content; max-height: calc(100vh - 2 * var(--sg-space-32)); }
 .sg-dialog__title {
   margin: var(--sg-space-16) 0 var(--sg-space-6);
   font: var(--sg-type-section);
@@ -2191,11 +2259,11 @@ kbd, .sg-kbd {
 .sg-palette {
   position: fixed;
   top: calc(var(--sg-size-title-bar) + var(--sg-space-32));
-  left: 50%;
-  transform: translateX(-50%);
+  inset-inline: 0;
+  margin-inline: auto;
   display: flex;
   flex-direction: column;
-  width: min(var(--sg-size-palette-w), calc(100vw - 2 * var(--sg-space-16)));
+  width: min(var(--sg-size-palette-w), calc(100% - 2 * var(--sg-space-16)));
   max-height: calc(100vh - 2 * (var(--sg-size-title-bar) + var(--sg-space-32)));
   overflow: hidden;
   background: var(--sg-surface-overlay);
@@ -2270,6 +2338,26 @@ kbd, .sg-kbd {
   border-top: var(--sg-border-width-hairline) solid var(--sg-border-subtle);
 }
 .sg-palette__footer > span { display: inline-flex; align-items: center; gap: var(--sg-space-6); }
+
+/* ------------------------------------------------------------------ hud
+   Controls floating over a canvas (a map, a board). The canvas is the positioned box; a slot pins its content to a
+   corner or the top centre, size.insetHud from the edges, or to the bottom centre at size.insetDock, where a banner or
+   a toast floats. Centred slots use margins, not translate (see the dialog). .sg-hud is the floating surface. */
+.sg-hud {
+  background: var(--sg-surface-overlay);
+  border: var(--sg-border-width-hairline) solid var(--sg-border-default);
+  border-radius: var(--sg-radius-lg);
+  box-shadow: var(--sg-shadow-popover);
+}
+.sg-hud-slot { position: absolute; z-index: var(--sg-z-sticky); display: flex; align-items: flex-start; gap: var(--sg-space-8); }
+.sg-hud-slot:empty { display: none; }
+.sg-hud-slot--top-start { top: var(--sg-size-inset-hud); inset-inline-start: var(--sg-size-inset-hud); }
+.sg-hud-slot--top-end { top: var(--sg-size-inset-hud); inset-inline-end: var(--sg-size-inset-hud); }
+.sg-hud-slot--bottom-start { bottom: var(--sg-size-inset-hud); inset-inline-start: var(--sg-size-inset-hud); align-items: flex-end; }
+.sg-hud-slot--bottom-end { bottom: var(--sg-size-inset-hud); inset-inline-end: var(--sg-size-inset-hud); align-items: flex-end; }
+.sg-hud-slot:is(.sg-hud-slot--top-center, .sg-hud-slot--bottom-center) { inset-inline: 0; width: max-content; margin-inline: auto; justify-content: center; }
+.sg-hud-slot--top-center { top: var(--sg-size-inset-hud); max-width: calc(100% - 2 * var(--sg-size-inset-hud)); }
+.sg-hud-slot--bottom-center { bottom: var(--sg-size-inset-dock); max-width: calc(100% - 2 * var(--sg-size-inset-dock)); align-items: flex-end; }
 
 /* ------------------------------------------------------------------ Overview map HUD
    Needs signal.css and extensions/overview.css. Other apps leave these classes out. */
