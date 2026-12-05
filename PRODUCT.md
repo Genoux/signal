@@ -34,7 +34,7 @@ system stays domain-neutral: statuses (run, wait, done, err, idle) and the
 - Consumers use different frameworks, so Signal ships plain CSS and DTCG JSON.
 - Apps install it from a local path (`"@barrymind/signal": "file:../signal"`).
   The package name exists, but it is not published for other people.
-- `index.html` is the live reference for every token and component.
+- The Storybook (`npm run storybook`) is the live reference for every token and component.
 
 ## Capabilities and Constraints
 
@@ -56,7 +56,7 @@ system stays domain-neutral: statuses (run, wait, done, err, idle) and the
 
 ## Evidence on Hand
 
-- `index.html` and `.github/assets/screenshot.png` show the built components.
+- The Storybook and `.github/assets/screenshot.png` show the built components.
 - `docs/reference/README.md` (principles, voice, tokens) and
   `docs/reference/gaps.md` (gaps and contrast checks).
 - No outside users, testimonials or adoption figures exist.

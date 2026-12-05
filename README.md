@@ -6,8 +6,8 @@ framework and no dependencies.
 
 ![Signal's reference page with its components](.github/assets/screenshot.png)
 
-Open `index.html` in a browser to see every token and component. Press `t` to
-switch themes.
+Run `npm run storybook` to browse every token and component, with controls for
+each one and a toolbar that switches themes.
 
 ## Use
 
