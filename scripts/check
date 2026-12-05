@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# The one health check (R5). CI runs exactly this.
+# The one health check. CI runs exactly this.
 # Runs package.json's "check" script if it has one; otherwise whichever of
 # format:check, lint, typecheck and test it defines.
 set -euo pipefail

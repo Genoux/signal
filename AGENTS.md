@@ -1,7 +1,7 @@
 # AGENTS.md
 
 Why signal is built the way it is. The shared rules (git, commits, releases,
-local-only demos) are in jb-toolkit's `RULES.md` and are not repeated here.
+local-only demos) are the owner's global standards and are not repeated here.
 
 Read `PRODUCT.md` first.
 
@@ -44,7 +44,7 @@ Read `PRODUCT.md` first.
 
 ## Decisions
 
-- 2026-11-07: adopted jb-toolkit. `scripts/check` delegates to the existing
+- 2026-11-07: adopted jb-toolkit (retired 2026-12-05 for the global standards). `scripts/check` delegates to the existing
   `check` script, which verifies generated files match the tokens; there is no
   formatter, linter or test suite in the project yet.
 - 2026-11-28: added screenshot, axe and stylelint checks, because component glitches
@@ -124,4 +124,3 @@ Read `PRODUCT.md` first.
 - 2026-11-29: a nav row with no children keeps its fold, closed and still, instead of hiding it: hidden, that row's
   label looked out of line with its neighbours (the owner's call).
 
-Every agent follows the shared rules in `.toolkit/RULES.md` (managed by jb-toolkit); deliberate exceptions are in `.jb-exceptions`.
