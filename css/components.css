@@ -514,6 +514,10 @@
 .sg-section-head--wait { color: var(--sg-status-wait-fg); }
 .sg-section-head--err { color: var(--sg-status-err-fg); }
 .sg-section-head--done { color: var(--sg-status-done-fg); }
+/* In a sidebar: one row as tall as a nav row's neighbours, with equal room above and below. */
+.sg-section-head--side { height: var(--sg-size-control-md); margin: 0 0 var(--sg-space-6); padding-inline: var(--sg-space-8) calc((var(--sg-size-control-md) - var(--sg-size-control-xs)) / 2); }
+/* A trailing action ("add project") sits at the far end, as far from it as from the head's top and bottom. */
+.sg-section-head > .sg-icon-btn { width: var(--sg-size-control-xs); height: var(--sg-size-control-xs); margin-inline-start: auto; }
 
 /* ------------------------------------------------------------------ attention card
    Needs-you only: the one tinted container. Title, agent line, yellow status line with diamond
