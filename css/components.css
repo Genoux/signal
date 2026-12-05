@@ -1253,22 +1253,36 @@
   align-items: center;
   gap: var(--sg-space-8);
   min-height: var(--sg-size-control-lg);
-  padding: var(--sg-space-8) var(--sg-space-8) var(--sg-space-8) var(--sg-space-12);
+  padding: var(--sg-space-8) var(--sg-space-12);
   font: var(--sg-type-body-small);
   color: var(--sg-text-primary);
-  background: var(--sg-surface-raised);
-  border: var(--sg-border-width-hairline) solid var(--sg-border-subtle);
+  background: var(--sg-banner-fill, var(--sg-surface-raised));
+  border: var(--sg-border-width-hairline) solid var(--sg-banner-edge, var(--sg-border-subtle));
   border-radius: var(--sg-radius-md);
 }
-.sg-banner > .sg-icon { flex: none; color: var(--sg-text-secondary); }
+/* An action at the end sits as far from it as from the banner's top and bottom. */
+.sg-banner:has(> .sg-banner__actions) { padding-inline-end: var(--sg-space-8); }
+.sg-banner > .sg-icon { flex: none; color: var(--sg-banner-glyph, var(--sg-text-secondary)); }
 .sg-banner__text { flex: 1; min-width: 0; }
+.sg-banner__title { color: var(--sg-text-primary); }
+.sg-banner__note { color: var(--sg-text-secondary); }
 .sg-banner__actions { display: flex; flex: none; gap: var(--sg-space-6); }
-.sg-banner--wait { background: var(--sg-status-wait-bg); border-color: var(--sg-status-wait-border); }
-.sg-banner--wait > .sg-icon { color: var(--sg-status-wait-fg); }
-.sg-banner--err { background: var(--sg-status-err-bg); border-color: var(--sg-status-err-border); }
-.sg-banner--err > .sg-icon { color: var(--sg-status-err-fg); }
-.sg-banner--done { background: var(--sg-status-done-bg); border-color: var(--sg-status-done-border); }
-.sg-banner--done > .sg-icon { color: var(--sg-status-done-fg); }
+.sg-banner--wait { --sg-banner-fill: var(--sg-status-wait-bg); --sg-banner-edge: var(--sg-status-wait-border); --sg-banner-glyph: var(--sg-status-wait-fg); }
+.sg-banner--err { --sg-banner-fill: var(--sg-status-err-bg); --sg-banner-edge: var(--sg-status-err-border); --sg-banner-glyph: var(--sg-status-err-fg); }
+.sg-banner--done { --sg-banner-fill: var(--sg-status-done-bg); --sg-banner-edge: var(--sg-status-done-border); --sg-banner-glyph: var(--sg-status-done-fg); }
+/* Floating: one line over the page, saying what is wrong and the way forward. It sizes to its words up to
+   size.bannerW, then truncates; the full note belongs in its title attribute. Place it with a bottom-centre HUD slot.
+   A tone's fill is translucent, so it is laid over the overlay surface rather than letting the canvas show through. */
+.sg-banner--float {
+  width: max-content;
+  max-width: min(var(--sg-size-banner-w), 100%);
+  font: var(--sg-type-body);
+  background: linear-gradient(var(--sg-banner-fill, transparent) 0 0), var(--sg-surface-overlay);
+  border-color: var(--sg-banner-edge, var(--sg-border-default));
+  border-radius: var(--sg-radius-lg);
+  box-shadow: var(--sg-shadow-popover);
+}
+.sg-banner--float > .sg-banner__text { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
 /* ------------------------------------------------------------------ disclosure
    A native details element: the summary is the toggle, the chevron turns as the grouped list's does. */
@@ -1667,6 +1681,26 @@
   border-top: var(--sg-border-width-hairline) solid var(--sg-border-subtle);
 }
 .sg-palette__footer > span { display: inline-flex; align-items: center; gap: var(--sg-space-6); }
+
+/* ------------------------------------------------------------------ hud
+   Controls floating over a canvas (a map, a board). The canvas is the positioned box; a slot pins its content to a
+   corner or the top centre, size.insetHud from the edges, or to the bottom centre at size.insetDock, where a banner or
+   a toast floats. Centred slots use margins, not translate (see the dialog). .sg-hud is the floating surface. */
+.sg-hud {
+  background: var(--sg-surface-overlay);
+  border: var(--sg-border-width-hairline) solid var(--sg-border-default);
+  border-radius: var(--sg-radius-lg);
+  box-shadow: var(--sg-shadow-popover);
+}
+.sg-hud-slot { position: absolute; z-index: var(--sg-z-sticky); display: flex; align-items: flex-start; gap: var(--sg-space-8); }
+.sg-hud-slot:empty { display: none; }
+.sg-hud-slot--top-start { top: var(--sg-size-inset-hud); inset-inline-start: var(--sg-size-inset-hud); }
+.sg-hud-slot--top-end { top: var(--sg-size-inset-hud); inset-inline-end: var(--sg-size-inset-hud); }
+.sg-hud-slot--bottom-start { bottom: var(--sg-size-inset-hud); inset-inline-start: var(--sg-size-inset-hud); align-items: flex-end; }
+.sg-hud-slot--bottom-end { bottom: var(--sg-size-inset-hud); inset-inline-end: var(--sg-size-inset-hud); align-items: flex-end; }
+.sg-hud-slot:is(.sg-hud-slot--top-center, .sg-hud-slot--bottom-center) { inset-inline: 0; width: max-content; margin-inline: auto; justify-content: center; }
+.sg-hud-slot--top-center { top: var(--sg-size-inset-hud); max-width: calc(100% - 2 * var(--sg-size-inset-hud)); }
+.sg-hud-slot--bottom-center { bottom: var(--sg-size-inset-dock); max-width: calc(100% - 2 * var(--sg-size-inset-dock)); align-items: flex-end; }
 
 /* ------------------------------------------------------------------ Overview map HUD
    Needs signal.css and extensions/overview.css. Other apps leave these classes out. */
