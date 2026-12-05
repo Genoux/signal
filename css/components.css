@@ -259,8 +259,19 @@
    The current row is the selected surface; an unread row is set in ink with an accent dot in the fold column. Row
    actions (.sg-icon-btn in __actions) show on hover, on focus within, and on the current row. */
 .sg-nav { display: grid; align-content: start; gap: var(--sg-space-2); min-width: 0; }
-/* A parent row and its children as one section: a faint raised panel, so each folder reads as its own block. */
-.sg-nav__group { display: grid; gap: var(--sg-space-2); padding: var(--sg-space-2); background: var(--sg-surface-raised); border-radius: var(--sg-radius-lg); }
+/* A parent row and its children as one folder. Folders sit on the sidebar itself; the one holding the current page
+   is outlined on the sunken surface, so you know which folder you are in. Every folder keeps the border's width, so
+   nothing shifts when the outline moves. */
+.sg-nav__group {
+  display: grid;
+  gap: var(--sg-space-2);
+  padding: var(--sg-space-2);
+  border: var(--sg-border-width-hairline) solid transparent;
+  border-radius: var(--sg-radius-lg);
+  transition: background-color var(--sg-duration-fast) var(--sg-easing-standard), border-color var(--sg-duration-fast) var(--sg-easing-standard);
+}
+/* A hint of the sunken surface, not all of it: fully sunken reads as a hole in the sidebar. */
+.sg-nav__group:has([aria-current]:not([aria-current="false"])) { background: color-mix(in srgb, var(--sg-surface-sunken) 40%, transparent); border-color: var(--sg-border-subtle); }
 .sg-nav__group > .sg-nav__children { margin-bottom: 0; }
 .sg-nav__item {
   appearance: none;
@@ -298,7 +309,7 @@
 /* A parent row starts with its fold button; its children line up under its label. */
 /* The fold is a 24px target (WCAG 2.2 target size); the chevron in it stays small. */
 /* The fold keeps an inset from the row's edge, so its hover wash never touches it; a child's glyph stays under it. */
-.sg-nav__item:has(> .sg-nav__fold:first-child) { padding-inline-start: var(--sg-space-4); gap: var(--sg-space-2); }
+.sg-nav__item:has(> .sg-nav__fold:first-child) { padding-inline-start: var(--sg-space-4); gap: var(--sg-space-6); }
 .sg-nav__item:has(> .sg-nav__fold:first-child) > .sg-nav__label { font-weight: var(--sg-font-weight-medium); color: var(--sg-text-primary); }
 .sg-nav__fold {
   appearance: none;
@@ -326,7 +337,7 @@
 .sg-nav__children { display: grid; gap: var(--sg-border-width-hairline); margin: var(--sg-border-width-hairline) 0 var(--sg-space-4); }
 .sg-nav__children > .sg-nav__item {
   height: var(--sg-size-control-md);
-  padding-inline-start: calc(var(--sg-space-4) + var(--sg-size-control-sm) + var(--sg-space-2));
+  padding-inline-start: calc(var(--sg-space-4) + var(--sg-size-control-sm) + var(--sg-space-6));
   font: var(--sg-type-body-small);
 }
 .sg-nav__item.is-ended { color: var(--sg-text-subtle); }
