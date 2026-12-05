@@ -1532,13 +1532,16 @@
 /* ------------------------------------------------------------------ dialog and backdrop
    Centred under the title bar. The app mounts .sg-backdrop and .sg-dialog together. */
 .sg-backdrop { position: fixed; inset: 0; background: var(--sg-overlay-scrim); z-index: var(--sg-z-scrim); }
+/* Centred by margins, not by translate(-50%): half of an odd width or height lands on a half pixel, and WebKitGTK then
+   draws the whole overlay, text included, between pixels, so it reads soft (measured 2026-12-01 in projexsnap). Width
+   is capped by the containing block (the window, or a transformed stage), so margins can always centre it. */
 .sg-dialog {
   --sg-dialog-top: calc(var(--sg-size-title-bar) + var(--sg-space-32));
   position: fixed;
   top: var(--sg-dialog-top);
-  left: 50%;
-  transform: translateX(-50%);
-  width: min(var(--sg-size-dialog-md), calc(100vw - 2 * var(--sg-space-16)));
+  inset-inline: 0;
+  margin-inline: auto;
+  width: min(var(--sg-size-dialog-md), calc(100% - 2 * var(--sg-space-16)));
   max-height: calc(100vh - 2 * var(--sg-dialog-top) + var(--sg-space-4));
   overflow-y: auto;
   padding: calc(var(--sg-space-16) + var(--sg-space-2)) var(--sg-space-20) var(--sg-space-20);
@@ -1549,7 +1552,7 @@
   z-index: var(--sg-z-dialog);
 }
 /* Centred in the window: for a short dialog whose height barely changes. */
-.sg-dialog.sg-dialog--center { top: 50%; transform: translate(-50%, -50%); max-height: calc(100vh - 2 * var(--sg-space-32)); }
+.sg-dialog.sg-dialog--center { inset-block: 0; margin-block: auto; height: fit-content; max-height: calc(100vh - 2 * var(--sg-space-32)); }
 .sg-dialog__title {
   margin: var(--sg-space-16) 0 var(--sg-space-6);
   font: var(--sg-type-section);
@@ -1574,11 +1577,11 @@
 .sg-palette {
   position: fixed;
   top: calc(var(--sg-size-title-bar) + var(--sg-space-32));
-  left: 50%;
-  transform: translateX(-50%);
+  inset-inline: 0;
+  margin-inline: auto;
   display: flex;
   flex-direction: column;
-  width: min(var(--sg-size-palette-w), calc(100vw - 2 * var(--sg-space-16)));
+  width: min(var(--sg-size-palette-w), calc(100% - 2 * var(--sg-space-16)));
   max-height: calc(100vh - 2 * (var(--sg-size-title-bar) + var(--sg-space-32)));
   overflow: hidden;
   background: var(--sg-surface-overlay);
