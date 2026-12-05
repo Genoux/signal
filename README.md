@@ -4,7 +4,7 @@ Signal is the design system for Overview and the owner's other apps: design toke
 generated from them, and a small set of plain-CSS components. It has no
 framework and no dependencies.
 
-![Signal's reference page with its components](.github/assets/screenshot.png)
+![Signal's Storybook open on its introduction](.github/assets/screenshot.png)
 
 Run `npm run storybook` to browse every token and component, with controls for
 each one and a toolbar that switches themes.
