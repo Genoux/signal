@@ -140,7 +140,7 @@ Plain classes, no framework. Every value is a `--sg-*` custom property. Classes 
 | Skeleton | `.sg-skeleton` | Layout held while loading, still |
 | Progress | `.sg-progress` | Work of a known size |
 
-Every component has a page in `docs/reference/components/<Name>/`: a README with its rules, and a `preview.html` generated from its example in `index.html` (the `data-doc` attribute). `scripts/build.mjs --check` fails when a README has no example or an example no README.
+Every component has a README in `docs/reference/components/<Name>/` with its rules, and a story in `stories/components/<Name>.stories.js` that shows it in the Storybook with that README as its docs page. `scripts/build.mjs --check` fails when a README has no story.
 
 ## Naming
 

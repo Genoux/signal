@@ -14,33 +14,37 @@ Read `PRODUCT.md` first.
 - Dev-only tools: Playwright (screenshots and axe), stylelint. Fonts come from
   `@fontsource` in tests so renders never depend on Google Fonts or the network.
   None of them ship in the package.
+- Storybook 11 (`@storybook/html-vite`, dev only): the component browser. It needs Node 22.12 or newer to run; the
+  package itself still has no runtime and keeps `engines` for consumers.
 
 ## Layout
 
 - `tokens/signal.tokens.json` — the single token source (DTCG).
 - `tokens/extensions/` and `css/extensions/` — per-app extensions, tokens only.
 - `css/signal.css`: the block between the `@sg-tokens` markers is generated, the base styles are hand-written. `css/components.css` holds the plain-CSS components.
-- `scripts/build.mjs` — generates `css/signal.css`, the extension CSS, and the component
-  docs: `docs/reference/components/bundle.css` and one `preview.html` per element marked
-  `data-doc="Name"` in `index.html` (card meta in `data-doc-group`, `-height`, `-width`,
-  wrapper classes in `data-doc-stage`). `--check` fails when generated files drift from the
-  source, or when a component folder's README and its `data-doc` example do not pair up.
-  Why: the previews were hand copies and the bundle a 0.1.0 snapshot, so cards showed old CSS.
-- `index.html` — live reference of every token and component.
+- `scripts/build.mjs` — generates `css/signal.css`, the extension CSS and `stories/manifest.json` (the token
+  tables the Tokens stories read). `--check` fails when a generated file drifts from the tokens, or when a component
+  README in `docs/reference/components/` has no story importing it.
 - `docs/reference/` — token reference and known gaps.
-- `tests/` — Playwright suite over `index.html`: one screenshot per specimen per theme
-  (`tests/__screenshots__/`), an axe WCAG 2.2 AA scan per theme, label and glyph centring
-  (`alignment.spec.mjs`), and coverage (`coverage.spec.mjs`): every `.sg-*` class and
-  `.is-*` state in `css/components.css` must appear on the page, or no other test sees it.
-  A new component or state therefore ships with its specimen.
+- `tests/` — Playwright suite over the built Storybook (`storybook-static/`, served by `tests/support/serve.mjs`):
+  one screenshot per story per theme (`tests/__screenshots__/`), an axe WCAG 2.2 AA scan per story and theme, label
+  and glyph centring (`alignment.spec.mjs`), and coverage (`coverage.spec.mjs`): every `.sg-*` class and `.is-*` state
+  in `css/components.css` must appear in some story, or no other test sees it. A new component or state therefore
+  ships with its story.
 - `scripts/test` — runs the suite on Ubuntu 24.04: the CI runner, or locally the matching
   `mcr.microsoft.com/playwright` image. Without docker it runs every other suite and prints
   `SKIPPED` for the screenshots. Pass `--update-snapshots` after an intended visual change.
 - stylelint is pinned to 17: 18 requires Node 22.22.2, newer than the owner's machine
   (22.22.1 on 2026-11-28).
 - `stylelint.config.mjs` — correctness rules plus "every value is a token": no hex, colour
-  functions or `px` in `css/components.css`.
-- `scripts/check` — runs `npm run check`: token drift, lint, tests. CI runs exactly this.
+  functions or `px` in `css/components.css` or the stories' CSS.
+- `.storybook/` and `stories/` — the Storybook (`npm run storybook`, port 6006), the only reference page. It loads the
+  real CSS and fonts, and a toolbar switches Signal and Fog. Each component has `stories/components/<Name>.stories.js`:
+  `Examples` (the specimen the tests measure) and `Playground` (controls over its modifiers, states and copy), with its
+  README as the docs page. `Showcase.stories.js` holds the hero and principles that `Introduction.mdx` embeds;
+  `stories/support/` wires the listbox and palette the way an app would. `.storybook/theme.js` builds Storybook's
+  chrome from the dark token values.
+- `scripts/check` — runs `npm run check`: token drift, lint, the Storybook build, tests. CI runs exactly this.
 
 ## Releases
 
@@ -142,4 +146,7 @@ update itself (`scripts/sync-signal.sh`), checks its screens and commits.
 - 2026-12-05: `.sg-activity` shows long background work (projexsnap's indexing and shoot progress); the owner judged a
   banner wrong for running work. Flat by default, `.sg-hud` floats it; `__now` is not a live region, so a file path
   changing every second never floods a screen reader.
-
+- 2026-12-05: Storybook replaces `index.html` as the only reference page (the owner's call), dev only, so the
+  no-dependency package is unchanged. The stories are the source: two copies of every example (page and stories)
+  would drift, as the generated card previews once did, so the page, its `data-doc` cards and `bundle.css` are gone
+  and the whole suite runs on the built Storybook. Each component gains a `Playground` story with controls.
