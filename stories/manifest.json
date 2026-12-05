@@ -1,0 +1,1062 @@
+{
+  "colors": [
+    {
+      "name": "--sg-base-bg",
+      "path": "color.base.bg",
+      "desc": "Page, title bar, status bar.",
+      "group": "base",
+      "alias": null
+    },
+    {
+      "name": "--sg-base-panel",
+      "path": "color.base.panel",
+      "desc": "Rails, panels, tooltips, toasts.",
+      "group": "base",
+      "alias": null
+    },
+    {
+      "name": "--sg-base-side",
+      "path": "color.base.side",
+      "desc": "Wells: inset controls, keycaps, sidebar.",
+      "group": "base",
+      "alias": null
+    },
+    {
+      "name": "--sg-base-line",
+      "path": "color.base.line",
+      "desc": "Hairline dividers.",
+      "group": "base",
+      "alias": null
+    },
+    {
+      "name": "--sg-base-line2",
+      "path": "color.base.line2",
+      "desc": "Control borders.",
+      "group": "base",
+      "alias": null
+    },
+    {
+      "name": "--sg-base-sel",
+      "path": "color.base.sel",
+      "desc": "Selected row fill.",
+      "group": "base",
+      "alias": null
+    },
+    {
+      "name": "--sg-base-fg",
+      "path": "color.base.fg",
+      "desc": "Ink: primary text.",
+      "group": "base",
+      "alias": null
+    },
+    {
+      "name": "--sg-base-dim",
+      "path": "color.base.dim",
+      "desc": "Secondary text.",
+      "group": "base",
+      "alias": null
+    },
+    {
+      "name": "--sg-base-faint",
+      "path": "color.base.faint",
+      "desc": "Decorative glyphs only; never readable text.",
+      "group": "base",
+      "alias": null
+    },
+    {
+      "name": "--sg-base-accent",
+      "path": "color.base.accent",
+      "desc": "Periwinkle (Signal) / iris (Fog): the owner's hand.",
+      "group": "base",
+      "alias": null
+    },
+    {
+      "name": "--sg-base-green",
+      "path": "color.base.green",
+      "desc": "Done.",
+      "group": "base",
+      "alias": null
+    },
+    {
+      "name": "--sg-base-yellow",
+      "path": "color.base.yellow",
+      "desc": "Needs you. The loudest colour.",
+      "group": "base",
+      "alias": null
+    },
+    {
+      "name": "--sg-base-red",
+      "path": "color.base.red",
+      "desc": "Failed.",
+      "group": "base",
+      "alias": null
+    },
+    {
+      "name": "--sg-base-blue",
+      "path": "color.base.blue",
+      "desc": "Running. The faintest status.",
+      "group": "base",
+      "alias": null
+    },
+    {
+      "name": "--sg-surface-base",
+      "path": "color.surface.base",
+      "desc": "Content and page background.",
+      "group": "surface",
+      "alias": "color.base.bg"
+    },
+    {
+      "name": "--sg-surface-raised",
+      "path": "color.surface.raised",
+      "desc": "Rails, panels.",
+      "group": "surface",
+      "alias": "color.base.panel"
+    },
+    {
+      "name": "--sg-surface-sunken",
+      "path": "color.surface.sunken",
+      "desc": "Wells and inset controls.",
+      "group": "surface",
+      "alias": "color.base.side"
+    },
+    {
+      "name": "--sg-surface-overlay",
+      "path": "color.surface.overlay",
+      "desc": "Tooltips, toasts, menus, callouts.",
+      "group": "surface",
+      "alias": "color.base.panel"
+    },
+    {
+      "name": "--sg-surface-selected",
+      "path": "color.surface.selected",
+      "desc": "Selected row.",
+      "group": "surface",
+      "alias": "color.base.sel"
+    },
+    {
+      "name": "--sg-state-hover",
+      "path": "color.state.hover",
+      "desc": "Row hover wash.",
+      "group": "state",
+      "alias": null
+    },
+    {
+      "name": "--sg-state-hover-control",
+      "path": "color.state.hoverControl",
+      "desc": "Hover wash on borderless controls (title-bar button, segmented cells).",
+      "group": "state",
+      "alias": null
+    },
+    {
+      "name": "--sg-state-pressed",
+      "path": "color.state.pressed",
+      "desc": "Pressed wash.",
+      "group": "state",
+      "alias": null
+    },
+    {
+      "name": "--sg-text-primary",
+      "path": "color.text.primary",
+      "desc": "Body text.",
+      "group": "text",
+      "alias": "color.base.fg"
+    },
+    {
+      "name": "--sg-text-secondary",
+      "path": "color.text.secondary",
+      "desc": "Metadata, control labels.",
+      "group": "text",
+      "alias": "color.base.dim"
+    },
+    {
+      "name": "--sg-text-subtle",
+      "path": "color.text.subtle",
+      "desc": "Section heads, ages, paths, placeholders (>= 4.55:1 on every surface).",
+      "group": "text",
+      "alias": null
+    },
+    {
+      "name": "--sg-text-disabled",
+      "path": "color.text.disabled",
+      "desc": "Disabled controls, the \"$\" prompt, ambient marks.",
+      "group": "text",
+      "alias": "color.base.faint"
+    },
+    {
+      "name": "--sg-text-link",
+      "path": "color.text.link",
+      "desc": "",
+      "group": "text",
+      "alias": "color.base.accent"
+    },
+    {
+      "name": "--sg-text-on-accent",
+      "path": "color.text.onAccent",
+      "desc": "Text on a solid status or accent fill (count badge).",
+      "group": "text",
+      "alias": "color.base.side"
+    },
+    {
+      "name": "--sg-border-subtle",
+      "path": "color.border.subtle",
+      "desc": "Hairline dividers, tags.",
+      "group": "border",
+      "alias": "color.base.line"
+    },
+    {
+      "name": "--sg-border-default",
+      "path": "color.border.default",
+      "desc": "Control borders, keycaps.",
+      "group": "border",
+      "alias": "color.base.line2"
+    },
+    {
+      "name": "--sg-border-strong",
+      "path": "color.border.strong",
+      "desc": "Control border on hover.",
+      "group": "border",
+      "alias": null
+    },
+    {
+      "name": "--sg-border-focus",
+      "path": "color.border.focus",
+      "desc": "Focus ring.",
+      "group": "border",
+      "alias": "color.base.accent"
+    },
+    {
+      "name": "--sg-border-control",
+      "path": "color.border.control",
+      "desc": "Outline of inputs and other controls whose edge identifies them. Meets 3:1 against every surface in both themes (WCAG 1.4.11). Buttons keep border.default because their label identifies them.",
+      "group": "border",
+      "alias": "color.border.strong"
+    },
+    {
+      "name": "--sg-accent-fg",
+      "path": "color.accent.fg",
+      "desc": "Accent text and marks.",
+      "group": "accent",
+      "alias": "color.base.accent"
+    },
+    {
+      "name": "--sg-accent-solid",
+      "path": "color.accent.solid",
+      "desc": "Accent fills (checked controls, caret).",
+      "group": "accent",
+      "alias": "color.base.accent"
+    },
+    {
+      "name": "--sg-accent-bg",
+      "path": "color.accent.bg",
+      "desc": "Primary button fill.",
+      "group": "accent",
+      "alias": null
+    },
+    {
+      "name": "--sg-accent-bg-hover",
+      "path": "color.accent.bgHover",
+      "desc": "Primary button fill on hover.",
+      "group": "accent",
+      "alias": null
+    },
+    {
+      "name": "--sg-accent-bg-pressed",
+      "path": "color.accent.bgPressed",
+      "desc": "Primary button fill when pressed.",
+      "group": "accent",
+      "alias": null
+    },
+    {
+      "name": "--sg-accent-border",
+      "path": "color.accent.border",
+      "desc": "Primary button border; selected row inset ring.",
+      "group": "accent",
+      "alias": null
+    },
+    {
+      "name": "--sg-selection-bg",
+      "path": "color.selection.bg",
+      "desc": "Text selection.",
+      "group": "selection",
+      "alias": null
+    },
+    {
+      "name": "--sg-selection-bg-inactive",
+      "path": "color.selection.bgInactive",
+      "desc": "Text selection in an unfocused region.",
+      "group": "selection",
+      "alias": null
+    },
+    {
+      "name": "--sg-status-run-fg",
+      "path": "color.status.run.fg",
+      "desc": "Running. Glyph and label.",
+      "group": "status",
+      "alias": "color.base.blue"
+    },
+    {
+      "name": "--sg-status-run-bg",
+      "path": "color.status.run.bg",
+      "desc": "Tinted container fill (attention card).",
+      "group": "status",
+      "alias": null
+    },
+    {
+      "name": "--sg-status-run-border",
+      "path": "color.status.run.border",
+      "desc": "Tinted container border.",
+      "group": "status",
+      "alias": null
+    },
+    {
+      "name": "--sg-status-wait-fg",
+      "path": "color.status.wait.fg",
+      "desc": "Needs you. Glyph and label.",
+      "group": "status",
+      "alias": "color.base.yellow"
+    },
+    {
+      "name": "--sg-status-wait-bg",
+      "path": "color.status.wait.bg",
+      "desc": "Tinted container fill (attention card).",
+      "group": "status",
+      "alias": null
+    },
+    {
+      "name": "--sg-status-wait-border",
+      "path": "color.status.wait.border",
+      "desc": "Tinted container border.",
+      "group": "status",
+      "alias": null
+    },
+    {
+      "name": "--sg-status-done-fg",
+      "path": "color.status.done.fg",
+      "desc": "Done. Glyph and label.",
+      "group": "status",
+      "alias": "color.base.green"
+    },
+    {
+      "name": "--sg-status-done-bg",
+      "path": "color.status.done.bg",
+      "desc": "Tinted container fill (attention card).",
+      "group": "status",
+      "alias": null
+    },
+    {
+      "name": "--sg-status-done-border",
+      "path": "color.status.done.border",
+      "desc": "Tinted container border.",
+      "group": "status",
+      "alias": null
+    },
+    {
+      "name": "--sg-status-err-fg",
+      "path": "color.status.err.fg",
+      "desc": "Failed. Glyph and label.",
+      "group": "status",
+      "alias": "color.base.red"
+    },
+    {
+      "name": "--sg-status-err-bg",
+      "path": "color.status.err.bg",
+      "desc": "Tinted container fill (attention card).",
+      "group": "status",
+      "alias": null
+    },
+    {
+      "name": "--sg-status-err-border",
+      "path": "color.status.err.border",
+      "desc": "Tinted container border.",
+      "group": "status",
+      "alias": null
+    },
+    {
+      "name": "--sg-status-idle-fg",
+      "path": "color.status.idle.fg",
+      "desc": "Idle, asleep, stopped, offline.",
+      "group": "status",
+      "alias": "color.text.subtle"
+    },
+    {
+      "name": "--sg-diff-add-fg",
+      "path": "color.diff.add.fg",
+      "desc": "",
+      "group": "diff",
+      "alias": "color.base.green"
+    },
+    {
+      "name": "--sg-diff-add-bg",
+      "path": "color.diff.add.bg",
+      "desc": "",
+      "group": "diff",
+      "alias": null
+    },
+    {
+      "name": "--sg-diff-add-emph",
+      "path": "color.diff.add.emph",
+      "desc": "",
+      "group": "diff",
+      "alias": null
+    },
+    {
+      "name": "--sg-diff-del-fg",
+      "path": "color.diff.del.fg",
+      "desc": "",
+      "group": "diff",
+      "alias": "color.base.red"
+    },
+    {
+      "name": "--sg-diff-del-bg",
+      "path": "color.diff.del.bg",
+      "desc": "",
+      "group": "diff",
+      "alias": null
+    },
+    {
+      "name": "--sg-diff-del-emph",
+      "path": "color.diff.del.emph",
+      "desc": "",
+      "group": "diff",
+      "alias": null
+    },
+    {
+      "name": "--sg-diff-gutter",
+      "path": "color.diff.gutter",
+      "desc": "",
+      "group": "diff",
+      "alias": "color.text.subtle"
+    },
+    {
+      "name": "--sg-overlay-scrim",
+      "path": "color.overlay.scrim",
+      "desc": "Behind dialogs.",
+      "group": "overlay",
+      "alias": null
+    },
+    {
+      "name": "--sg-overlay-label",
+      "path": "color.overlay.label",
+      "desc": "Backing of labels drawn over content (map labels).",
+      "group": "overlay",
+      "alias": null
+    },
+    {
+      "name": "--sg-scrollbar-thumb",
+      "path": "color.scrollbar.thumb",
+      "desc": "",
+      "group": "scrollbar",
+      "alias": "color.base.line2"
+    },
+    {
+      "name": "--sg-scrollbar-thumb-hover",
+      "path": "color.scrollbar.thumbHover",
+      "desc": "",
+      "group": "scrollbar",
+      "alias": "color.base.faint"
+    }
+  ],
+  "type": [
+    {
+      "name": "--sg-type-display",
+      "path": "type.display",
+      "desc": "Panel and page title.",
+      "spec": "sans 500 · 20/1.4",
+      "upper": false,
+      "tnum": false
+    },
+    {
+      "name": "--sg-type-headline",
+      "path": "type.headline",
+      "desc": "Largest type in an app view (brief title, dialog title).",
+      "spec": "sans 500 · 15/1.45",
+      "upper": false,
+      "tnum": false
+    },
+    {
+      "name": "--sg-type-title",
+      "path": "type.title",
+      "desc": "Card title.",
+      "spec": "sans 500 · 14/1.45",
+      "upper": false,
+      "tnum": false
+    },
+    {
+      "name": "--sg-type-item-title",
+      "path": "type.itemTitle",
+      "desc": "Title of a row in a grouped list.",
+      "spec": "sans 500 · 13.5/1.45",
+      "upper": false,
+      "tnum": false
+    },
+    {
+      "name": "--sg-type-body",
+      "path": "type.body",
+      "desc": "Row titles, questions, toasts.",
+      "spec": "sans 400 · 13/1.45",
+      "upper": false,
+      "tnum": false
+    },
+    {
+      "name": "--sg-type-body-strong",
+      "path": "type.bodyStrong",
+      "desc": "Tooltip and item titles.",
+      "spec": "sans 500 · 13/1.45",
+      "upper": false,
+      "tnum": false
+    },
+    {
+      "name": "--sg-type-body-small",
+      "path": "type.bodySmall",
+      "desc": "Explanations under a title.",
+      "spec": "sans 400 · 12.5/1.45",
+      "upper": false,
+      "tnum": false
+    },
+    {
+      "name": "--sg-type-caption",
+      "path": "type.caption",
+      "desc": "Footnotes and key lists inside popovers and panels.",
+      "spec": "sans 400 · 12/1.5",
+      "upper": false,
+      "tnum": false
+    },
+    {
+      "name": "--sg-type-terminal",
+      "path": "type.terminal",
+      "desc": "Terminal, palette input.",
+      "spec": "mono 400 · 13/1.5385",
+      "upper": false,
+      "tnum": false
+    },
+    {
+      "name": "--sg-type-code",
+      "path": "type.code",
+      "desc": "A command shown for approval.",
+      "spec": "mono 400 · 12.5/1.45",
+      "upper": false,
+      "tnum": false
+    },
+    {
+      "name": "--sg-type-control",
+      "path": "type.control",
+      "desc": "Buttons, tabs, breadcrumbs, segmented controls.",
+      "spec": "mono 400 · 12/1.45",
+      "upper": false,
+      "tnum": false
+    },
+    {
+      "name": "--sg-type-status",
+      "path": "type.status",
+      "desc": "Status bar.",
+      "spec": "mono 400 · 11.5/1.45 · tnum",
+      "upper": false,
+      "tnum": true
+    },
+    {
+      "name": "--sg-type-figure",
+      "path": "type.figure",
+      "desc": "Count in a stat cell.",
+      "spec": "mono 500 · 15/1.1 · tnum",
+      "upper": false,
+      "tnum": true
+    },
+    {
+      "name": "--sg-type-map-label",
+      "path": "type.mapLabel",
+      "desc": "Labels drawn over content: map labels.",
+      "spec": "mono 500 · 11.5/1.45",
+      "upper": false,
+      "tnum": false
+    },
+    {
+      "name": "--sg-type-meta",
+      "path": "type.meta",
+      "desc": "Ages, agent and host lines, row summaries, keycaps, tags.",
+      "spec": "mono 400 · 11/1.45 · tnum",
+      "upper": false,
+      "tnum": true
+    },
+    {
+      "name": "--sg-type-section",
+      "path": "type.section",
+      "desc": "List section heads, always with a count.",
+      "spec": "mono 400 · 11/1.45 · uppercase · +0.06em",
+      "upper": true,
+      "tnum": false
+    },
+    {
+      "name": "--sg-type-badge",
+      "path": "type.badge",
+      "desc": "Count badge.",
+      "spec": "mono 500 · 10.5/1 · tnum",
+      "upper": false,
+      "tnum": true
+    }
+  ],
+  "space": [
+    {
+      "name": "--sg-space-0",
+      "path": "space.0",
+      "desc": ""
+    },
+    {
+      "name": "--sg-space-2",
+      "path": "space.2",
+      "desc": ""
+    },
+    {
+      "name": "--sg-space-4",
+      "path": "space.4",
+      "desc": ""
+    },
+    {
+      "name": "--sg-space-6",
+      "path": "space.6",
+      "desc": "Gaps between related items."
+    },
+    {
+      "name": "--sg-space-8",
+      "path": "space.8",
+      "desc": "Between siblings."
+    },
+    {
+      "name": "--sg-space-10",
+      "path": "space.10",
+      "desc": "Card padding (block)."
+    },
+    {
+      "name": "--sg-space-12",
+      "path": "space.12",
+      "desc": "Card padding (inline), bar insets."
+    },
+    {
+      "name": "--sg-space-14",
+      "path": "space.14",
+      "desc": "Row inset in a grouped list, panel padding."
+    },
+    {
+      "name": "--sg-space-16",
+      "path": "space.16",
+      "desc": "Between list sections."
+    },
+    {
+      "name": "--sg-space-20",
+      "path": "space.20",
+      "desc": "Dialog padding."
+    },
+    {
+      "name": "--sg-space-24",
+      "path": "space.24",
+      "desc": ""
+    },
+    {
+      "name": "--sg-space-32",
+      "path": "space.32",
+      "desc": ""
+    },
+    {
+      "name": "--sg-space-48",
+      "path": "space.48",
+      "desc": ""
+    }
+  ],
+  "radius": [
+    {
+      "name": "--sg-radius-hair",
+      "path": "radius.hair",
+      "desc": "Count badge."
+    },
+    {
+      "name": "--sg-radius-sm",
+      "path": "radius.sm",
+      "desc": "Tags, keycaps."
+    },
+    {
+      "name": "--sg-radius-box",
+      "path": "radius.box",
+      "desc": "Checkbox, small square buttons."
+    },
+    {
+      "name": "--sg-radius-md",
+      "path": "radius.md",
+      "desc": "Controls, rows, tooltips, map labels, callouts."
+    },
+    {
+      "name": "--sg-radius-lg",
+      "path": "radius.lg",
+      "desc": "Cards, toasts."
+    },
+    {
+      "name": "--sg-radius-dialog",
+      "path": "radius.dialog",
+      "desc": "Dialogs."
+    },
+    {
+      "name": "--sg-radius-window",
+      "path": "radius.window",
+      "desc": "Window corners."
+    },
+    {
+      "name": "--sg-radius-full",
+      "path": "radius.full",
+      "desc": "Pills (switch track)."
+    }
+  ],
+  "size": [
+    {
+      "name": "--sg-size-icon-sm",
+      "path": "size.iconSm",
+      "desc": "Status glyphs."
+    },
+    {
+      "name": "--sg-size-icon-md",
+      "path": "size.iconMd",
+      "desc": "Row icon column."
+    },
+    {
+      "name": "--sg-size-icon-lg",
+      "path": "size.iconLg",
+      "desc": ""
+    },
+    {
+      "name": "--sg-size-icon-xs",
+      "path": "size.iconXs",
+      "desc": "Glyph inside a dense row or a small icon button."
+    },
+    {
+      "name": "--sg-size-control-sm",
+      "path": "size.controlSm",
+      "desc": "Borderless title-bar button, edge chips."
+    },
+    {
+      "name": "--sg-size-control-xs",
+      "path": "size.controlXs",
+      "desc": "Status bar item, reveal button on a row."
+    },
+    {
+      "name": "--sg-size-button",
+      "path": "size.button",
+      "desc": "Bordered button."
+    },
+    {
+      "name": "--sg-size-control-md",
+      "path": "size.controlMd",
+      "desc": "Segmented cell."
+    },
+    {
+      "name": "--sg-size-control-lg",
+      "path": "size.controlLg",
+      "desc": "Form field and large button."
+    },
+    {
+      "name": "--sg-size-kbd",
+      "path": "size.kbd",
+      "desc": "Keycap minimum width."
+    },
+    {
+      "name": "--sg-size-kbd-line",
+      "path": "size.kbdLine",
+      "desc": "Keycap line height."
+    },
+    {
+      "name": "--sg-size-badge-w",
+      "path": "size.badgeW",
+      "desc": ""
+    },
+    {
+      "name": "--sg-size-badge-h",
+      "path": "size.badgeH",
+      "desc": ""
+    },
+    {
+      "name": "--sg-size-tag",
+      "path": "size.tag",
+      "desc": "Quiet hairline chip (sample data)."
+    },
+    {
+      "name": "--sg-size-callout",
+      "path": "size.callout",
+      "desc": "Callout height."
+    },
+    {
+      "name": "--sg-size-progress",
+      "path": "size.progress",
+      "desc": "Progress bar track."
+    },
+    {
+      "name": "--sg-size-dot",
+      "path": "size.dot",
+      "desc": "Connected-host dot in the status bar."
+    },
+    {
+      "name": "--sg-size-dot-lg",
+      "path": "size.dotLg",
+      "desc": "Connection dot in a list."
+    },
+    {
+      "name": "--sg-size-switch-w",
+      "path": "size.switchW",
+      "desc": "Switch track width."
+    },
+    {
+      "name": "--sg-size-switch-h",
+      "path": "size.switchH",
+      "desc": "Switch track height."
+    },
+    {
+      "name": "--sg-size-switch-knob",
+      "path": "size.switchKnob",
+      "desc": "Switch knob."
+    },
+    {
+      "name": "--sg-size-focus-offset",
+      "path": "size.focusOffset",
+      "desc": "Focus ring offset."
+    },
+    {
+      "name": "--sg-size-row",
+      "path": "size.row",
+      "desc": ""
+    },
+    {
+      "name": "--sg-size-row-table",
+      "path": "size.rowTable",
+      "desc": ""
+    },
+    {
+      "name": "--sg-size-title-bar",
+      "path": "size.titleBar",
+      "desc": ""
+    },
+    {
+      "name": "--sg-size-status-bar",
+      "path": "size.statusBar",
+      "desc": ""
+    },
+    {
+      "name": "--sg-size-group-head",
+      "path": "size.groupHead",
+      "desc": "Head of a grouped list."
+    },
+    {
+      "name": "--sg-size-empty-min-h",
+      "path": "size.emptyMinH",
+      "desc": "Empty-state frame."
+    },
+    {
+      "name": "--sg-size-label-sm",
+      "path": "size.labelSm",
+      "desc": "Label column of a detail line."
+    },
+    {
+      "name": "--sg-size-label-md",
+      "path": "size.labelMd",
+      "desc": "Label column of a key-value list."
+    },
+    {
+      "name": "--sg-size-tab-bar",
+      "path": "size.tabBar",
+      "desc": ""
+    },
+    {
+      "name": "--sg-size-pane-header",
+      "path": "size.paneHeader",
+      "desc": ""
+    },
+    {
+      "name": "--sg-size-rail",
+      "path": "size.rail",
+      "desc": "Right rail. Overview 340."
+    },
+    {
+      "name": "--sg-size-rail-min",
+      "path": "size.railMin",
+      "desc": ""
+    },
+    {
+      "name": "--sg-size-rail-max",
+      "path": "size.railMax",
+      "desc": ""
+    },
+    {
+      "name": "--sg-size-sidebar",
+      "path": "size.sidebar",
+      "desc": ""
+    },
+    {
+      "name": "--sg-size-sidebar-min",
+      "path": "size.sidebarMin",
+      "desc": ""
+    },
+    {
+      "name": "--sg-size-sidebar-max",
+      "path": "size.sidebarMax",
+      "desc": ""
+    },
+    {
+      "name": "--sg-size-tooltip-max-w",
+      "path": "size.tooltipMaxW",
+      "desc": ""
+    },
+    {
+      "name": "--sg-size-popover-min-w",
+      "path": "size.popoverMinW",
+      "desc": "Popover minimum width."
+    },
+    {
+      "name": "--sg-size-popover-max-w",
+      "path": "size.popoverMaxW",
+      "desc": "Popover maximum width."
+    },
+    {
+      "name": "--sg-size-toast-w",
+      "path": "size.toastW",
+      "desc": ""
+    },
+    {
+      "name": "--sg-size-palette-w",
+      "path": "size.paletteW",
+      "desc": ""
+    },
+    {
+      "name": "--sg-size-panel-w",
+      "path": "size.panelW",
+      "desc": "A panel: a tall popover pinned to a pane's edge."
+    },
+    {
+      "name": "--sg-size-inset-hud",
+      "path": "size.insetHud",
+      "desc": "How far a HUD sits from its canvas edges, at a corner or the top centre."
+    },
+    {
+      "name": "--sg-size-inset-dock",
+      "path": "size.insetDock",
+      "desc": "How far a bottom-centre float (a banner, a toast) sits from the bottom edge: at the HUD inset it looks crowded."
+    },
+    {
+      "name": "--sg-size-banner-w",
+      "path": "size.bannerW",
+      "desc": "Widest a floating banner grows before its words truncate."
+    },
+    {
+      "name": "--sg-size-form-label",
+      "path": "size.formLabel",
+      "desc": "Label column of a form laid out in rows."
+    },
+    {
+      "name": "--sg-size-dialog-sm",
+      "path": "size.dialogSm",
+      "desc": ""
+    },
+    {
+      "name": "--sg-size-dialog-md",
+      "path": "size.dialogMd",
+      "desc": ""
+    },
+    {
+      "name": "--sg-size-dialog-lg",
+      "path": "size.dialogLg",
+      "desc": ""
+    }
+  ],
+  "shadow": [
+    {
+      "name": "--sg-shadow-tooltip",
+      "path": "shadow.tooltip",
+      "desc": "Tooltip."
+    },
+    {
+      "name": "--sg-shadow-toast",
+      "path": "shadow.toast",
+      "desc": "Toast."
+    },
+    {
+      "name": "--sg-shadow-popover",
+      "path": "shadow.popover",
+      "desc": "Menus, popovers, panels."
+    },
+    {
+      "name": "--sg-shadow-dialog",
+      "path": "shadow.dialog",
+      "desc": "Dialogs."
+    }
+  ],
+  "duration": [
+    {
+      "name": "--sg-duration-instant",
+      "path": "duration.instant",
+      "desc": "Selection, focus, status and theme changes."
+    },
+    {
+      "name": "--sg-duration-fast",
+      "path": "duration.fast",
+      "desc": "Hover and press colour changes."
+    },
+    {
+      "name": "--sg-duration-base",
+      "path": "duration.base",
+      "desc": "Switches, tab underline, popovers in."
+    },
+    {
+      "name": "--sg-duration-disclosure",
+      "path": "duration.disclosure",
+      "desc": "Chevron turn on collapse."
+    },
+    {
+      "name": "--sg-duration-slow",
+      "path": "duration.slow",
+      "desc": "Toasts and dialogs in and out."
+    },
+    {
+      "name": "--sg-duration-flash",
+      "path": "duration.flash",
+      "desc": "Accent wash that marks where a map click landed."
+    },
+    {
+      "name": "--sg-duration-pulse",
+      "path": "duration.pulse",
+      "desc": "One cycle of the running dots and of a connecting dot."
+    },
+    {
+      "name": "--sg-duration-spinner-frame",
+      "path": "duration.spinnerFrame",
+      "desc": "Braille spinner frame."
+    },
+    {
+      "name": "--sg-duration-tooltip-delay",
+      "path": "duration.tooltipDelay",
+      "desc": ""
+    },
+    {
+      "name": "--sg-duration-caret-blink",
+      "path": "duration.caretBlink",
+      "desc": ""
+    },
+    {
+      "name": "--sg-duration-toast-min",
+      "path": "duration.toastMin",
+      "desc": "How long a toast stays. Overview 3200."
+    },
+    {
+      "name": "--sg-easing-standard",
+      "path": "easing.standard",
+      "desc": "Enter."
+    },
+    {
+      "name": "--sg-easing-exit",
+      "path": "easing.exit",
+      "desc": "Exit."
+    },
+    {
+      "name": "--sg-easing-settle",
+      "path": "easing.settle",
+      "desc": "Wash that eases out and rests."
+    },
+    {
+      "name": "--sg-easing-linear",
+      "path": "easing.linear",
+      "desc": ""
+    }
+  ]
+}

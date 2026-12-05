@@ -1,0 +1,11 @@
+import { Meta, Markdown, Story } from '@storybook/addon-docs/blocks';
+import * as Showcase from './Showcase.stories.js';
+import reference from '../docs/reference/README.md?raw';
+
+<Meta title="Introduction" />
+
+<Story of={Showcase.Hero} />
+
+<Story of={Showcase.Principles} />
+
+<Markdown>{reference}</Markdown>
