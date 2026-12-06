@@ -1,18 +1,24 @@
 # Card
 
-A quiet bordered block with a lead column: an index, a title, a body, then actions.
+A quiet raised block: a head with a title and a short fact at its end, a sentence of body, then actions at the end.
 
 ## When to use
 
-- A numbered decision or step that needs a sentence of context.
+- A standalone item with a sentence of context and at most two actions: a finished job, a warning to read, a step.
+- Not for rows of a list: use a list row or a grouped list.
 
 ## What you provide
 
-- `<div class="sg-card">` with `__index`, `__title`, `__body` (an optional `__label` first) and `__actions`.
+- `<article class="sg-card">` holding:
+  - `__head` with `__title` and an optional `__meta` (an age, a count, a percentage);
+  - `__body`, a `<p>`;
+  - optionally `__actions`: plain buttons first, the `.sg-btn--primary` last, so the primary sits at the end.
 
 ## Anatomy
 
-- Grid of a `sg-size-icon-lg` lead column and the content, hairline `sg-border-subtle`, `sg-radius-lg`, flat.
+- `sg-surface-raised`, hairline `sg-border-subtle`, `sg-radius-lg`, flat. Padding `sg-space-12` × `sg-space-14`.
+- Title `body-strong`; meta `meta` in `sg-text-subtle`, tabular, on the title's baseline. Body `body-small` in
+  `sg-text-secondary`. Actions align to the end, `sg-space-12` below the body.
 
 ## Do and don't
 

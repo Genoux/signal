@@ -541,17 +541,8 @@
 }
 .sg-attn--err { background: var(--sg-status-err-bg); border-color: var(--sg-status-err-border); }
 .sg-attn--err .sg-attn__status { color: var(--sg-status-err-fg); }
+.sg-attn__head { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: var(--sg-space-2) var(--sg-space-12); }
 .sg-attn__title { font: var(--sg-type-title); text-wrap: balance; }
-.sg-attn__meta { font: var(--sg-type-meta); color: var(--sg-text-subtle); }
-.sg-attn__status {
-  display: flex;
-  align-items: baseline;
-  gap: var(--sg-space-6);
-  font: var(--sg-type-control);
-  color: var(--sg-status-wait-fg);
-}
-.sg-attn__status > svg { align-self: center; }
-.sg-attn__status > span { flex: 1; min-width: 0; }
 .sg-attn__age {
   font: var(--sg-type-meta);
   font-style: normal;
@@ -559,10 +550,28 @@
   color: var(--sg-text-subtle);
   white-space: nowrap;
 }
-.sg-attn__cmd { font: var(--sg-type-code); color: var(--sg-text-primary); overflow-wrap: anywhere; }
+.sg-attn__status {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: baseline;
+  gap: var(--sg-space-6);
+  font: var(--sg-type-control);
+  color: var(--sg-status-wait-fg);
+}
+.sg-attn__status > svg { flex: none; align-self: center; }
+.sg-attn__meta { min-width: 0; overflow: hidden; font: var(--sg-type-meta); color: var(--sg-text-subtle); text-overflow: ellipsis; white-space: nowrap; }
+.sg-attn__meta::before { content: "·"; margin-inline: var(--sg-space-2) var(--sg-space-6); }
+.sg-attn__cmd {
+  padding: var(--sg-space-8) var(--sg-space-10);
+  font: var(--sg-type-code);
+  color: var(--sg-text-primary);
+  background: var(--sg-surface-sunken);
+  border-radius: var(--sg-radius-md);
+  overflow-wrap: anywhere;
+}
 .sg-attn__question { font: var(--sg-type-body); }
-.sg-attn__where { margin-top: var(--sg-space-2); font: var(--sg-type-meta); color: var(--sg-text-subtle); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.sg-attn__actions { display: flex; flex-wrap: wrap; gap: var(--sg-space-6); margin-top: var(--sg-space-10); }
+.sg-attn__where { font: var(--sg-type-meta); color: var(--sg-text-secondary); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sg-attn__actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--sg-space-6); }
 /* The "$" before a command: the one place faint text is allowed. */
 .sg-prompt { font-style: normal; color: var(--sg-text-disabled); }
 

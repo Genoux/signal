@@ -8,38 +8,31 @@ export default {
   parameters: docsFrom(readme),
 };
 
+const card = ({ title, meta, body, secondary, primary }) => `
+<article class="sg-card">
+  <div class="sg-card__head"><span class="sg-card__title">${escapeHtml(title)}</span>${meta ? `<span class="sg-card__meta">${escapeHtml(meta)}</span>` : ''}</div>
+  <p class="sg-card__body">${escapeHtml(body)}</p>
+  ${secondary || primary ? `<div class="sg-card__actions">${secondary ? `<button class="sg-btn" type="button">${escapeHtml(secondary)}</button>` : ''}${primary ? `<button class="sg-btn sg-btn--primary" type="button">${escapeHtml(primary)}</button>` : ''}</div>` : ''}
+</article>`;
+
 export const Examples = {
   render: () => `
-<div class="stage raised">
-<div class="sg-card">
-  <span class="sg-card__index">1</span><span class="sg-card__title">Approve the migration</span>
-  <span class="sg-card__body"><span class="sg-card__label">atlas</span>It needs your decision before it can continue.</span>
-  <div class="sg-card__actions"><button class="sg-btn" type="button">open</button></div>
-</div>
+<div class="stage col rail">
+${card({ title: 'Weekly backup', meta: '2h ago', body: 'Saved 1,284 files to the archive drive. The next run is on Monday.', secondary: 'view log', primary: 'open archive' })}
+${card({ title: 'Storage almost full', meta: '92%', body: 'Old exports take most of the space.' })}
 </div>
 `,
 };
 
 export const Playground = {
-  args: {
-    index: '1',
-    title: 'Approve the migration',
-    label: 'notes',
-    body: 'It needs your decision before it can continue.',
-    action: 'open',
-  },
+  args: { title: 'Weekly backup', meta: '2h ago', body: 'Saved 1,284 files to the archive drive.', secondary: 'view log', primary: 'open archive' },
   argTypes: {
-    index: { control: 'text', description: 'The lead column: the step number.' },
-    label: { control: 'text', description: 'A short label before the body; empty for none.' },
-    action: { control: 'text', description: 'The button label; empty for no actions.' },
+    meta: { control: 'text', description: 'A short fact at the head’s end (an age, a count); empty for none.' },
+    secondary: { control: 'text', description: 'A plain button; empty for none.' },
+    primary: { control: 'text', description: 'The primary button, last; empty for none.' },
   },
-  render: ({ index, title, label, body, action }) => `
-<div class="stage raised">
-<div class="sg-card">
-  <span class="sg-card__index">${escapeHtml(index)}</span><span class="sg-card__title">${escapeHtml(title)}</span>
-  <span class="sg-card__body">${label ? `<span class="sg-card__label">${escapeHtml(label)}</span>` : ''}${escapeHtml(body)}</span>
-  ${action ? `<div class="sg-card__actions"><button class="sg-btn" type="button">${escapeHtml(action)}</button></div>` : ''}
-</div>
+  render: (args) => `
+<div class="stage col rail">${card(args)}
 </div>
 `,
 };
