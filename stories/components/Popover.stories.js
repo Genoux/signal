@@ -9,56 +9,66 @@ export default {
   parameters: docsFrom(readme),
 };
 
+const chevron = '<svg class="sg-icon" viewBox="0 0 12 12" aria-hidden="true"><path d="m3 4.5 3 3 3-3" fill="none" stroke="currentColor"/></svg>';
+const legendRows = [
+  ['run', 'running'],
+  ['wait', 'needs you'],
+  ['done', 'done'],
+  ['err', 'failed'],
+];
+
+const legend = (title) => `
+<div class="sg-popover" data-side="bottom" role="dialog" aria-label="${escapeHtml(title)}">
+  <div class="sg-popover__title">${escapeHtml(title)}</div>
+  ${legendRows.map(([tone, word]) => `<div class="sg-popover__legend">${statusGlyph(tone)}${word}</div>`).join('')}
+</div>`;
+
+const panel = (title, text) => `
+<aside class="sg-popover sg-popover--panel" aria-label="Details">
+  <section class="sg-popover__section"><div class="sg-popover__title">${escapeHtml(title)}</div><p class="sg-lead">${escapeHtml(text)}</p></section>
+  <section class="sg-popover__section"><div class="sg-popover__title">history · 2</div><p class="sg-lead">Moved the pricing table above the fold.</p></section>
+</aside>`;
+
+const trigger = (label) => `<button class="sg-btn" type="button" aria-expanded="true">${escapeHtml(label)}${chevron}</button>`;
+
 export const Examples = {
   render: () => `
-<div class="stage raised">
-<div class="sg-popover">
-  <div class="sg-popover__title">needs you · 2</div>
-  <div class="sg-row sg-row--menu" tabindex="0">
-    <svg class="sg-icon sg-tone-wait" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1 11 6 6 11 1 6Z" fill="currentColor"/></svg>
-    <span class="sg-row__title">Fix sync conflict</span><span class="sg-row__age">18m</span>
-    <span class="sg-row__meta">assistant · laptop:atlas</span>
-  </div>
-  <div class="sg-popover__rule"></div>
-  <div class="sg-popover__legend"><svg class="sg-icon sg-tone-wait" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1 11 6 6 11 1 6Z" fill="currentColor"/></svg>needs you</div>
-  <div class="sg-popover__keys"><kbd>Tab</kbd><span>next waiting</span><kbd>Enter</kbd><span>open it</span></div>
-</div>
-<aside class="sg-popover sg-popover--panel" aria-label="Project">
-  <section class="sg-popover__section"><div class="sg-popover__title">summary</div><p class="sg-lead">Moving the finder onto the palette. Dropdowns and forms are next.</p></section>
-  <section class="sg-popover__section"><div class="sg-popover__title">journey · 2</div><p class="sg-lead">Rendered the finder with the palette parts.</p></section>
-</aside>
+<div class="stage raised stage--top">
+  <span class="anchored">${trigger('status')}${legend('what the glyphs mean')}</span>
+  ${panel('summary', 'Rewriting the landing page copy. The pricing section is next.')}
 </div>
 `,
 };
 
-
-const listPopover = ({ title, text, legend, keys }) => `
-<div class="sg-popover">
-  <div class="sg-popover__title">${escapeHtml(title)}</div>
-  <div class="sg-row sg-row--menu" tabindex="0">
-    ${statusGlyph('wait')}
-    <span class="sg-row__title">${escapeHtml(text)}</span><span class="sg-row__age">18m</span>
-  </div>
-  ${legend || keys ? '<div class="sg-popover__rule"></div>' : ''}
-  ${legend ? `<div class="sg-popover__legend">${statusGlyph('wait')}needs you</div>` : ''}
-  ${keys ? '<div class="sg-popover__keys"><kbd>Tab</kbd><span>next waiting</span><kbd>Enter</kbd><span>open it</span></div>' : ''}
-</div>`;
-
-const panelPopover = ({ title, text }) => `
-<aside class="sg-popover sg-popover--panel" aria-label="${escapeHtml(title)}">
-  <section class="sg-popover__section"><div class="sg-popover__title">${escapeHtml(title)}</div><p class="sg-lead">${escapeHtml(text)}</p></section>
-</aside>`;
+export const WithKeys = {
+  name: 'List with keys',
+  render: () => `
+<div class="stage raised">
+<div class="sg-popover" role="dialog" aria-label="Keys">
+  <div class="sg-popover__title">recent</div>
+  <div class="sg-row sg-row--menu" tabindex="0">${statusGlyph('done')}<span class="sg-row__title">Quarterly report</span><span class="sg-row__age">2h</span></div>
+  <div class="sg-popover__rule"></div>
+  <div class="sg-popover__keys"><kbd>Tab</kbd><span>next item</span><kbd>Enter</kbd><span>open it</span></div>
+  <div class="sg-popover__rule"></div>
+  <div class="sg-popover__legend">${statusGlyph('wait')}needs you</div>
+</div>
+</div>
+`,
+};
 
 export const Playground = {
-  args: { variant: 'default', title: 'needs you · 1', text: 'Fix the sync conflict', legend: true, keys: true },
+  args: { variant: 'default', side: 'bottom', title: 'what the glyphs mean', text: 'Rewriting the landing page copy.' },
   argTypes: {
     variant: { control: 'inline-radio', options: ['default', 'panel'], description: '`panel` (`--panel`) is a tall side panel of sections.' },
-    text: { control: 'text', description: 'The row’s title, or the panel section’s sentence.' },
-    legend: { description: 'A glyph legend after a rule.', if: { arg: 'variant', eq: 'default' } },
-    keys: { description: 'The keys that work, after a rule.', if: { arg: 'variant', eq: 'default' } },
+    side: { control: 'inline-radio', options: ['bottom', 'none'], description: '`data-side`: the arrow toward its control.', if: { arg: 'variant', eq: 'default' } },
+    text: { control: 'text', description: 'The panel section’s sentence.', if: { arg: 'variant', eq: 'panel' } },
   },
-  render: (args) => `
-<div class="stage raised">${args.variant === 'panel' ? panelPopover(args) : listPopover(args)}
+  render: ({ variant, side, title, text }) => `
+<div class="stage raised">${
+    variant === 'panel'
+      ? panel(title, text)
+      : `<span class="anchored">${trigger('status')}${legend(title).replace(' data-side="bottom"', side === 'none' ? '' : ' data-side="bottom"')}</span>`
+  }
 </div>
 `,
 };

@@ -27,3 +27,10 @@
 .pop-stage { display: grid; gap: var(--sg-space-12); justify-items: start; }
 .size-note { font: var(--sg-type-meta); color: var(--sg-text-subtle); }
 .toast-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sg-space-12); }
+/* A float beside its anchor, as an app would place it: the arrow's half-length plus a hairline of air between them. */
+.anchored { display: inline-flex; flex-direction: column; align-items: center; gap: calc(var(--sg-space-4) + var(--sg-space-2)); }
+.anchored.anchored--row { flex-direction: row; }
+.anchored.anchored--start { align-items: flex-start; }
+/* One line of a specimen sheet: a set of variants that belong together. */
+.stage-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sg-space-10); }
+.stage.stage--top { align-items: flex-start; }

@@ -877,18 +877,26 @@
 }
 
 /* ------------------------------------------------------------------ tooltip
-   Floats, so it may cast a shadow. Positioning is the app's job. */
+   A short label for the control under the pointer: one line, the lightest surface, an arrow toward its anchor.
+   A tooltip with a __title is the rich kind (a map item, a truncated row) and takes a roomier inset. Floats, so it
+   casts a shadow. Positioning is the app's job. */
 .sg-tooltip {
   width: max-content;
   max-width: var(--sg-size-tooltip-max-w);
-  padding: var(--sg-space-8) var(--sg-space-12);
+  padding: var(--sg-space-4) var(--sg-space-8);
+  font: var(--sg-type-body-small);
   color: var(--sg-text-primary);
-  background: var(--sg-surface-overlay);
+  background: var(--sg-surface-tooltip);
   border: var(--sg-border-width-hairline) solid var(--sg-border-default);
   border-radius: var(--sg-radius-md);
   box-shadow: var(--sg-shadow-tooltip);
   z-index: var(--sg-z-tooltip);
 }
+/* A plain tip is one line at the small control height, so a keycap inside never makes it taller than a tip without. */
+.sg-tooltip:not(:has(.sg-tooltip__title)) { display: flex; align-items: center; min-height: var(--sg-size-control-sm); padding-block: var(--sg-space-2); }
+.sg-tooltip:has(.sg-tooltip__title) { padding: var(--sg-space-8) var(--sg-space-12); }
+.sg-tooltip > .sg-kbd { margin-block: calc(-1 * var(--sg-space-2)); margin-inline-start: var(--sg-space-8); }
+.sg-tooltip :is(.sg-tooltip__kicker, .sg-tooltip__title, .sg-tooltip__code) { display: block; }
 .sg-tooltip__kicker { font: var(--sg-type-meta); color: var(--sg-text-subtle); }
 .sg-tooltip__title { font: var(--sg-type-body-strong); }
 .sg-tooltip__kicker + .sg-tooltip__title { margin-top: var(--sg-space-2); }
@@ -901,6 +909,32 @@
   color: var(--sg-text-secondary);
 }
 .sg-tooltip__code { margin-top: var(--sg-space-8); font: var(--sg-type-control); color: var(--sg-text-primary); }
+
+/* ------------------------------------------------------------------ arrow
+   data-side on a tooltip or popover names the side of its anchor it sits on and draws an arrow back toward it,
+   centred unless the app sets --sg-arrow-at (the anchor's centre along that edge, as a positioning library reports
+   it). The arrow is a bordered square, half clipped away, sunk one hairline so it covers the float's own border. */
+:is(.sg-tooltip, .sg-popover)[data-side] { position: relative; --sg-arrow: var(--sg-space-8); }
+:is(.sg-tooltip, .sg-popover)[data-side]::before {
+  content: "";
+  position: absolute;
+  width: var(--sg-arrow);
+  height: var(--sg-arrow);
+  background: inherit;
+  border: inherit;
+  border-radius: 0 0 var(--sg-radius-hair) 0;
+  clip-path: polygon(100% 0, 100% 100%, 0 100%);
+}
+:is(.sg-tooltip, .sg-popover):is([data-side="top"], [data-side="bottom"])::before {
+  inset-inline-start: calc(var(--sg-arrow-at, 50%) - var(--sg-arrow) / 2);
+}
+:is(.sg-tooltip, .sg-popover):is([data-side="start"], [data-side="end"])::before {
+  top: calc(var(--sg-arrow-at, 50%) - var(--sg-arrow) / 2);
+}
+:is(.sg-tooltip, .sg-popover)[data-side="top"]::before { bottom: calc(var(--sg-arrow) / -2 + var(--sg-border-width-hairline)); rotate: 45deg; }
+:is(.sg-tooltip, .sg-popover)[data-side="bottom"]::before { top: calc(var(--sg-arrow) / -2 + var(--sg-border-width-hairline)); rotate: 225deg; }
+:is(.sg-tooltip, .sg-popover)[data-side="start"]::before { inset-inline-end: calc(var(--sg-arrow) / -2 + var(--sg-border-width-hairline)); rotate: -45deg; }
+:is(.sg-tooltip, .sg-popover)[data-side="end"]::before { inset-inline-start: calc(var(--sg-arrow) / -2 + var(--sg-border-width-hairline)); rotate: 135deg; }
 
 /* ------------------------------------------------------------------ toast
    Confirms what you just did. 220ms in and out; the app hides it after duration.toastMin. */
@@ -1498,11 +1532,19 @@
   border: var(--sg-border-width-hairline) solid var(--sg-border-subtle);
   border-radius: var(--sg-radius-lg);
 }
-.sg-card__index { font: var(--sg-type-control); color: var(--sg-status-wait-fg); }
-.sg-card__title { font: var(--sg-type-body-strong); }
-.sg-card__body { grid-column: 2; font: var(--sg-type-body-small); color: var(--sg-text-secondary); }
-.sg-card__label { margin-right: var(--sg-space-4); font: var(--sg-type-meta); color: var(--sg-text-subtle); }
-.sg-card__actions { grid-column: 2; display: flex; flex-wrap: wrap; gap: var(--sg-space-6); margin-top: var(--sg-space-10); }
+.sg-card__head { display: flex; align-items: baseline; gap: var(--sg-space-12); min-width: 0; }
+.sg-card__title { flex: 1; min-width: 0; font: var(--sg-type-body-strong); color: var(--sg-text-primary); }
+.sg-card__meta { flex: none; font: var(--sg-type-meta); font-variant-numeric: tabular-nums; color: var(--sg-text-subtle); }
+.sg-card__body { margin: 0; font: var(--sg-type-body-small); color: var(--sg-text-secondary); }
+.sg-card__actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--sg-space-6); margin-top: var(--sg-space-6); }
+
+/* ------------------------------------------------------------------ floats
+   A float's own edge and shadow lift it, so a divider inside one takes a hairline between subtle and default, or it
+   reads fainter than the float's border. A lighter overlay surface was tried and dropped: hover washes and the danger
+   tint on it fell under 4.5:1. */
+:where(.sg-popover, .sg-menu, .sg-dialog, .sg-palette, .sg-listbox) {
+  --sg-border-subtle: color-mix(in srgb, var(--sg-border-default) 70%, var(--sg-surface-overlay));
+}
 
 /* ------------------------------------------------------------------ popover
    Menus and legends. Floats, so it casts a shadow. Positioning is the app's job. */
@@ -1556,6 +1598,7 @@
 .sg-popover__section { padding: var(--sg-space-12) var(--sg-space-16); }
 .sg-popover__section + .sg-popover__section { border-top: var(--sg-border-width-hairline) solid var(--sg-border-subtle); }
 .sg-popover__section > .sg-popover__title { margin: 0 0 var(--sg-space-8); }
+.sg-popover__section > :last-child { margin-bottom: 0; }
 
 /* ------------------------------------------------------------------ menu
    A popover of actions (right-click, ⋯): an icon and a verb per row, no title, no description. Groups are split by
