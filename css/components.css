@@ -11,10 +11,10 @@
    Top padding of twice the offset moves flex-centred content down by the offset. Glyphs drawn to their own box take
    it back with an equal negative margin; keycaps do not, so their letters share the label's baseline. These controls
    therefore set only their inline padding. */
-:where(.sg-btn, .sg-chip, .sg-tab, .sg-tag, .sg-segmented > button, .sg-segmented > output, .sg-status-item, .sg-callout, .sg-edge-marker) {
+:where(.sg-btn, .sg-chip, .sg-tab, .sg-tag, .sg-segmented > button, .sg-segmented > output, .sg-status-item, .sg-callout) {
   padding-block: calc(2 * var(--sg-font-optical-offset-mono)) 0;
 }
-:where(.sg-btn, .sg-chip, .sg-tab, .sg-tag, .sg-segmented > button, .sg-segmented > output, .sg-status-item, .sg-callout, .sg-edge-marker) > :is(svg, .sg-switch, .sg-dot, .sg-badge),
+:where(.sg-btn, .sg-chip, .sg-tab, .sg-tag, .sg-segmented > button, .sg-segmented > output, .sg-status-item, .sg-callout) > :is(svg, .sg-switch, .sg-dot, .sg-badge),
 :where(.sg-status-host)::before {
   margin-top: calc(-2 * var(--sg-font-optical-offset-mono));
 }
@@ -1292,7 +1292,7 @@
 .sg-banner--err { --sg-banner-fill: var(--sg-status-err-bg); --sg-banner-edge: var(--sg-status-err-border); --sg-banner-glyph: var(--sg-status-err-fg); }
 .sg-banner--done { --sg-banner-fill: var(--sg-status-done-bg); --sg-banner-edge: var(--sg-status-done-border); --sg-banner-glyph: var(--sg-status-done-fg); }
 /* Floating: one line over the page, saying what is wrong and the way forward. It sizes to its words up to
-   size.bannerW, then truncates; the full note belongs in its title attribute. Place it with a bottom-centre HUD slot.
+   size.bannerW, then truncates; the full note belongs in its title attribute. The app positions it over its canvas.
    A tone's fill is translucent, so it is laid over the overlay surface rather than letting the canvas show through. */
 .sg-banner--float {
   width: max-content;
@@ -1387,9 +1387,15 @@
 /* ------------------------------------------------------------------ activity
    Long work that runs on its own (indexing, a shoot): what it is, how long it has run, what it touches now, and
    optionally a progress bar and its steps. Quiet enough to ignore, live enough to glance at. Flat, so it fits a sidebar
-   row or a panel; add .sg-hud to float it. It ends done (the check glyph, the clock stopped) or --err, which tints
+   row or a panel; --float lifts it over a canvas. It ends done (the check glyph, the clock stopped) or --err, which tints
    the line under the head and lets it wrap, since that line is now the reason. */
 .sg-activity { display: grid; gap: var(--sg-space-6); min-width: 0; padding: var(--sg-space-10) var(--sg-space-12); }
+.sg-activity--float {
+  background: var(--sg-surface-overlay);
+  border: var(--sg-border-width-hairline) solid var(--sg-border-default);
+  border-radius: var(--sg-radius-lg);
+  box-shadow: var(--sg-shadow-popover);
+}
 .sg-activity__head { display: flex; align-items: center; gap: var(--sg-space-8); min-width: 0; }
 .sg-activity__head > .sg-icon { flex: none; }
 .sg-activity__title { flex: 1; min-width: 0; overflow: hidden; font: var(--sg-type-control); color: var(--sg-text-primary); text-overflow: ellipsis; white-space: nowrap; }
@@ -1719,69 +1725,3 @@
   border-top: var(--sg-border-width-hairline) solid var(--sg-border-subtle);
 }
 .sg-palette__footer > span { display: inline-flex; align-items: center; gap: var(--sg-space-6); }
-
-/* ------------------------------------------------------------------ hud
-   Controls floating over a canvas (a map, a board). The canvas is the positioned box; a slot pins its content to a
-   corner or the top centre, size.insetHud from the edges, or to the bottom centre at size.insetDock, where a banner or
-   a toast floats. Centred slots use margins, not translate (see the dialog). .sg-hud is the floating surface. */
-.sg-hud {
-  background: var(--sg-surface-overlay);
-  border: var(--sg-border-width-hairline) solid var(--sg-border-default);
-  border-radius: var(--sg-radius-lg);
-  box-shadow: var(--sg-shadow-popover);
-}
-.sg-hud-slot { position: absolute; z-index: var(--sg-z-sticky); display: flex; align-items: flex-start; gap: var(--sg-space-8); }
-.sg-hud-slot:empty { display: none; }
-.sg-hud-slot--top-start { top: var(--sg-size-inset-hud); inset-inline-start: var(--sg-size-inset-hud); }
-.sg-hud-slot--top-end { top: var(--sg-size-inset-hud); inset-inline-end: var(--sg-size-inset-hud); }
-.sg-hud-slot--bottom-start { bottom: var(--sg-size-inset-hud); inset-inline-start: var(--sg-size-inset-hud); align-items: flex-end; }
-.sg-hud-slot--bottom-end { bottom: var(--sg-size-inset-hud); inset-inline-end: var(--sg-size-inset-hud); align-items: flex-end; }
-.sg-hud-slot:is(.sg-hud-slot--top-center, .sg-hud-slot--bottom-center) { inset-inline: 0; width: max-content; margin-inline: auto; justify-content: center; }
-.sg-hud-slot--top-center { top: var(--sg-size-inset-hud); max-width: calc(100% - 2 * var(--sg-size-inset-hud)); }
-.sg-hud-slot--bottom-center { bottom: var(--sg-size-inset-dock); max-width: calc(100% - 2 * var(--sg-size-inset-dock)); align-items: flex-end; }
-
-/* ------------------------------------------------------------------ Overview map HUD
-   Needs signal.css and extensions/overview.css. Other apps leave these classes out. */
-.sg-minimap {
-  width: var(--sg-overview-layout-minimap-w);
-  overflow: hidden;
-  background: var(--sg-overview-hud-minimap);
-  border: var(--sg-border-width-hairline) solid var(--sg-border-default);
-  border-radius: var(--sg-radius-md);
-}
-.sg-minimap > canvas { display: block; width: var(--sg-overview-layout-minimap-w); height: var(--sg-overview-layout-minimap-h); cursor: crosshair; }
-.sg-minimap__head {
-  display: flex;
-  justify-content: space-between;
-  gap: var(--sg-space-8);
-  padding: calc(var(--sg-space-2) + var(--sg-border-width-hairline)) var(--sg-space-8);
-  font: var(--sg-type-meta);
-  color: var(--sg-text-subtle);
-  border-bottom: var(--sg-border-width-hairline) solid var(--sg-border-subtle);
-}
-.sg-minimap__head > span { white-space: nowrap; }
-@media (max-width: 860px) {
-  .sg-minimap { width: var(--sg-overview-layout-minimap-stacked-w); }
-  .sg-minimap > canvas { width: var(--sg-overview-layout-minimap-stacked-w); height: var(--sg-overview-layout-minimap-stacked-h); }
-  .sg-minimap__head > span:first-child { display: none; }
-}
-.sg-edge-marker {
-  position: absolute;
-  display: inline-flex;
-  align-items: center;
-  gap: var(--sg-space-6);
-  height: var(--sg-overview-layout-edge-marker);
-  padding-inline: var(--sg-space-6) var(--sg-space-8);
-  font: var(--sg-type-meta);
-  white-space: nowrap;
-  background: var(--sg-surface-raised);
-  border: var(--sg-border-width-hairline) solid var(--sg-status-wait-border);
-  border-radius: var(--sg-radius-md);
-  transform: translate(-50%, -50%);
-}
-.sg-edge-marker:hover { background: var(--sg-overview-wait-wash-hover); }
-.sg-edge-marker > span { color: var(--sg-status-wait-fg); }
-.sg-edge-marker > svg { width: var(--sg-space-10); height: var(--sg-space-10); }
-.sg-edge-marker--err { border-color: var(--sg-status-err-border); }
-.sg-edge-marker--err > span { color: var(--sg-status-err-fg); }
-.sg-edge-marker--err:hover { background: var(--sg-status-err-bg); }

@@ -58,7 +58,6 @@ The principles, voice, tokens, naming and how to use Signal in an app are in
 | `.sg-progress` (on `<progress>`) | Progress in the running colour; still when indeterminate. |
 | `.sg-visually-hidden` | Read by screen readers, not drawn. |
 | `.sg-flash` | Accent wash for where a click landed. |
-| `.sg-minimap`, `.sg-edge-marker` | Overview map HUD. Need `extensions/overview.css`. |
 | `.sg-statusbar`, `__keys`, `__spacer`, `.sg-status-item--{brand,wait,done,err,idle}`, `.sg-status-host` | Status bar; items are 22px buttons that open a popover. |
 | `.sg-tooltip` and `__kicker`, `__title`, `__meta`, `__code` | Tooltip (the app positions it). |
 | `.sg-toast`, `.is-hidden` | Toast. The app removes it after `--sg-duration-toast-min`. |

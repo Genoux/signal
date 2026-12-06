@@ -925,16 +925,6 @@
       "desc": "A panel: a tall popover pinned to a pane's edge."
     },
     {
-      "name": "--sg-size-inset-hud",
-      "path": "size.insetHud",
-      "desc": "How far a HUD sits from its canvas edges, at a corner or the top centre."
-    },
-    {
-      "name": "--sg-size-inset-dock",
-      "path": "size.insetDock",
-      "desc": "How far a bottom-centre float (a banner, a toast) sits from the bottom edge: at the HUD inset it looks crowded."
-    },
-    {
       "name": "--sg-size-banner-w",
       "path": "size.bannerW",
       "desc": "Widest a floating banner grows before its words truncate."

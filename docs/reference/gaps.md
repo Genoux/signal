@@ -12,7 +12,7 @@ Read this before relying on Fog or on anything marked pending.
 - **The focus-ring radius is not applied globally.** DESIGN.md records a 3px focus-ring radius, which the prototype applied to every focused element. That would reshape the components, so the focus ring follows each element's own radius.
 - **The segmented group has no selected-cell state.** Overview's zoom group only shows a value. A selected state was not invented.
 - **Components that are not in core:**
-  - Overview-only, not requested: edge marker, minimap, readout, brief item, live-demo switch. Their tokens are in the Overview extension where they exist.
+  - Overview-only, kept in Overview: edge marker, minimap, readout, brief item, live-demo switch, map HUD. Their tokens are in the Overview extension where they exist.
   - The command palette is not built. Its size, shadow and z tokens exist ahead of the component.
 - **The running glyph animates.** Overview lights the six dots in turn over 1200ms (`.sg-icon.sg-tone-run`), static under reduced motion.
 - **Fonts are not bundled.** Apps load JetBrains Mono and Instrument Sans themselves.
