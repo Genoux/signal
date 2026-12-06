@@ -9,36 +9,60 @@ export default {
   parameters: docsFrom(readme),
 };
 
+const copyIcon =
+  '<svg class="sg-icon" viewBox="0 0 12 12" aria-hidden="true"><rect x="3.5" y="3.5" width="6" height="6" rx="1" fill="none" stroke="currentColor"/><path d="M2.5 7.5v-5h5" fill="none" stroke="currentColor"/></svg>';
+
 export const Examples = {
   render: () => `
-<div class="stage">
-<div class="sg-tooltip">
-  <div class="sg-tooltip__kicker">atlas</div>
-  <div class="sg-tooltip__title">Fix sync conflict on reconnect</div>
-  <div class="sg-tooltip__meta"><svg class="sg-icon sg-tone-wait" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1 11 6 6 11 1 6Z" fill="currentColor"/></svg>needs you · 18m · assistant on laptop</div>
-  <div class="sg-tooltip__code">$ pnpm db:migrate</div>
-</div>
+<div class="stage stage--top">
+  <span class="anchored">
+    <span class="sg-tooltip" role="tooltip" data-side="top">Copy the path</span>
+    <button class="sg-icon-btn sg-icon-btn--bordered" type="button" aria-label="Copy the path">${copyIcon}</button>
+  </span>
+  <span class="anchored">
+    <span class="sg-tooltip" role="tooltip" data-side="top">Save<kbd class="sg-kbd">Ctrl S</kbd></span>
+    <button class="sg-btn" type="button">save</button>
+  </span>
+  <span class="anchored anchored--row">
+    <button class="sg-btn" type="button">report.pdf</button>
+    <span class="sg-tooltip" role="tooltip" data-side="end">
+      <span class="sg-tooltip__kicker">documents</span>
+      <span class="sg-tooltip__title">Quarterly report</span>
+      <span class="sg-tooltip__meta">${statusGlyph('done')}done · edited 2h ago</span>
+      <span class="sg-tooltip__code">~/documents/report-q3.pdf</span>
+    </span>
+  </span>
 </div>
 `,
 };
 
-
 export const Playground = {
-  args: { kicker: 'notes', title: 'Fix the sync conflict on reconnect', tone: 'wait', meta: 'needs you · 18m · assistant', code: '$ npm run migrate' },
+  args: { label: 'Copy the path', side: 'top', keycap: '', title: '', kicker: '', tone: 'done', meta: 'done · edited 2h ago', code: '' },
   argTypes: {
-    kicker: { control: 'text', description: 'A line above the title, such as the project; empty for none.' },
-    tone: { control: 'inline-radio', options: ['run', 'wait', 'done', 'err', 'idle'], description: 'The status glyph on the meta line.' },
-    meta: { control: 'text', description: 'Repeats the status word beside the glyph.' },
-    code: { control: 'text', description: 'A command; empty for none.' },
+    label: { control: 'text', description: 'The one-line tip. Ignored when the tooltip has a title.' },
+    side: { control: 'inline-radio', options: ['top', 'bottom', 'start', 'end', 'none'], description: '`data-side`: where it sits against its anchor; draws the arrow.' },
+    keycap: { control: 'text', description: 'A shortcut after the label; empty for none.' },
+    title: { control: 'text', description: 'A title makes it the rich kind; empty for a plain tip.' },
+    kicker: { control: 'text', description: 'A line above the title; empty for none.', if: { arg: 'title', truthy: true } },
+    tone: { control: 'inline-radio', options: ['run', 'wait', 'done', 'err', 'idle'], description: 'The status glyph on the meta line.', if: { arg: 'title', truthy: true } },
+    meta: { control: 'text', description: 'Repeats the status word beside the glyph.', if: { arg: 'title', truthy: true } },
+    code: { control: 'text', description: 'A command; empty for none.', if: { arg: 'title', truthy: true } },
   },
-  render: ({ kicker, title, tone, meta, code }) => `
+  render: ({ label, side, keycap, title, kicker, tone, meta, code }) => {
+    const content = title
+      ? `${kicker ? `<span class="sg-tooltip__kicker">${escapeHtml(kicker)}</span>` : ''}
+      <span class="sg-tooltip__title">${escapeHtml(title)}</span>
+      <span class="sg-tooltip__meta">${statusGlyph(tone)}${escapeHtml(meta)}</span>
+      ${code ? `<span class="sg-tooltip__code">${escapeHtml(code)}</span>` : ''}`
+      : `${escapeHtml(label)}${keycap ? `<kbd class="sg-kbd">${escapeHtml(keycap)}</kbd>` : ''}`;
+    const tip = `<span class="sg-tooltip" role="tooltip"${side === 'none' ? '' : ` data-side="${side}"`}>${content}</span>`;
+    const anchor = '<button class="sg-btn" type="button">anchor</button>';
+    const row = side === 'start' || side === 'end';
+    const before = side === 'top' || side === 'start';
+    return `
 <div class="stage">
-<div class="sg-tooltip">
-  ${kicker ? `<div class="sg-tooltip__kicker">${escapeHtml(kicker)}</div>` : ''}
-  <div class="sg-tooltip__title">${escapeHtml(title)}</div>
-  <div class="sg-tooltip__meta">${statusGlyph(tone)}${escapeHtml(meta)}</div>
-  ${code ? `<div class="sg-tooltip__code">${escapeHtml(code)}</div>` : ''}
+  <span class="anchored${row ? ' anchored--row' : ''}">${before ? tip + anchor : anchor + tip}</span>
 </div>
-</div>
-`,
+`;
+  },
 };

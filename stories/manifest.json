@@ -10,7 +10,7 @@
     {
       "name": "--sg-base-panel",
       "path": "color.base.panel",
-      "desc": "Rails, panels, tooltips, toasts.",
+      "desc": "Rails, panels, menus, popovers, toasts.",
       "group": "base",
       "alias": null
     },
@@ -39,6 +39,13 @@
       "name": "--sg-base-sel",
       "path": "color.base.sel",
       "desc": "Selected row fill.",
+      "group": "base",
+      "alias": null
+    },
+    {
+      "name": "--sg-base-tip",
+      "path": "color.base.tip",
+      "desc": "Tooltips: the lightest surface, so a tip stands apart from the float it may sit on.",
       "group": "base",
       "alias": null
     },
@@ -122,9 +129,16 @@
     {
       "name": "--sg-surface-overlay",
       "path": "color.surface.overlay",
-      "desc": "Tooltips, toasts, menus, callouts.",
+      "desc": "Menus, popovers, toasts, dialogs, callouts.",
       "group": "surface",
       "alias": "color.base.panel"
+    },
+    {
+      "name": "--sg-surface-tooltip",
+      "path": "color.surface.tooltip",
+      "desc": "Tooltips.",
+      "group": "surface",
+      "alias": "color.base.tip"
     },
     {
       "name": "--sg-surface-selected",

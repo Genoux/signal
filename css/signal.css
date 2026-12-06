@@ -15,6 +15,7 @@
   --sg-base-line: #303133;
   --sg-base-line2: #424345;
   --sg-base-sel: #2e2e30;
+  --sg-base-tip: #323336;
   --sg-base-fg: #e9e9eb;
   --sg-base-dim: #abacae;
   --sg-base-faint: #727375;
@@ -27,6 +28,7 @@
   --sg-surface-raised: #262729;
   --sg-surface-sunken: #1a1b1c;
   --sg-surface-overlay: #262729;
+  --sg-surface-tooltip: #323336;
   --sg-surface-selected: #2e2e30;
   --sg-state-hover: rgb(233 233 235 / 0.04);
   --sg-state-hover-control: rgb(233 233 235 / 0.06);
@@ -88,6 +90,7 @@
   --sg-base-line: #d6d8da;
   --sg-base-line2: #bbbec1;
   --sg-base-sel: #d9dcdf;
+  --sg-base-tip: #ffffff;
   --sg-base-fg: #1a1c1f;
   --sg-base-dim: #5b5e62;
   --sg-base-faint: #888b8e;
@@ -100,6 +103,7 @@
   --sg-surface-raised: #f3f4f6;
   --sg-surface-sunken: #e2e4e6;
   --sg-surface-overlay: #f3f4f6;
+  --sg-surface-tooltip: #ffffff;
   --sg-surface-selected: #d9dcdf;
   --sg-state-hover: rgb(26 28 31 / 0.04);
   --sg-state-hover-control: rgb(26 28 31 / 0.06);

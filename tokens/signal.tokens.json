@@ -52,7 +52,7 @@
           ],
           "hex": "#262729"
         },
-        "$description": "Rails, panels, tooltips, toasts.",
+        "$description": "Rails, panels, menus, popovers, toasts.",
         "$extensions": {
           "dev.signal.modes": {
             "fog": {
@@ -163,6 +163,31 @@
                 0.875
               ],
               "hex": "#d9dcdf"
+            }
+          }
+        }
+      },
+      "tip": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.196,
+            0.2,
+            0.212
+          ],
+          "hex": "#323336"
+        },
+        "$description": "Tooltips: the lightest surface, so a tip stands apart from the float it may sit on.",
+        "$extensions": {
+          "dev.signal.modes": {
+            "fog": {
+              "colorSpace": "srgb",
+              "components": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "hex": "#ffffff"
             }
           }
         }
@@ -383,7 +408,11 @@
       },
       "overlay": {
         "$value": "{color.base.panel}",
-        "$description": "Tooltips, toasts, menus, callouts."
+        "$description": "Menus, popovers, toasts, dialogs, callouts."
+      },
+      "tooltip": {
+        "$value": "{color.base.tip}",
+        "$description": "Tooltips."
       },
       "selected": {
         "$value": "{color.base.sel}",
