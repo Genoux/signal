@@ -134,10 +134,7 @@ update itself (`scripts/sync-signal.sh`), checks its screens and commits.
   On the open tab the underline takes the bottom row, which leaves an odd 13px, so it reads 7 and 6 there.
 - 2026-11-29: a nav row with no children keeps its fold, closed and still, instead of hiding it: hidden, that row's
   label looked out of line with its neighbours (the owner's call).
-- 2026-12-05: floats over a canvas share `.sg-hud` (surface) and `.sg-hud-slot` (position), so projexsnap's
-  board and Overview's map can drop their own HUD rules. Two insets: `size.insetHud` (12px) for corners and the top centre, and
-  `size.insetDock` (20px) for the bottom centre, where projexsnap's banner looked crowded at 12px (the owner's call).
-  Centred slots use margins, never translate: WebKitGTK blurs text on a half pixel.
+- 2026-12-05: floats over a canvas shared `.sg-hud` and `.sg-hud-slot`; removed 2026-12-06 (below).
 - 2026-12-05: a banner's tones set `--sg-banner-fill`, `-edge` and `-glyph` instead of the background, so
   `.sg-banner--float` lays the 6% tint over the overlay surface; a translucent fill let the canvas show through. The
   inline banners rendered pixel-identical after the change. The end inset equals the start without an action (the
@@ -150,3 +147,20 @@ update itself (`scripts/sync-signal.sh`), checks its screens and commits.
   no-dependency package is unchanged. The stories are the source: two copies of every example (page and stories)
   would drift, as the generated card previews once did, so the page, its `data-doc` cards and `bundle.css` are gone
   and the whole suite runs on the built Storybook. Each component gains a `Playground` story with controls.
+- 2026-12-06: Signal holds primitives any app needs, and apps keep their own compositions (the owner's call: the system
+  read as built around Overview). `.sg-hud`, `.sg-hud-slot`, `size.insetHud`/`insetDock`, `.sg-minimap` and
+  `.sg-edge-marker` left; Overview and projexsnap keep those few rules locally, from Signal's tokens. A composition
+  joins Signal once three unrelated apps need it. Activity floats with `--float`, as Banner does. Examples use neutral
+  copy (approvals, imports, backups), never agent sessions.
+- 2026-12-06: a tooltip is one short line on `surface.tooltip`, the lightest surface, with an arrow (`data-side`, shared
+  with the popover); the owner saw the old one as a floating card. A lighter `surface.overlay` for every float was tried
+  and dropped: the danger button measured 4.24:1 and a palette row's meta 4.46:1 on it. A component's docs page leads
+  with its example, the README after it.
+- 2026-12-06: Card and AttentionCard read in three groups: a head (title, the age or meta on its baseline at the end),
+  the detail, then actions aligned to the end, primary last. Before, the age floated on the status line and the actions
+  hung under the body. Keycaps stay an option on buttons and menu rows, out of most examples.
+- 2026-12-06: the attention card keeps its amber tint, and its secondary actions are ghost buttons: a plain button's
+  sunken fill read as a dark hole on the tint. Chosen by the owner from four rendered options (a neutral card with an
+  amber edge, the tint with ghost secondaries, a compact card that expands, a tinted head only).
+- 2026-12-06: a ghost button is the button's height (26px), not 24px: beside a primary its label sat 1px higher. A
+  variant changes looks, never size; edge insets read `--sg-btn-h` and `--sg-btn-edge`, so they hold at every size.
