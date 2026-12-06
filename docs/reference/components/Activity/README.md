@@ -17,7 +17,7 @@ Quiet enough to ignore, live enough to glance at.
 - Optionally `__now`, the one thing it touches now (a file, a URL), and a `.sg-progress` for work of a known size.
 - Optionally `__steps`, an `<ol>` of recent steps, each `<li>` a glyph and a `<span>`; the step in progress is
   `.is-current`.
-- Add `.sg-hud` to float it over a canvas.
+- Add `--float` to lift it over a canvas.
 - When it ends: done swaps the glyph for the check and stops the clock; a failure is `--err` with the cross glyph and
   the reason in `__now`, which then wraps.
 

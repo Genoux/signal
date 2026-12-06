@@ -2027,20 +2027,6 @@
       },
       "$description": "A panel: a tall popover pinned to a pane's edge."
     },
-    "insetHud": {
-      "$value": {
-        "value": 12,
-        "unit": "px"
-      },
-      "$description": "How far a HUD sits from its canvas edges, at a corner or the top centre."
-    },
-    "insetDock": {
-      "$value": {
-        "value": 20,
-        "unit": "px"
-      },
-      "$description": "How far a bottom-centre float (a banner, a toast) sits from the bottom edge: at the HUD inset it looks crowded."
-    },
     "bannerW": {
       "$value": {
         "value": 576,
