@@ -1,52 +1,250 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-11-28T00:00:00Z",
+  "generatedAt": "2026-12-06T21:04:46.260Z",
   "title": "Design System: signal",
   "extensions": {
     "colorMeta": {
-      "graphite-ground": { "role": "neutral", "displayName": "Graphite Ground", "canonical": "#202123", "tonalRamp": ["#1a1b1c", "#202123", "#262729", "#2e2e30", "#303133", "#424345", "#727375", "#abacae"] },
-      "graphite-raised": { "role": "neutral", "displayName": "Graphite Raised", "canonical": "#262729" },
-      "graphite-sunken": { "role": "neutral", "displayName": "Graphite Sunken", "canonical": "#1a1b1c" },
-      "graphite-selected": { "role": "neutral", "displayName": "Graphite Selected", "canonical": "#2e2e30" },
-      "hairline": { "role": "neutral", "displayName": "Hairline", "canonical": "#303133" },
-      "hairline-strong": { "role": "neutral", "displayName": "Hairline Strong", "canonical": "#424345" },
-      "control-edge": { "role": "neutral", "displayName": "Control Edge", "canonical": "#77787a" },
-      "ink": { "role": "neutral", "displayName": "Ink", "canonical": "#e9e9eb" },
-      "ink-dim": { "role": "neutral", "displayName": "Ink Dim", "canonical": "#abacae" },
-      "ink-subtle": { "role": "neutral", "displayName": "Ink Subtle", "canonical": "#9b9c9e" },
-      "ink-faint": { "role": "neutral", "displayName": "Ink Faint", "canonical": "#727375" },
-      "hand-violet": { "role": "primary", "displayName": "Hand Violet", "canonical": "oklch(69.0% 0.152 278)", "tonalRamp": ["#090a17", "#202243", "#3b3e76", "#585cad", "#777dde", "#9ea7f3", "#c5ccff", "#e6ecff"] },
-      "needs-you-amber": { "role": "secondary", "displayName": "Needs-You Amber", "canonical": "oklch(84.4% 0.148 80)", "tonalRamp": ["#110a01", "#352200", "#5e3e00", "#8a5c00", "#b57d00", "#d2a65a", "#eccc97", "#ffebc6"] },
-      "done-sage": { "role": "tertiary", "displayName": "Done Sage", "canonical": "oklch(76.4% 0.077 160)", "tonalRamp": ["#060d09", "#182b21", "#2d4d3c", "#43725a", "#60977a", "#8fb9a2", "#bbdac8", "#dff5e8"] },
-      "failed-coral": { "role": "tertiary", "displayName": "Failed Coral", "canonical": "oklch(69.0% 0.170 29)", "tonalRamp": ["#160604", "#421711", "#732a21", "#a83e31", "#d95c4c", "#f28f7f", "#ffbbaf", "#ffe0d6"] },
-      "running-frost": { "role": "tertiary", "displayName": "Running Frost", "canonical": "oklch(85.5% 0.012 252)", "tonalRamp": ["#0a0b0c", "#252729", "#424549", "#62676c", "#848a90", "#aaaeb3", "#ced1d5", "#eceff1"] }
+      "graphite-ground": {
+        "role": "neutral",
+        "displayName": "Graphite Ground",
+        "canonical": "#202123",
+        "tonalRamp": [
+          "#1a1b1c",
+          "#202123",
+          "#262729",
+          "#2e2e30",
+          "#303133",
+          "#424345",
+          "#727375",
+          "#abacae"
+        ]
+      },
+      "graphite-raised": {
+        "role": "neutral",
+        "displayName": "Graphite Raised",
+        "canonical": "#262729"
+      },
+      "graphite-sunken": {
+        "role": "neutral",
+        "displayName": "Graphite Sunken",
+        "canonical": "#1a1b1c"
+      },
+      "graphite-selected": {
+        "role": "neutral",
+        "displayName": "Graphite Selected",
+        "canonical": "#2e2e30"
+      },
+      "hairline": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "#303133"
+      },
+      "hairline-strong": {
+        "role": "neutral",
+        "displayName": "Hairline Strong",
+        "canonical": "#424345"
+      },
+      "control-edge": {
+        "role": "neutral",
+        "displayName": "Control Edge",
+        "canonical": "#77787a"
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#e9e9eb"
+      },
+      "ink-dim": {
+        "role": "neutral",
+        "displayName": "Ink Dim",
+        "canonical": "#abacae"
+      },
+      "ink-subtle": {
+        "role": "neutral",
+        "displayName": "Ink Subtle",
+        "canonical": "#9b9c9e"
+      },
+      "ink-faint": {
+        "role": "neutral",
+        "displayName": "Ink Faint",
+        "canonical": "#727375"
+      },
+      "hand-violet": {
+        "role": "primary",
+        "displayName": "Hand Violet",
+        "canonical": "oklch(69.0% 0.152 278)",
+        "tonalRamp": [
+          "#090a17",
+          "#202243",
+          "#3b3e76",
+          "#585cad",
+          "#777dde",
+          "#9ea7f3",
+          "#c5ccff",
+          "#e6ecff"
+        ]
+      },
+      "needs-you-amber": {
+        "role": "secondary",
+        "displayName": "Needs-You Amber",
+        "canonical": "oklch(84.4% 0.148 80)",
+        "tonalRamp": [
+          "#110a01",
+          "#352200",
+          "#5e3e00",
+          "#8a5c00",
+          "#b57d00",
+          "#d2a65a",
+          "#eccc97",
+          "#ffebc6"
+        ]
+      },
+      "done-sage": {
+        "role": "tertiary",
+        "displayName": "Done Sage",
+        "canonical": "oklch(76.4% 0.077 160)",
+        "tonalRamp": [
+          "#060d09",
+          "#182b21",
+          "#2d4d3c",
+          "#43725a",
+          "#60977a",
+          "#8fb9a2",
+          "#bbdac8",
+          "#dff5e8"
+        ]
+      },
+      "failed-coral": {
+        "role": "tertiary",
+        "displayName": "Failed Coral",
+        "canonical": "oklch(69.0% 0.170 29)",
+        "tonalRamp": [
+          "#160604",
+          "#421711",
+          "#732a21",
+          "#a83e31",
+          "#d95c4c",
+          "#f28f7f",
+          "#ffbbaf",
+          "#ffe0d6"
+        ]
+      },
+      "running-frost": {
+        "role": "tertiary",
+        "displayName": "Running Frost",
+        "canonical": "oklch(85.5% 0.012 252)",
+        "tonalRamp": [
+          "#0a0b0c",
+          "#252729",
+          "#424549",
+          "#62676c",
+          "#848a90",
+          "#aaaeb3",
+          "#ced1d5",
+          "#eceff1"
+        ]
+      }
     },
     "typographyMeta": {
-      "display": { "displayName": "Display", "purpose": "Rare onboarding headlines only." },
-      "headline": { "displayName": "Headline", "purpose": "The largest type in an app view." },
-      "title": { "displayName": "Title", "purpose": "Card titles." },
-      "body": { "displayName": "Body", "purpose": "Rows, questions, toasts; the page default." },
-      "body-small": { "displayName": "Body Small", "purpose": "Explanations in Ink Dim." },
-      "terminal": { "displayName": "Terminal", "purpose": "Terminal output." },
-      "control": { "displayName": "Control", "purpose": "Buttons, tabs, segmented cells." },
-      "meta": { "displayName": "Meta", "purpose": "Ages, agent lines, tags, keycaps; tabular." },
-      "section": { "displayName": "Section", "purpose": "Uppercase list heads, always with a count." },
-      "badge": { "displayName": "Badge", "purpose": "The amber waiting count." }
+      "display": {
+        "displayName": "Display",
+        "purpose": "Rare onboarding headlines only."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "The largest type in an app view."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Card titles."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Rows, questions, toasts; the page default."
+      },
+      "body-small": {
+        "displayName": "Body Small",
+        "purpose": "Explanations in Ink Dim."
+      },
+      "terminal": {
+        "displayName": "Terminal",
+        "purpose": "Terminal output."
+      },
+      "control": {
+        "displayName": "Control",
+        "purpose": "Buttons, tabs, segmented cells."
+      },
+      "meta": {
+        "displayName": "Meta",
+        "purpose": "Ages, agent lines, tags, keycaps; tabular."
+      },
+      "section": {
+        "displayName": "Section",
+        "purpose": "Uppercase list heads, always with a count."
+      },
+      "badge": {
+        "displayName": "Badge",
+        "purpose": "The amber waiting count."
+      }
     },
     "shadows": [
-      { "name": "tooltip", "value": "0px 6px 18px 0px rgb(0 0 0 / 0.5)", "purpose": "Floating detail." },
-      { "name": "toast", "value": "0px 8px 24px 0px rgb(0 0 0 / 0.5)", "purpose": "Confirmations." },
-      { "name": "popover", "value": "0px 10px 28px 0px rgb(0 0 0 / 0.55)", "purpose": "Popovers and menus." },
-      { "name": "dialog", "value": "0px 10px 28px 0px rgb(0 0 0 / 0.55)", "purpose": "Dialogs over a 45% black scrim." }
+      {
+        "name": "tooltip",
+        "value": "0px 6px 18px 0px rgb(0 0 0 / 0.5)",
+        "purpose": "Floating detail."
+      },
+      {
+        "name": "toast",
+        "value": "0px 8px 24px 0px rgb(0 0 0 / 0.5)",
+        "purpose": "Confirmations."
+      },
+      {
+        "name": "popover",
+        "value": "0px 10px 28px 0px rgb(0 0 0 / 0.55)",
+        "purpose": "Popovers and menus."
+      },
+      {
+        "name": "dialog",
+        "value": "0px 10px 28px 0px rgb(0 0 0 / 0.55)",
+        "purpose": "Dialogs over a 45% black scrim."
+      }
     ],
     "motion": [
-      { "name": "duration-fast", "value": "80ms", "purpose": "Hover and press colour." },
-      { "name": "duration-base", "value": "140ms", "purpose": "Switches and the tab underline." },
-      { "name": "duration-slow", "value": "220ms", "purpose": "Toasts and dialogs." },
-      { "name": "duration-pulse", "value": "1200ms", "purpose": "One cycle of the running glyph." },
-      { "name": "easing-standard", "value": "cubic-bezier(0.2, 0, 0, 1)", "purpose": "Entering overlays and state changes." },
-      { "name": "easing-exit", "value": "cubic-bezier(0.4, 0, 1, 1)", "purpose": "Leaving overlays." },
-      { "name": "easing-settle", "value": "cubic-bezier(0.16, 1, 0.3, 1)", "purpose": "Settling after a drag." }
+      {
+        "name": "duration-fast",
+        "value": "80ms",
+        "purpose": "Hover and press colour."
+      },
+      {
+        "name": "duration-base",
+        "value": "140ms",
+        "purpose": "Switches and the tab underline."
+      },
+      {
+        "name": "duration-slow",
+        "value": "220ms",
+        "purpose": "Toasts and dialogs."
+      },
+      {
+        "name": "duration-pulse",
+        "value": "1200ms",
+        "purpose": "One cycle of the running glyph."
+      },
+      {
+        "name": "easing-standard",
+        "value": "cubic-bezier(0.2, 0, 0, 1)",
+        "purpose": "Entering overlays and state changes."
+      },
+      {
+        "name": "easing-exit",
+        "value": "cubic-bezier(0.4, 0, 1, 1)",
+        "purpose": "Leaving overlays."
+      },
+      {
+        "name": "easing-settle",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Settling after a drag."
+      }
     ],
     "breakpoints": []
   },
@@ -64,7 +262,7 @@
       "kind": "button",
       "refersTo": "button-primary",
       "description": "One per container; a violet tint, never a solid fill.",
-      "html": "<button class=\"ds-btn-primary\">open in orca</button>",
+      "html": "<button class=\"ds-btn-primary\">open in editor</button>",
       "css": ".ds-btn-primary { height: var(--sg-size-button, 26px); display: inline-flex; align-items: center; padding: 2px 8px 0 8px; font: var(--sg-type-control, 400 12px/1.45 monospace); color: var(--sg-text-primary, #e9e9eb); background: var(--sg-accent-bg, rgb(136 143 247 / 0.12)); border: 1px solid var(--sg-accent-border, rgb(136 143 247 / 0.6)); border-radius: var(--sg-radius-md, 5px); cursor: pointer; transition: background-color 80ms; } .ds-btn-primary:hover { background: var(--sg-accent-bg-hover, rgb(136 143 247 / 0.2)); } .ds-btn-primary:active { background: var(--sg-accent-bg-pressed, rgb(136 143 247 / 0.24)); } .ds-btn-primary:focus-visible { outline: 2px solid var(--sg-border-focus, #888ff7); outline-offset: 1px; }"
     },
     {
@@ -103,25 +301,25 @@
       "name": "Attention Card",
       "kind": "card",
       "refersTo": "attention-card",
-      "description": "The amber needs-you card; the one loud surface.",
-      "html": "<div class=\"ds-attn\" tabindex=\"0\"><div class=\"ds-attn__head\"><svg class=\"ds-attn__glyph\" viewBox=\"0 0 12 12\" aria-hidden=\"true\"><path d=\"M6 1 11 6 6 11 1 6Z\" fill=\"currentColor\"/></svg><span class=\"ds-attn__title\">Fix sync conflict on reconnect</span><span class=\"ds-attn__age\">waiting 18m</span></div><div class=\"ds-attn__meta\">claude · macbook:gramly · wants to run a command</div></div>",
-      "css": ".ds-attn { display: grid; gap: 6px; padding: 10px 12px; color: var(--sg-text-primary, #e9e9eb); background: var(--sg-status-wait-bg, rgb(254 192 74 / 0.06)); border: 1px solid var(--sg-status-wait-border, rgb(254 192 74 / 0.4)); border-radius: var(--sg-radius-lg, 6px); cursor: pointer; } .ds-attn:focus-visible { outline: none; border-color: transparent; box-shadow: 0 0 0 2px var(--sg-border-focus, #888ff7); } .ds-attn__head { display: flex; align-items: baseline; gap: 8px; } .ds-attn__glyph { width: 12px; height: 12px; flex: none; color: var(--sg-status-wait-fg, #fec04a); align-self: center; } .ds-attn__title { flex: 1; font: var(--sg-type-body-strong, 500 13px/1.45 sans-serif); } .ds-attn__age, .ds-attn__meta { font: var(--sg-type-meta, 400 11px/1.45 monospace); font-variant-numeric: tabular-nums; color: var(--sg-text-subtle, #9b9c9e); }"
+      "description": "The amber needs-you card, the one tinted surface: a head (title, age at its end), the ask, then actions at the end.",
+      "html": "<article class=\"ds-attn\" tabindex=\"0\"><div class=\"ds-attn__head\"><span class=\"ds-attn__title\">Approve the database migration</span><em class=\"ds-attn__age\">18m</em><div class=\"ds-attn__status\"><svg class=\"ds-attn__glyph\" viewBox=\"0 0 12 12\" aria-hidden=\"true\"><path d=\"M6 1 11 6 6 11 1 6Z\" fill=\"currentColor\"/></svg><span>waiting for approval</span><span class=\"ds-attn__meta\">· deploy · production</span></div></div><div class=\"ds-attn__actions\"><button class=\"ds-btn ds-btn--ghost\" type=\"button\">later</button><button class=\"ds-btn ds-btn--primary\" type=\"button\">review</button></div></article>",
+      "css": ".ds-attn { display: grid; gap: 10px; padding: 12px 14px; color: var(--sg-text-primary, #e9e9eb); background: var(--sg-status-wait-bg, rgb(254 192 74 / 0.06)); border: 1px solid var(--sg-status-wait-border, rgb(254 192 74 / 0.4)); border-radius: var(--sg-radius-lg, 6px); cursor: pointer; } .ds-attn:focus-visible { outline: none; border-color: transparent; box-shadow: 0 0 0 2px var(--sg-border-focus, #888ff7); } .ds-attn__head { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: 2px 12px; } .ds-attn__title { font: var(--sg-type-title, 500 14px/1.4 sans-serif); } .ds-attn__age { font: var(--sg-type-meta, 400 11px/1.45 monospace); font-style: normal; font-variant-numeric: tabular-nums; color: var(--sg-text-subtle, #9b9c9e); } .ds-attn__status { grid-column: 1 / -1; display: flex; align-items: center; gap: 6px; font: var(--sg-type-control, 400 12px/1.45 monospace); color: var(--sg-status-wait-fg, #fec04a); } .ds-attn__glyph { width: 12px; height: 12px; flex: none; } .ds-attn__meta { font: var(--sg-type-meta, 400 11px/1.45 monospace); color: var(--sg-text-subtle, #9b9c9e); } .ds-attn__actions { display: flex; justify-content: flex-end; gap: 6px; } .ds-btn { height: 24px; padding: 0 8px; font: var(--sg-type-control, 400 12px/1.45 monospace); color: var(--sg-text-primary, #e9e9eb); background: var(--sg-surface-sunken, #1a1b1c); border: 1px solid var(--sg-border-default, #424345); border-radius: var(--sg-radius-md, 5px); } .ds-btn--primary { background: color-mix(in srgb, var(--sg-accent-fg, #888ff7) 12%, transparent); border-color: color-mix(in srgb, var(--sg-accent-fg, #888ff7) 60%, transparent); } .ds-btn--ghost { background: none; border-color: transparent; color: var(--sg-text-secondary, #abacae); } .ds-btn--ghost:hover { color: var(--sg-text-primary, #e9e9eb); }"
     },
     {
       "name": "List Row",
       "kind": "custom",
       "refersTo": "list-row",
       "description": "Glyph, title, age and a meta line; the workhorse.",
-      "html": "<button class=\"ds-row\"><svg class=\"ds-row__glyph\" viewBox=\"0 0 12 12\" aria-hidden=\"true\"><path d=\"M2.5 6.2 5 8.7 9.5 3.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"/></svg><span class=\"ds-row__title\">Keyboard map</span><span class=\"ds-row__age\">41m</span><span class=\"ds-row__meta\">codex · done</span></button>",
+      "html": "<button class=\"ds-row\"><svg class=\"ds-row__glyph\" viewBox=\"0 0 12 12\" aria-hidden=\"true\"><path d=\"M2.5 6.2 5 8.7 9.5 3.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"/></svg><span class=\"ds-row__title\">Weekly backup</span><span class=\"ds-row__age\">41m</span><span class=\"ds-row__meta\">archive · done</span></button>",
       "css": ".ds-row { display: grid; grid-template-columns: 14px minmax(0, 1fr) auto; column-gap: 8px; row-gap: 1px; align-items: baseline; width: 100%; padding: 8px 10px; font: var(--sg-type-body, 400 13px/1.45 sans-serif); color: var(--sg-text-primary, #e9e9eb); text-align: left; background: none; border: 0; border-radius: var(--sg-radius-md, 5px); cursor: pointer; transition: background-color 80ms; } .ds-row:hover { background: var(--sg-state-hover, rgb(233 233 235 / 0.04)); } .ds-row:focus-visible { outline: 2px solid var(--sg-border-focus, #888ff7); outline-offset: 1px; } .ds-row__glyph { width: 12px; height: 12px; color: var(--sg-status-done-fg, #86c2a2); } .ds-row__age, .ds-row__meta { font: var(--sg-type-meta, 400 11px/1.45 monospace); font-variant-numeric: tabular-nums; color: var(--sg-text-subtle, #9b9c9e); } .ds-row__meta { grid-column: 2 / -1; }"
     },
     {
       "name": "Tooltip",
       "kind": "custom",
       "refersTo": "tooltip",
-      "description": "Floating detail; one of four elements allowed a shadow.",
-      "html": "<div class=\"ds-tooltip\" role=\"tooltip\">flow · pnpm test · exit 1 · 3 failing</div>",
-      "css": ".ds-tooltip { width: max-content; max-width: 280px; padding: 8px 12px; font: var(--sg-type-body, 400 13px/1.45 sans-serif); color: var(--sg-text-primary, #e9e9eb); background: var(--sg-surface-overlay, #262729); border: 1px solid var(--sg-border-default, #424345); border-radius: var(--sg-radius-md, 5px); box-shadow: var(--sg-shadow-tooltip, 0 6px 18px rgb(0 0 0 / 0.5)); }"
+      "description": "A one-line label for the control under the pointer, on the lightest surface, with an arrow toward it.",
+      "html": "<span class=\"ds-tooltip\" role=\"tooltip\" data-side=\"top\">Copy the path</span>",
+      "css": ".ds-tooltip { position: relative; display: inline-block; width: max-content; max-width: 280px; padding: 4px 8px; font: var(--sg-type-body-small, 400 12.5px/1.45 sans-serif); color: var(--sg-text-primary, #e9e9eb); background: var(--sg-surface-tooltip, #323336); border: 1px solid var(--sg-border-default, #424345); border-radius: var(--sg-radius-md, 5px); box-shadow: var(--sg-shadow-tooltip, 0 6px 18px rgb(0 0 0 / 0.5)); } .ds-tooltip::before { content: \"\"; position: absolute; left: calc(50% - 4px); bottom: -3px; width: 8px; height: 8px; background: inherit; border: inherit; border-radius: 0 0 2px 0; clip-path: polygon(100% 0, 100% 100%, 0 100%); rotate: 45deg; }"
     }
   ],
   "narrative": {
@@ -136,20 +334,48 @@
       "Small radii (2px to 6px), small controls (24px to 30px)."
     ],
     "rules": [
-      { "name": "The One Lamp Rule", "body": "Amber means \"waiting on you\" and nothing else. No other state, highlight, warning or decoration may borrow it, and when something waits, amber appears everywhere that thing is shown.", "section": "colors" },
-      { "name": "The Grey-Unless Rule", "body": "An element is grey unless it is one of four statuses (run, wait, done, err) or the owner's hand (violet). If you cannot name which, it is grey.", "section": "colors" },
-      { "name": "The Semantic Layer Rule", "body": "Components read sg-surface-*, sg-text-*, sg-border-*, sg-accent-*, sg-status-* and friends. The raw sg-base-* palette is for canvas drawing and deriving values only. Text on a solid fill uses sg-text-on-accent, never literal white or black.", "section": "colors" },
-      { "name": "The Mono-For-Machines Rule", "body": "Names, paths, numbers, commands, controls and labels are mono. Sentences a person reads are sans. Never set a path in sans or a paragraph in mono.", "section": "typography" },
-      { "name": "The Tabular Rule", "body": "Every number that updates (ages, counts, zoom, coordinates) uses tabular figures, via meta, status, badge, .sg-num, output or time.", "section": "typography" },
-      { "name": "The Lowercase Label Rule", "body": "Mono labels are lowercase (open in orca, retry); only section heads are uppercase, through the section role. Sans prose is sentence case.", "section": "typography" },
-      { "name": "The No-Lift Rule", "body": "State is shown with rings and borders, never with lift. Hover is a 4% to 6% ink wash; selection is a tone step plus a violet ring. Nothing rises on hover.", "section": "elevation" }
+      {
+        "name": "The One Lamp Rule",
+        "body": "Amber means \"waiting on you\" and nothing else. No other state, highlight, warning or decoration may borrow it, and when something waits, amber appears everywhere that thing is shown.",
+        "section": "colors"
+      },
+      {
+        "name": "The Grey-Unless Rule",
+        "body": "An element is grey unless it is one of four statuses (run, wait, done, err) or the owner's hand (violet). If you cannot name which, it is grey.",
+        "section": "colors"
+      },
+      {
+        "name": "The Semantic Layer Rule",
+        "body": "Components read sg-surface-*, sg-text-*, sg-border-*, sg-accent-*, sg-status-* and friends. The raw sg-base-* palette is for canvas drawing and deriving values only. Text on a solid fill uses sg-text-on-accent, never literal white or black.",
+        "section": "colors"
+      },
+      {
+        "name": "The Mono-For-Machines Rule",
+        "body": "Names, paths, numbers, commands, controls and labels are mono. Sentences a person reads are sans. Never set a path in sans or a paragraph in mono.",
+        "section": "typography"
+      },
+      {
+        "name": "The Tabular Rule",
+        "body": "Every number that updates (ages, counts, zoom, coordinates) uses tabular figures, via meta, status, badge, .sg-num, output or time.",
+        "section": "typography"
+      },
+      {
+        "name": "The Lowercase Label Rule",
+        "body": "Mono labels are lowercase (open in editor, retry); only section heads are uppercase, through the section role. Sans prose is sentence case.",
+        "section": "typography"
+      },
+      {
+        "name": "The No-Lift Rule",
+        "body": "State is shown with rings and borders, never with lift. Hover is a 4% to 6% ink wash; selection is a tone step plus a violet ring. Nothing rises on hover.",
+        "section": "elevation"
+      }
     ],
     "dos": [
       "Do reserve Needs-You Amber for things waiting on the owner, and show it everywhere that thing appears.",
       "Do pair every status glyph with its colour and its word.",
       "Do keep chrome flat: tone steps and 1px hairlines, shadows only on floating overlays.",
       "Do set machine facts in JetBrains Mono with tabular figures, and prose in Instrument Sans.",
-      "Do separate facts with a middle dot (claude · macbook:gramly) and give every section head a count.",
+      "Do separate facts with a middle dot (deploy · production) and give every section head a count.",
       "Do read semantic tokens (sg-surface-*, sg-text-*, sg-status-*), and edit tokens/signal.tokens.json, never the generated CSS.",
       "Do put app-specific tokens in an extension (--sg-<app>-*) that never redefines core names.",
       "Do use a 2px violet :focus-visible ring at a 1px offset, following each element's own radius."
