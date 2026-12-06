@@ -1,6 +1,6 @@
 {
   "name": "@barrymind/signal",
-  "version": "1.3.0",
+  "version": "2.0.0",
   "description": "Signal: the shared design system for the owner's apps. DTCG tokens, CSS custom properties and plain-CSS components.",
   "type": "module",
   "style": "./css/signal.css",
