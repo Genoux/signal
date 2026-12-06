@@ -23,7 +23,7 @@ export const Examples = {
           <span class="sg-checkbox"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.2 6.4 4.8 9 9.8 3" fill="none" stroke="var(--sg-text-on-accent)" stroke-width="1.8"/></svg></span>
           <span class="sg-row__title">Answer the shell question</span>
           <span class="sg-row__age"><span class="sg-row__age-value">5m</span><button class="sg-icon-btn sg-row__reveal" type="button" aria-label="Remove task"><svg class="sg-icon" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 3l6 6M9 3 3 9" stroke="currentColor" stroke-width="1.3"/></svg></button></span>
-          <span class="sg-row__meta"><svg class="sg-icon sg-tone-wait" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1 11 6 6 11 1 6Z" fill="currentColor"/></svg>sent to assistant · notes</span>
+          <span class="sg-row__meta"><svg class="sg-icon sg-tone-wait" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1 11 6 6 11 1 6Z" fill="currentColor"/></svg>assigned to design · notes</span>
         </div>
         <div class="sg-row sg-row--task is-done" tabindex="0">
           <span class="sg-checkbox"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.2 6.4 4.8 9 9.8 3" fill="none" stroke="var(--sg-text-on-accent)" stroke-width="1.8"/></svg></span>
@@ -38,10 +38,10 @@ export const Examples = {
 };
 
 export const Playground = {
-  args: { title: 'Review the migration before it runs', age: '2h', done: false, linked: false, linkedTo: 'sent to assistant · notes', clamp: false, hovered: false },
+  args: { title: 'Review the migration before it runs', age: '2h', done: false, linked: false, linkedTo: 'assigned to design · notes', clamp: false, hovered: false },
   argTypes: {
     done: { description: 'Checked and struck through (`.is-done`).' },
-    linked: { description: 'Tied to a session that it opens (`.is-linked`), with that session on a meta line.' },
+    linked: { description: 'Tied to an item that it opens (`.is-linked`), with that item on a meta line.' },
     linkedTo: { control: 'text', description: 'The meta line of a linked task.', if: { arg: 'linked' } },
     clamp: { description: 'Wraps the title to two lines instead of cutting it (`__title--clamp`).' },
     hovered: { description: 'Shows the remove button in place of the age, as on hover (`.is-hovered`).' },

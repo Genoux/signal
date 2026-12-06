@@ -4,7 +4,7 @@ A list row: a 14px status glyph, the title, a right-aligned age, and a meta line
 
 ## When to use
 
-- For every session that is not waiting: failed, running, done and asleep, each group under its section head.
+- For every item that is not waiting: failed, running, done and asleep, each group under its section head.
 
 ## What you provide
 
@@ -27,4 +27,4 @@ A list row: a 14px status glyph, the title, a right-aligned age, and a meta line
 ## Do and don't
 
 - Do keep the word for the status in the section head above the rows.
-- Don't put waiting sessions in rows; they get an AttentionCard.
+- Don't put waiting items in rows; they get an AttentionCard.

@@ -15,13 +15,13 @@ export const Examples = {
       `
 <div class="stage col">
   <div class="sg-field">
-    <span class="sg-field__label" id="lb-label">agent</span>
-    <span class="sg-select"><button type="button" role="combobox" aria-labelledby="lb-label" aria-haspopup="listbox" aria-expanded="true" aria-controls="lb-list" aria-activedescendant="lb-2">builder</button></span>
+    <span class="sg-field__label" id="lb-label">role</span>
+    <span class="sg-select"><button type="button" role="combobox" aria-labelledby="lb-label" aria-haspopup="listbox" aria-expanded="true" aria-controls="lb-list" aria-activedescendant="lb-2">editor</button></span>
     <div class="sg-popover sg-listbox" id="lb-list" role="listbox" aria-labelledby="lb-label">
-      <div class="sg-listbox__option" id="lb-1" role="option" aria-selected="false">assistant</div>
-      <div class="sg-listbox__option is-active" id="lb-2" role="option" aria-selected="true">builder</div>
-      <div class="sg-listbox__option" id="lb-3" role="option" aria-selected="false">reviewer</div>
-      <div class="sg-listbox__option" id="lb-4" role="option" aria-selected="false" aria-disabled="true">auditor · offline</div>
+      <div class="sg-listbox__option" id="lb-1" role="option" aria-selected="false">viewer</div>
+      <div class="sg-listbox__option is-active" id="lb-2" role="option" aria-selected="true">editor</div>
+      <div class="sg-listbox__option" id="lb-3" role="option" aria-selected="false">admin</div>
+      <div class="sg-listbox__option" id="lb-4" role="option" aria-selected="false" aria-disabled="true">owner · locked</div>
     </div>
   </div>
 </div>
@@ -32,10 +32,10 @@ export const Examples = {
 
 export const Playground = {
   args: {
-    label: 'agent',
-    options: ['assistant', 'builder', 'reviewer', 'auditor · offline'],
-    chosen: 'builder',
-    unavailable: 'auditor · offline',
+    label: 'role',
+    options: ['viewer', 'editor', 'admin', 'owner · locked'],
+    chosen: 'editor',
+    unavailable: 'owner · locked',
     open: true,
   },
   argTypes: {

@@ -12,7 +12,7 @@ export const Examples = {
   render: () => `
 <div class="stage col">
 <div aria-busy="true">
-  <span class="sg-visually-hidden" role="status">Loading sessions</span>
+  <span class="sg-visually-hidden" role="status">Loading items</span>
   <span class="sg-skeleton" style="--sg-skeleton-w: 60%" aria-hidden="true"></span>
   <span class="sg-skeleton" style="--sg-skeleton-w: 85%" aria-hidden="true"></span>
   <span class="sg-skeleton sg-skeleton--block" aria-hidden="true"></span>

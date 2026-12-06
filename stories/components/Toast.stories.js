@@ -11,7 +11,7 @@ export default {
 export const Examples = {
   render: () => `
 <div class="stage">
-<div class="sg-toast" id="toast" role="status" aria-live="polite">billing · builder finished keyboard map</div>
+<div class="sg-toast" id="toast" role="status" aria-live="polite">Export finished: 3 reports saved.</div>
 </div>
 `,
 };
@@ -20,7 +20,7 @@ export const Examples = {
 export const Hidden = {
   render: () => `
 <div class="stage">
-<div class="toast-row"><div class="sg-toast is-hidden" aria-hidden="true">atlas · assistant needs you</div><p class="note">.is-hidden: gone, but still laid out</p></div>
+<div class="toast-row"><div class="sg-toast is-hidden" aria-hidden="true">shop · the migration needs you</div><p class="note">.is-hidden: gone, but still laid out</p></div>
 </div>
 `,
 };

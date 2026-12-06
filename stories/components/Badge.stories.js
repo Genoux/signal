@@ -20,7 +20,7 @@ export const Examples = {
 export const Playground = {
   args: { count: 2 },
   argTypes: {
-    count: { control: { type: 'number', min: 1 }, description: 'Waiting sessions; hide the badge at zero.' },
+    count: { control: { type: 'number', min: 1 }, description: 'Waiting items; hide the badge at zero.' },
   },
   render: ({ count }) => `
 <div class="stage">

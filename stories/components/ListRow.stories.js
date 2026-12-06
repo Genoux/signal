@@ -20,17 +20,17 @@ export const Examples = {
 <div class="sg-row" tabindex="0">
   <svg class="sg-icon sg-tone-run" viewBox="0 0 12 12" aria-hidden="true"><g fill="currentColor"><circle cx="4" cy="2.5" r="1"/><circle cx="8" cy="2.5" r="1"/><circle cx="4" cy="6" r="1"/><circle cx="8" cy="6" r="1"/><circle cx="4" cy="9.5" r="1"/><circle cx="8" cy="9.5" r="1"/></g></svg>
   <span class="sg-row__title sg-row__title--mono">pnpm dev</span><span class="sg-row__age">3h</span>
-  <span class="sg-row__where">laptop · ~/code/atlas</span>
+  <span class="sg-row__where">laptop · ~/apps/shop</span>
 </div>
 <div class="sg-row" tabindex="0">
   <svg class="sg-icon sg-tone-run" viewBox="0 0 12 12" aria-hidden="true"><g fill="currentColor"><circle cx="4" cy="2.5" r="1"/><circle cx="8" cy="2.5" r="1"/><circle cx="4" cy="6" r="1"/><circle cx="8" cy="6" r="1"/><circle cx="4" cy="9.5" r="1"/><circle cx="8" cy="9.5" r="1"/></g></svg>
   <span class="sg-row__title">Rewrite suggestion ranking</span><span class="sg-row__age">12m</span>
-  <span class="sg-row__meta">atlas · 4 of 7 call sites moved to rank()</span>
+  <span class="sg-row__meta">shop · 4,100 of 7,800 rows read</span>
 </div>
 <div class="sg-row is-selected sg-flash" tabindex="0">
   <svg class="sg-icon sg-tone-run" viewBox="0 0 12 12" aria-hidden="true"><g fill="currentColor"><circle cx="4" cy="2.5" r="1"/><circle cx="8" cy="2.5" r="1"/><circle cx="4" cy="6" r="1"/><circle cx="8" cy="6" r="1"/><circle cx="4" cy="9.5" r="1"/><circle cx="8" cy="9.5" r="1"/></g></svg>
   <span class="sg-row__title">Isometric map prototype</span><span class="sg-row__age">6m</span>
-  <span class="sg-row__meta">atlas · laying out the map view</span>
+  <span class="sg-row__meta">website · drawing the pricing table</span>
 </div>
 <div class="sg-row" tabindex="0">
   <svg class="sg-icon sg-tone-done" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.2 6.4 4.8 9 9.8 3" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>

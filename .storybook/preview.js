@@ -10,7 +10,13 @@ import '../css/extensions/terminal.css';
 import '../css/components.css';
 import '../stories/stage.css';
 import '../stories/storybook.css';
+import { createElement, Fragment } from 'react';
+import { Description, Primary, Stories, Title } from '@storybook/addon-docs/blocks';
 import { signalTheme } from './theme.js';
+
+// The specimen leads so a component is seen the moment its entry opens; the README follows.
+const docsPage = () =>
+  createElement(Fragment, null, createElement(Title), createElement(Primary), createElement(Stories, { includePrimary: false }), createElement(Description));
 
 const withTheme = (story, { globals }) => {
   document.documentElement.setAttribute('data-theme', globals.theme);
@@ -29,7 +35,7 @@ export default {
   parameters: {
     layout: 'fullscreen',
     backgrounds: { disable: true },
-    docs: { theme: signalTheme },
+    docs: { theme: signalTheme, page: docsPage },
     options: { storySort: { order: ['Introduction', 'Showcase', 'Tokens', '*'] } },
   },
 };

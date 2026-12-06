@@ -1,10 +1,10 @@
 # Badge
 
-The yellow count badge: how many sessions are waiting, on a solid needs-you fill.
+The yellow count badge: how many items are waiting, on a solid needs-you fill.
 
 ## When to use
 
-- Beside a machine label, or anywhere that counts sessions that need the owner.
+- Beside a machine label, or anywhere that counts items that need the owner.
 - Only for waiting counts. It borrows needs-you yellow, which nothing else may use.
 
 ## What you provide
@@ -20,4 +20,4 @@ The yellow count badge: how many sessions are waiting, on a solid needs-you fill
 ## Do and don't
 
 - Do hide it when the count is zero.
-- Don't use it for unread counts or totals that are not waiting sessions.
+- Don't use it for unread counts or totals that are not waiting items.

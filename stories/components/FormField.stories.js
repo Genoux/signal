@@ -26,13 +26,13 @@ export const Examples = {
   <span class="sg-field__error" id="f-port-error"><svg class="sg-icon" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 3l6 6M9 3 3 9" stroke="currentColor" stroke-width="1.5"/></svg>A port is a number from 1 to 65535.</span>
 </div>
 <div class="sg-field">
-  <span class="sg-field__label" id="f-agent-label">agent</span>
+  <span class="sg-field__label" id="f-agent-label">role</span>
   <div class="listbox-anchor">
-    <span class="sg-select"><button type="button" role="combobox" id="f-agent" aria-labelledby="f-agent-label" aria-haspopup="listbox" aria-expanded="false" aria-controls="f-agent-list">assistant</button></span>
+    <span class="sg-select"><button type="button" role="combobox" id="f-agent" aria-labelledby="f-agent-label" aria-haspopup="listbox" aria-expanded="false" aria-controls="f-agent-list">viewer</button></span>
     <div class="sg-popover sg-listbox" id="f-agent-list" role="listbox" aria-labelledby="f-agent-label" hidden>
-      <div class="sg-listbox__option" id="f-agent-1" role="option" aria-selected="true">assistant</div>
-      <div class="sg-listbox__option" id="f-agent-2" role="option" aria-selected="false">builder</div>
-      <div class="sg-listbox__option" id="f-agent-3" role="option" aria-selected="false">reviewer</div>
+      <div class="sg-listbox__option" id="f-agent-1" role="option" aria-selected="true">viewer</div>
+      <div class="sg-listbox__option" id="f-agent-2" role="option" aria-selected="false">editor</div>
+      <div class="sg-listbox__option" id="f-agent-3" role="option" aria-selected="false">admin</div>
     </div>
   </div>
 </div>
@@ -51,7 +51,7 @@ export const Examples = {
     ),
 };
 
-const agentOptions = ['assistant', 'builder', 'reviewer'];
+const agentOptions = ['viewer', 'editor', 'admin'];
 
 const controlMarkup = {
   input: ({ value, states }) => `<input class="sg-input" id="playground-field" type="text" value="${escapeHtml(value)}"${states}>`,

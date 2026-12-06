@@ -5,12 +5,12 @@ An 18px label drawn over content on the label scrim, with the name in ink and th
 ## When to use
 
 - For names drawn over the map: machines (`--machine`) and project plates (`--plot`).
-- Labels are placed in priority order: callouts first, machine labels second, plot labels last. A plot label degrades from "name · n agents · coord" to "name coord" to "name", and hides rather than overlap.
+- Labels are placed in priority order: callouts first, machine labels second, plot labels last. A plot label degrades from "name · n jobs · coord" to "name coord" to "name", and hides rather than overlap.
 
 ## What you provide
 
 - A `<span class="sg-map-label">` with the name in `<b>` (or `.sg-map-label__name`), then the sub-text.
-- `--machine` for a machine label. Add a `.sg-badge` when sessions wait.
+- `--machine` for a machine label. Add a `.sg-badge` when items wait.
 - `--plot` for a plate label, with the plate's coordinate (`02·08`). It is also the plate's drag handle; add `.is-dragging` while it is dragged.
 - Positioning is the app's job.
 

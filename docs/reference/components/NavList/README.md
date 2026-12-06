@@ -4,7 +4,7 @@ A sidebar's navigation: rows with a glyph and a label, then a meta and a count. 
 
 ## When to use
 
-- The app's own places (overview, tasks), then the things the owner opened (projects and their sessions).
+- The app's own places (overview, tasks), then the things the owner opened (projects and their tasks).
 - A settings page's sections.
 - Not for content lists with a status and a summary; that is a ListRow.
 

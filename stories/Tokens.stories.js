@@ -31,7 +31,7 @@ export const Colour = {
     ),
 };
 
-const sample = (token) => (token.spec.startsWith('mono') ? 'assistant · laptop:atlas · 18m' : 'Fix sync conflict on reconnect');
+const sample = (token) => (token.spec.startsWith('mono') ? 'deploy · production · 18m' : 'Approve the database migration');
 
 export const Type = {
   render: () =>
