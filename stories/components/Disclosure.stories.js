@@ -13,8 +13,8 @@ export const Examples = {
 <div class="stage col">
 <div>
   <details class="sg-disclosure" open>
-    <summary>Why is this session asleep?</summary>
-    <div class="sg-disclosure__body">Nothing has written to its terminal for an hour. Resume it to wake the agent.</div>
+    <summary>Why is this job paused?</summary>
+    <div class="sg-disclosure__body">Nothing has written to its terminal for an hour. Resume it to continue.</div>
   </details>
   <details class="sg-disclosure">
     <summary>What leaves this machine?</summary>
@@ -26,7 +26,7 @@ export const Examples = {
 };
 
 export const Playground = {
-  args: { summary: 'Why is this session paused?', body: 'Nothing has changed for an hour. Resume it to continue.', open: true },
+  args: { summary: 'Why is this job paused?', body: 'Nothing has changed for an hour. Resume it to continue.', open: true },
   argTypes: {
     summary: { description: 'The question the body answers.' },
     open: { description: 'Starts expanded (`open`).' },

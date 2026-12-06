@@ -8,7 +8,7 @@ A list row led by a checkbox: the owner's own notes.
 
 ## What you provide
 
-- `<div class="sg-row sg-row--task">` with a Checkbox, `__title`, and `__age` holding `__age-value` and a `__reveal` remove button. `.is-done` strikes it through; `.is-linked` when the task is tied to a session and opens it.
+- `<div class="sg-row sg-row--task">` with a Checkbox, `__title`, and `__age` holding `__age-value` and a `__reveal` remove button. `.is-done` strikes it through; `.is-linked` when the task is tied to another item and opens it.
 
 ## Anatomy
 

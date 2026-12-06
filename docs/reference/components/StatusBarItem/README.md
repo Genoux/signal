@@ -17,7 +17,7 @@ The 24px status bar and its items: a count per status in its status colour with 
 ## Anatomy
 
 - Height `sg-size-status-bar`. Side padding `sg-space-6`. Item gap `sg-space-2`; each item is a 22px (`sg-size-control-xs`) button with 7px sides (`sg-space-6` + hairline) and a hover wash.
-- `__keys` centres a line of shortcuts between the items and the hosts; `--idle` tones an item for asleep sessions.
+- `__keys` centres a line of shortcuts between the items and the hosts; `--idle` tones an item for paused items.
 - Type `status` (11.5px mono, tabular). Text `sg-text-secondary` on `sg-surface-base`, with a `sg-border-subtle` top hairline.
 - Glyph-to-count gap is 5px (`sg-space-4` + `sg-border-width-hairline`).
 - Key hints are `sg-text-subtle`, centred, and cut off with an ellipsis.

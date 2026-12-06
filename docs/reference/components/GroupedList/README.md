@@ -4,13 +4,13 @@ One bordered container per status: a head with a toggle and count, then rows sep
 
 ## When to use
 
-- A rail or panel that lists work by status. Rows inside can open to show details and nested sessions.
+- A rail or panel that lists work by status. Rows inside can open to show details and nested items.
 
 ## What you provide
 
 - `<div class="sg-group">` with `__head` (a `__toggle` button with `aria-expanded`, glyph, word and `__count`, an optional `__action`, then `__chevron`) and `__body` holding ListRows.
 - `--wait` on the needs-you group; `.is-collapsed` folds the body.
-- Rows: `.is-open` shows `__details`; `__children` nests a compact session list; `--blocked` marks a row waiting on something else.
+- Rows: `.is-open` shows `__details`; `__children` nests a compact list of items; `--blocked` marks a row waiting on something else.
 
 ## Anatomy
 

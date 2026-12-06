@@ -13,14 +13,14 @@ export const Examples = {
 <div class="stage col">
 <div class="sg-field">
   <label class="sg-field__label" for="f-native">native select · Signal's list in Chromium 135+</label>
-  <span class="sg-select"><select id="f-native"><option>assistant</option><option>builder</option><option>reviewer</option></select></span>
+  <span class="sg-select"><select id="f-native"><option>viewer</option><option>editor</option><option>admin</option></select></span>
 </div>
 </div>
 `,
 };
 
 export const Playground = {
-  args: { label: 'agent', options: ['assistant', 'builder', 'reviewer'], chosen: 'builder', invalid: false, disabled: false },
+  args: { label: 'role', options: ['viewer', 'editor', 'admin'], chosen: 'editor', invalid: false, disabled: false },
   argTypes: {
     options: { control: 'object' },
     chosen: { control: 'text', description: 'The option shown as selected.' },

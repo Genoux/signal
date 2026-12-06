@@ -18,20 +18,20 @@ test('the listbox opens, moves, chooses and closes from the keyboard and the mou
   await expect(page.locator('#f-agent-2')).toHaveClass(/is-active/);
   await page.keyboard.press('Enter');
   await expect(list).toBeHidden();
-  await expect(button).toHaveText('builder');
+  await expect(button).toHaveText('editor');
   await expect(page.locator('#f-agent-2')).toHaveAttribute('aria-selected', 'true');
   await expect(button).toBeFocused();
 
   await page.keyboard.press('Enter');
-  await page.keyboard.press('r');
+  await page.keyboard.press('a');
   await expect(button).toHaveAttribute('aria-activedescendant', 'f-agent-3');
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'signal');
   await page.keyboard.press('Escape');
   await expect(list).toBeHidden();
-  await expect(button).toHaveText('builder');
+  await expect(button).toHaveText('editor');
 
   await button.click();
   await page.locator('#f-agent-3').click();
-  await expect(button).toHaveText('reviewer');
+  await expect(button).toHaveText('admin');
   await expect(list).toBeHidden();
 });

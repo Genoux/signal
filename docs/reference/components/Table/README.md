@@ -4,7 +4,7 @@ Rows of data with uppercase heads and tabular numbers.
 
 ## When to use
 
-- Several things compared on the same columns: machines, sessions, runs.
+- Several things compared on the same columns: machines, jobs, runs.
 
 ## What you provide
 

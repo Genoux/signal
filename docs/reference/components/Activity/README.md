@@ -1,6 +1,6 @@
 # Activity
 
-Long work that runs on its own (indexing a project, a shoot): what it is, how long it has run, and what it touches now.
+Long work that runs on its own (an import, an export): what it is, how long it has run, and what it touches now.
 Quiet enough to ignore, live enough to glance at.
 
 ## When to use

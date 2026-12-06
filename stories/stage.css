@@ -6,6 +6,8 @@
 [data-theme="fog"] .stage.ground { background: var(--sg-surface-sunken); }
 .stage.flush { padding: 0; display: block; }
 .rail { background: var(--sg-surface-raised); }
+/* A column of rail content shows at the rail's widest, as the app's sidebar holds it. */
+.stage.col.rail { max-width: calc(var(--sg-size-rail-max) + 2 * var(--sg-space-16)); }
 .rail-body { padding: var(--sg-space-4) var(--sg-space-12) var(--sg-space-16); }
 .rail-body > .sg-attn { margin-bottom: var(--sg-space-8); }
 .glyphs { display: grid; grid-template-columns: auto auto minmax(0, 1fr); gap: var(--sg-space-6) var(--sg-space-12); align-items: center; font: var(--sg-type-meta); color: var(--sg-text-subtle); }

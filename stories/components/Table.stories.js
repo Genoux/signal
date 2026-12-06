@@ -11,7 +11,7 @@ export const Examples = {
   render: () => `
 <div class="stage flush">
   <table class="sg-table">
-    <thead><tr><th scope="col">machine</th><th scope="col">address</th><th scope="col" class="sg-table__num">agents</th><th scope="col" class="sg-table__num">latency</th></tr></thead>
+    <thead><tr><th scope="col">machine</th><th scope="col">address</th><th scope="col" class="sg-table__num">jobs</th><th scope="col" class="sg-table__num">latency</th></tr></thead>
     <tbody>
       <tr><td>laptop</td><td class="sg-table__mono">local</td><td class="sg-table__num">5</td><td class="sg-table__num">0 ms</td></tr>
       <tr aria-selected="true"><td>workstation</td><td class="sg-table__mono">dev@workstation.local</td><td class="sg-table__num">2</td><td class="sg-table__num">14 ms</td></tr>
@@ -23,9 +23,9 @@ export const Examples = {
 };
 
 const machines = [
-  { name: 'laptop', address: 'local', agents: 5, latency: '0 ms' },
-  { name: 'workstation', address: 'dev@workstation.local', agents: 2, latency: '14 ms' },
-  { name: 'build-01', address: 'ci@build-01.local', agents: 0, latency: '31 ms' },
+  { name: 'laptop', address: 'local', jobs: 5, latency: '0 ms' },
+  { name: 'workstation', address: 'dev@workstation.local', jobs: 2, latency: '14 ms' },
+  { name: 'build-01', address: 'ci@build-01.local', jobs: 0, latency: '31 ms' },
 ];
 
 export const Playground = {
@@ -40,12 +40,12 @@ export const Playground = {
   render: ({ selected }) => `
 <div class="stage flush">
   <table class="sg-table">
-    <thead><tr><th scope="col">machine</th><th scope="col">address</th><th scope="col" class="sg-table__num">agents</th><th scope="col" class="sg-table__num">latency</th></tr></thead>
+    <thead><tr><th scope="col">machine</th><th scope="col">address</th><th scope="col" class="sg-table__num">jobs</th><th scope="col" class="sg-table__num">latency</th></tr></thead>
     <tbody>
       ${machines
         .map(
-          ({ name, address, agents, latency }) =>
-            `<tr${name === selected ? ' aria-selected="true"' : ''}><td>${name}</td><td class="sg-table__mono">${address}</td><td class="sg-table__num">${agents}</td><td class="sg-table__num">${latency}</td></tr>`,
+          ({ name, address, jobs, latency }) =>
+            `<tr${name === selected ? ' aria-selected="true"' : ''}><td>${name}</td><td class="sg-table__mono">${address}</td><td class="sg-table__num">${jobs}</td><td class="sg-table__num">${latency}</td></tr>`,
         )
         .join('\n      ')}
     </tbody>

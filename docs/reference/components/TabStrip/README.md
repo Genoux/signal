@@ -4,7 +4,7 @@ Open documents as tabs, left to right, each closable, with what the bar says abo
 
 ## When to use
 
-- Things the owner opened and may close: sessions, terminals, files.
+- Things the owner opened and may close: documents, terminals, files.
 - Not for switching between a few fixed views of one pane; that is Tabs.
 
 ## What you provide

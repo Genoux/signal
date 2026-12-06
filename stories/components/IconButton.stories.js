@@ -12,7 +12,7 @@ export const Examples = {
   render: () => `
 <div class="stage">
 <button class="sg-icon-btn" type="button" aria-label="Close"><svg class="sg-icon" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 3l6 6M9 3 3 9" stroke="currentColor" stroke-width="1.3"/></svg></button>
-<button class="sg-icon-btn sg-icon-btn--bordered" type="button" aria-label="Go to session"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 8.5 8.5 3.5M4.5 3.5h4v4" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></button>
+<button class="sg-icon-btn sg-icon-btn--bordered" type="button" aria-label="Go to item"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 8.5 8.5 3.5M4.5 3.5h4v4" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></button>
 </div>
 `,
 };

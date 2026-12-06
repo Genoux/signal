@@ -4,7 +4,7 @@ A message about the whole view, with an action when there is one.
 
 ## When to use
 
-- State that holds until it changes: a machine is offline, summaries are failing, agents need you.
+- State that holds until it changes: a machine is offline, summaries are failing, approvals need you.
 
 ## What you provide
 

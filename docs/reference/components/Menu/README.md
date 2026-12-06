@@ -4,7 +4,7 @@ A popover of actions: an icon and a verb per row.
 
 ## When to use
 
-- Right-click and `⋯` menus on a project, a session or a task.
+- Right-click and `⋯` menus on a project, a document or a task.
 
 ## What you provide
 

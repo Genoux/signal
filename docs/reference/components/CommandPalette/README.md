@@ -4,7 +4,7 @@ Search, then act: a query field over grouped results, opened with Ctrl+K.
 
 ## When to use
 
-- Jumping to anything in an app (projects, sessions, settings) and running its actions from the keyboard.
+- Jumping to anything in an app (projects, documents, settings) and running its actions from the keyboard.
 - Not for picking a value in a form; that is a Listbox.
 
 ## What you provide

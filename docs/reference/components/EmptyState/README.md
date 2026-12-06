@@ -17,5 +17,5 @@ The dashed frame that says a list is empty and what will appear there.
 
 ## Do and don't
 
-- Do say what will appear: "agents that ask for a decision land here."
+- Do say what will appear: "approvals and questions land here."
 - Don't celebrate an empty list, and don't add an illustration.

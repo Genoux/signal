@@ -11,7 +11,7 @@ export default {
 export const Examples = {
   render: () => `
 <div class="stage col">
-<div class="sg-empty">nothing needs you.<br>agents that ask for a decision land here.</div>
+<div class="sg-empty">nothing needs you.<br>approvals and questions land here.</div>
 <div class="fill-box"><div class="sg-empty sg-empty--fill">no tasks yet.</div></div>
 </div>
 `,
